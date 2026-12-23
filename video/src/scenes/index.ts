@@ -1,0 +1,11 @@
+/** Scenes only this video has. A card in the timeline names one of them in its `card` field. */
+import React from "react";
+
+import { Card } from "../kit/types";
+import { Loop } from "./Loop";
+import { Picture } from "./Picture";
+
+export const SCENES: Record<string, React.FC<{ card: Card; dur: number }>> = {
+  loop: Loop,
+  picture: Picture,
+};

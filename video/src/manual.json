@@ -1,0 +1,365 @@
+{
+ "steps": [
+  {
+   "id": "A1",
+   "title": "Chest",
+   "tag": "",
+   "need": [
+    "1 x chest frame",
+    "1 x inner chest block",
+    "1 x chest armour"
+   ],
+   "img": "a1"
+  },
+  {
+   "id": "A2",
+   "title": "Abdomen",
+   "tag": "",
+   "need": [
+    "1 x abdomen frame",
+    "1 x abdomen armour"
+   ],
+   "img": "a2"
+  },
+  {
+   "id": "A3",
+   "title": "Waist",
+   "tag": "",
+   "need": [
+    "1 x hip bar",
+    "1 x waist frame",
+    "1 x crotch clip",
+    "1 x waist armour"
+   ],
+   "img": "a3"
+  },
+  {
+   "id": "A4",
+   "title": "Stack the torso",
+   "tag": "",
+   "need": [
+    "1 x neck",
+    "1 x neck armour"
+   ],
+   "img": "a4"
+  },
+  {
+   "id": "B1",
+   "title": "Thigh",
+   "tag": "make 2",
+   "need": [
+    "1 x hip or arm swivel",
+    "1 x thigh frame",
+    "1 x thigh armour"
+   ],
+   "img": "b1"
+  },
+  {
+   "id": "B2",
+   "title": "Shin",
+   "tag": "make 2",
+   "need": [
+    "1 x shin frame",
+    "1 x shin armour"
+   ],
+   "img": "b2"
+  },
+  {
+   "id": "B3",
+   "title": "Knee",
+   "tag": "make 2",
+   "need": [
+    "1 x knee or elbow clamp",
+    "1 x knee cap"
+   ],
+   "img": "b3"
+  },
+  {
+   "id": "B4",
+   "title": "Foot",
+   "tag": "make 2",
+   "need": [
+    "1 x foot",
+    "1 x toe",
+    "1 x ankle"
+   ],
+   "img": "b4"
+  },
+  {
+   "id": "B5",
+   "title": "Legs on",
+   "tag": "both sides",
+   "need": [
+    "2 x hip cap"
+   ],
+   "img": "b5"
+  },
+  {
+   "id": "C1",
+   "title": "Upper arm",
+   "tag": "make 2",
+   "need": [
+    "1 x hip or arm swivel",
+    "1 x upper-arm frame",
+    "1 x upper-arm armour"
+   ],
+   "img": "c1"
+  },
+  {
+   "id": "C2",
+   "title": "Forearm",
+   "tag": "make 2",
+   "need": [
+    "1 x forearm frame",
+    "1 x forearm armour"
+   ],
+   "img": "c2"
+  },
+  {
+   "id": "C3",
+   "title": "Elbow and hand",
+   "tag": "make 2",
+   "need": [
+    "1 x knee or elbow clamp",
+    "1 x hand"
+   ],
+   "img": "c3"
+  },
+  {
+   "id": "C4",
+   "title": "Arms on",
+   "tag": "both sides",
+   "need": [
+    "2 x shoulder link",
+    "2 x shoulder cap"
+   ],
+   "img": "c4"
+  },
+  {
+   "id": "D1",
+   "title": "Open one hole in the head",
+   "tag": "",
+   "need": [
+    "1 x lamp head"
+   ],
+   "img": "d1"
+  },
+  {
+   "id": "D2",
+   "title": "Neck socket",
+   "tag": "",
+   "need": [
+    "1 x head neck socket"
+   ],
+   "img": "d2"
+  },
+  {
+   "id": "D3",
+   "title": "Joint box, dry",
+   "tag": "",
+   "need": [
+    "1 x joint box",
+    "1 x joint box lid",
+    "2 x 2-way lever connector"
+   ],
+   "img": "d3"
+  },
+  {
+   "id": "D4",
+   "title": "Head, dry",
+   "tag": "",
+   "need": [
+    "1 x GU10 socket",
+    "1 x GU10 LED, 7 W",
+    "1 x ring"
+   ],
+   "img": "d4"
+  },
+  {
+   "id": "D5",
+   "title": "Box on the back",
+   "tag": "",
+   "need": [],
+   "img": "d5"
+  },
+  {
+   "id": "E1",
+   "title": "Check the meter",
+   "tag": "nothing plugged in",
+   "need": [],
+   "img": "t-meter"
+  },
+  {
+   "id": "E2",
+   "title": "Look at the cord",
+   "tag": "nothing plugged in",
+   "need": [
+    "1 x cord with switch"
+   ],
+   "img": "part-cord"
+  },
+  {
+   "id": "E3",
+   "title": "Prove the cord with the meter",
+   "tag": "nothing plugged in",
+   "need": [
+    "1 x cord with switch"
+   ],
+   "img": "part-cord"
+  },
+  {
+   "id": "F1",
+   "title": "Leads through the head",
+   "tag": "unplugged",
+   "need": [
+    "1 x GU10 socket",
+    "1 x insulating sleeve"
+   ],
+   "img": "e2"
+  },
+  {
+   "id": "F2",
+   "title": "Strip and try one connector",
+   "tag": "unplugged",
+   "need": [
+    "2 x 2-way lever connector"
+   ],
+   "img": "strip"
+  },
+  {
+   "id": "F3",
+   "title": "Two joints in the box",
+   "tag": "unplugged",
+   "need": [
+    "1 x joint box",
+    "2 x 2-way lever connector",
+    "2 x nylon cable tie"
+   ],
+   "img": "e3"
+  },
+  {
+   "id": "F4",
+   "title": "Prove the whole lamp with the meter",
+   "tag": "unplugged, bulb out",
+   "need": [],
+   "img": "part-socket"
+  },
+  {
+   "id": "F5",
+   "title": "Close the box",
+   "tag": "unplugged",
+   "need": [
+    "1 x joint box lid",
+    "2 x nylon cable tie"
+   ],
+   "img": "e4"
+  },
+  {
+   "id": "F6",
+   "title": "Set the cord's way out",
+   "tag": "unplugged",
+   "need": [
+    "1 x ring",
+    "1 x GU10 LED, 7 W"
+   ],
+   "img": "e5"
+  },
+  {
+   "id": "G1",
+   "title": "Set the table",
+   "tag": "strip switched off",
+   "need": [],
+   "img": "t-power"
+  },
+  {
+   "id": "G2",
+   "title": "The first ten seconds",
+   "tag": "nobody touches the lamp",
+   "need": [],
+   "img": "hero"
+  },
+  {
+   "id": "G3",
+   "title": "The first hour, with you in the room",
+   "tag": "",
+   "need": [],
+   "img": "part-housing"
+  }
+ ],
+ "pics": [
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "circuit",
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "e2",
+  "e3",
+  "e4",
+  "e5",
+  "hero",
+  "hero-cut",
+  "hero-dark",
+  "map",
+  "part-ankle",
+  "part-belly",
+  "part-belly-f",
+  "part-box",
+  "part-bulb",
+  "part-chest",
+  "part-chest-f",
+  "part-chest-in",
+  "part-conn",
+  "part-cord",
+  "part-double",
+  "part-farm",
+  "part-farm-f",
+  "part-foot",
+  "part-hand",
+  "part-headneck",
+  "part-hipbar",
+  "part-hipcap",
+  "part-housing",
+  "part-knee",
+  "part-lid",
+  "part-link",
+  "part-neck",
+  "part-neck-f",
+  "part-ring",
+  "part-shcap",
+  "part-shin",
+  "part-shin-f",
+  "part-sleeve",
+  "part-socket",
+  "part-swivel",
+  "part-thigh",
+  "part-thigh-f",
+  "part-tie",
+  "part-toe",
+  "part-uarm",
+  "part-uarm-f",
+  "part-waist",
+  "part-waist-clip",
+  "part-waist-f",
+  "plug",
+  "routes",
+  "strip",
+  "t-cord",
+  "t-lamp",
+  "t-meter",
+  "t-power"
+ ]
+}
