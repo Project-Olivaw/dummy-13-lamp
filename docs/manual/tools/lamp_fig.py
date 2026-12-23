@@ -74,7 +74,7 @@ def figure(p):
     b2=b1+RA@(Z*32.5); RC=p.get('chest',np.eye(3)); C={'F20':place(UPSIDE,(25,0,-.6),O),'A22':place(cols(-X,Y,-Z),(0,0,25),O),'A04':place(cols(X,-Y,-Z),(0,0,12.5),O)}
     GC=M(RC,b2)
     for n,m in C.items(): out[n]=GC@m
-    out['BP']=GC@place(cols(-Y,X,Z),(0,0,-11.4),(0,17.5,16)); pts['peg']=(GC@np.array([0,17.5,16,1]))[:3]
+    out['BP']=GC@place(cols(-Y,X,Z),(0,0,-21.4),(0,17.5,16)); pts['peg']=(GC@np.array([0,17.5,16,1]))[:3]
     b3=b2+RC@(Z*50); RN=p.get('neck',np.eye(3)); out['F22']=M(RN,b3)@place(cols(X,Z,-Y),(0,-12.5,-.6),O); out['A02']=M(RN,b3)@place(cols(Y,-X,Z),(-2.5,0,-1),(0,0,12.5))
     b4=b3+RN@(Z*25); RH=p.get('head',np.eye(3))
     out['HN']=M(RH,b4)@place(cols(Z,X,Y),(-8.2,0,0),O)
