@@ -3,10 +3,10 @@ import { Project } from "./kit/types";
 import { hasPic, picOr } from "./manual";
 
 const PARTS: [pic: string, qty: string, name: string][] = [
-  ["part-cord", "1", "cord with switch"],
+  ["part-cord", "1", "cut laptop cord"],
   ["part-socket", "1", "GU10 socket"],
   ["part-bulb", "1", "LED bulb, 7 W"],
-  ["part-conn", "2", "lever connector"],
+  ["part-tube", "6", "600 V shrink tubes"],
   ["part-sleeve", "1", "insulating sleeve"],
   ["part-box", "1", "printed joint box"],
 ];
@@ -30,21 +30,21 @@ export const PROJECT: Project = {
   thumb: { lines: ["WILL IT", "GO", "BOOM?"], badge: "Dummy 13" },
   parts: {
     items: PARTS.filter(([pic]) => hasPic(pic)),
-    footer: "Plus the printed Dummy 13 at 250 %, nylon ties and a multimeter · full list in the guide",
+    footer: "Plus the printed Dummy 13 at 250 %, nylon ties, a soldering iron and a multimeter · full list in the guide",
   },
   youtube: {
     titles: [
       "I had never wired a lamp: the Dummy 13 desk lamp, with every test before the plug",
       "Dummy 13 GU10 lamp: printing, assembly and wiring for beginners",
-      "Dummy 13 GU10 LED desk lamp build guide (250 %, PETG, inline switch, lever connectors, multimeter tests)",
+      "Dummy 13 GU10 LED desk lamp build guide (250 %, PETG, laptop cord, soldered joints, multimeter tests)",
     ],
     about:
       "A 3D printed Dummy 13 figure at 250 % that holds a GU10 LED spotlight, wired by somebody who had never wired anything to the wall. " +
-      "Two joints, one ready-made cord, and a multimeter that finds a short circuit before the wall does. " +
+      "Two soldered joints, one cut laptop cord, and a multimeter that finds a short circuit before the wall does. " +
       "Figure: Dummy 13 Version 1.0 by Gabriel Rosiak (soozafone), CC BY 4.0. Lamp: Dummy 13 GU10 Lamp Remix by SpaceKaseJase, CC BY-NC-SA 4.0, after Dummy 13 Lamp mode by Teseties. This video: CC BY-NC-SA 4.0. " +
       "Wall voltage can kill. This is one person's build, not professional advice: if you are not sure, ask an electrician.",
     partsLine:
-      "Parts: Dummy 13 at 250 % in PETG, lamp head, GU10 ceramic socket, GU10 LED bulb of 7 W or less (never a halogen), lamp cord with a polarised plug and inline switch, two 2-way lever connectors, insulating sleeve, nylon cable ties, multimeter.",
-    tags: "Dummy 13, GU10, LED lamp, desk lamp, 3D printing, PETG, articulated figure, lamp wiring, beginner electrical, multimeter, continuity test",
+      "Parts: Dummy 13 at 250 % in PETG, lamp head, GU10 ceramic socket, GU10 LED bulb of 7 W or less (never a halogen), laptop power cord with a three-pin plug, rosin-core solder, adhesive-lined shrink tube marked 600 V, insulating sleeve, power strip with a switch, nylon cable ties, multimeter.",
+    tags: "Dummy 13, GU10, LED lamp, desk lamp, 3D printing, PETG, articulated figure, lamp wiring, beginner electrical, soldering, heat shrink, multimeter, continuity test",
   },
 };

@@ -22,17 +22,21 @@ const BEATS: Beat[] = [
   ["C3", "Elbow clamp, then the hand", ""],
   ["C4", "Shoulder link, arm, cap. Then wave with the arm", "Arms on. The head stays in the box, because the lamp is the head."],
   ["D1", "Close-up: one rear hole opened with a drill bit turned by hand, edge smoothed, a finger over it", "One hole gets bigger, for the sleeve. No sharp edge may touch a wire."],
-  ["D3", "The printed box, two empty connectors pushed into their pockets, lid on", "This little box is the one part I designed. Both mains joints live in here."],
+  ["D3", "The printed box: the two side channels, the slots, then the lid slid on", "This little box is the one part I designed. Both mains joints live in here."],
   ["D5", "The box's peg pressed into the square hole, the figure lifted by the box", ""],
   ["E1", "Close-up of the meter: dial to continuity, tips apart, tips together, let the beep be heard", "This beep is the whole trick. Connected, it beeps. Not connected, silence."],
-  ["E2", "The plug next to a ruler: wide blade, narrow blade. Then the print on the cord", "One blade is wider, so it only goes in one way. If yours are the same, send it back."],
-  ["E3", "Plug lying on the table in shot the whole time. Probe on the narrow blade and one end, switch on, off, on", "Switch on, beep. Switch off, silence. So the switch cuts the live wire. I mark it."],
+  ["E2", "The three-pin plug, blades to the camera, round pin down. A finger on the left blade. Then the print on the cord", "It is a laptop cord. Round pin down, blades towards me: live is on the left."],
+  ["E3", "Cord unplugged, a bag tied over the plug. The cloverleaf end cut off, its stump cut flush and thrown away", "I cut the end off. From now on, plugged in, this could kill. So the plug lives in a bag."],
+  ["E4", "Plug in shot the whole time. Probe on each pin, find its wire, write LIVE, NEUTRAL, EARTH on tape flags", "Three pins, three wires. The meter tells me which is which. Not the colour."],
   ["F1", "Both socket leads into one sleeve, the sleeve through the head from inside", "Two wires, one sleeve, all the way from the head into the box."],
-  ["F2", "Close-up: strip 11 mm, lever up, wire in, lever down, a firm pull. No copper showing", "Lever up, wire in, lever down. Then pull it like you mean it."],
-  ["F3", "Top view of the open box: live to one lead, neutral to the other, connectors in their pockets, a tie on the cord and one on the sleeve", "Two joints. That is all the wiring there is. And a tie on each side, so a pull never reaches them."],
-  ["F4", "Plug in shot, out of the wall. Bulb out. Blade to blade: silence. Then each blade to its contact", "Blade to blade: silence. No short. If this beeped, I would have found my explosion for free."],
-  ["F5", "Lid on, two ties, then the cord pulled hard, then the four tests again", "Close it, pull it, and test it all again."],
-  ["F6", "Head on, box on, head turned both ways with the sleeve slack, bulb in, ring on", ""],
+  ["F2", "The 600 V mark on the tube. Wires cut to different lengths, two tubes slid onto each socket lead", "Tubes on first. Everybody forgets this once."],
+  ["F3", "Close-up: strip, cross, three tight turns each way, a pull with no solder yet, then the iron", "Wrap it, so it holds by itself. Then solder. Rosin core, never acid."],
+  ["F4", "Bare joint turned in the light, a firm pull, then the meter. Plug in its bag in shot", "No spikes, no loose strands. It gets tested before I cover it."],
+  ["F5", "Head and box far away. Hot air on the inner tube, cool, then the outer one. Then the earth cap, pinched shut", "Two tubes on each joint, never one round both. The earth wire gets its own cap."],
+  ["F6", "Plug in shot, out of the wall. Bulb out. Blade to blade: silence. Then each blade to its contact, then the round pin", "Blade to blade: silence. No short. If this beeped, I would have found my explosion for free."],
+  ["F7", "Top view of the open box: wiring laid in, one joint in each channel, a tie on the cord and one on the sleeve", "One joint on each side, a wall between them. And a tie at each end, so a pull never reaches them."],
+  ["F8", "Lid on, two ties, then the cord pulled hard, then the six tests again", "Close it, pull it, and test it all again."],
+  ["F9", "Head on, box on, head turned both ways with the sleeve slack, bulb in, ring on", ""],
   ["G1", "Wide: lamp alone on a bare table, power strip switched off, plugged in. The breaker panel in a short cut", "Bare table. Power strip off. My hand goes on the strip, not on the lamp."],
   ["G2", "Wide, uncut, real sound: the strip's switch, the lamp lights, ten seconds of nothing, strip off, unplug", "Three, two, one."],
   ["G3", "Time lapse of the first hour, with the thermometer on the head at 10, 30 and 60 minutes. Show the real numbers", "One hour, with me in the room. This is how warm the head gets."],
@@ -43,7 +47,7 @@ const CHAPTER: Record<string, [name: string, makes: string]> = {
   B: ["Legs", "two of each step"],
   C: ["Arms", "and no head"],
   D: ["Lamp parts", "fitted dry, no electricity"],
-  E: ["Test the cord", "the plug stays on the table"],
+  E: ["Test the cord", "the plug stays in its bag"],
   F: ["Wiring", "two joints, then the meter"],
   G: ["First power", "nobody touches the lamp"],
 };
@@ -57,35 +61,37 @@ const builds = stepSegments(steps, {
   shots: Object.fromEntries(BEATS.map(([id, film, say]) => [id, [film, say] as [string, string]])),
   chapters: CHAPTER,
   after: {
-    E2: [card("plug", "Test the cord", "picture", "One blade is wider", "plug", 9, "The wide one is neutral. The narrow one is live.")],
-    E3: [
-      card("cord-tests", "Test the cord", "pairs", "Five tests on the cord", "", 14, "Pause here if you are building along. Five tests, nothing plugged in.", {
+    E2: [card("plug", "Test the cord", "picture", "Round pin down: live is left", "plug", 10, "The outlet is the mirror image. And that round pin stays on.")],
+    E4: [
+      card("cord-tests", "Test the cord", "pairs", "Six tests on the cord", "", 14, "Pause here if you are building along. Six tests, nothing plugged in.", {
         pairs: {
           left: "Probe on",
           right: "Meter",
           rows: [
-            ["Narrow, switch on", "beep", C.green],
-            ["Narrow, switch off", "silent", C.orange],
-            ["Wide, switch on", "beep", C.green],
-            ["Wide, switch off", "still beeps", C.green],
+            ["Live, its wire", "beep", C.green],
+            ["Neutral, its wire", "beep", C.green],
+            ["Round pin, its wire", "beep", C.green],
             ["Blade to blade", "silent", C.red],
+            ["Pin to blades", "silent, both", C.red],
           ],
-          note: "Plug out of the wall. Narrow and wide blade: each to its own bare end of the cord.",
+          note: "Plug out of the wall. Pin is the round one. One wire for each pin, and no pin joined to another.",
         },
       }),
     ],
-    F4: [
-      card("results", "Wiring", "pairs", "What the meter must say", "", 14, "All four, or it does not go near the wall.", {
+    F3: [card("splice", "Wiring", "picture", "Wrap, solder, two tubes", "splice", 12, "At least ten millimetres of tube past the metal, on each side.")],
+    F6: [
+      card("results", "Wiring", "pairs", "What the meter must say", "", 14, "All of them, or it does not go near the wall.", {
         pairs: {
           left: "Probe on",
           right: "Meter",
           rows: [
-            ["Blade to blade", "silent, always", C.red],
-            ["Narrow, switch on", "beep", C.green],
-            ["Narrow, switch off", "silent", C.orange],
-            ["Wide blade", "beep, always", C.green],
+            ["Blade to blade", "silent", C.red],
+            ["Live, contact", "beep", C.green],
+            ["Neutral, contact", "beep", C.green],
+            ["Pin to blades", "silent, both", C.red],
+            ["Pin to contacts", "silent, both", C.red],
           ],
-          note: "Plug out, bulb out. Narrow and wide blade: each to its own contact inside the lamp socket.",
+          note: "Plug out, bulb out. Pin is the round one. The contacts are inside the lamp socket.",
         },
       }),
     ],
@@ -93,12 +99,12 @@ const builds = stepSegments(steps, {
 });
 
 export const TIMELINE: Seg[] = [
-  slot({ id: "hook", chapter: "Intro", secs: 11, film: "The finished lamp in a dark room. A hand clicks the inline switch and the figure lights the desk", say: "I print robots. But I had never wired anything to the wall, and I was sure it would go boom." }),
+  slot({ id: "hook", chapter: "Intro", secs: 11, film: "The finished lamp in a dark room. A hand presses the switch of the power strip and the figure lights the desk", say: "I print robots. But I had never wired anything to the wall, and I was sure it would go boom." }),
   card("title", "Intro", "title", "Dummy 13 Lamp", "Meter first, wall second", 5),
   slot({ id: "warning", chapter: "Intro", secs: 9, title: "Before you copy this", film: "To camera, with the unplugged plug in your hand", say: "Wall voltage can kill. The plug stays in my hand until the last chapter. If a test fails, I stop, and so should you." }),
-  card("loop", "How a lamp works", "loop", "One loop", "", 24, "A lamp is one loop. Live out, neutral back, and a switch in the live wire. A short circuit is a second path, and a meter finds it with the plug out."),
-  card("parts", "What you need", "parts", "What you need", "", 9, "One ready-made cord, and two joints to make."),
-  card("rocker", "What you need", "picture", "Why not the little rocker", "routes", 12, "This little switch is strong enough. But it has two bare blades that go live. The cord with a closed switch has none."),
+  card("loop", "How a lamp works", "loop", "One loop", "", 24, "A lamp is one loop. Live out, neutral back, and a switch at the power strip. To touch it, pull the plug. A short circuit is a second path, and a meter finds it with the plug out."),
+  card("parts", "What you need", "parts", "What you need", "", 9, "One laptop cord, cut, and two joints to solder."),
+  card("rocker", "What you need", "picture", "The switch is on the strip", "routes", 12, "My cord has no switch, so the strip switches it. If you want one on the cord, buy a lamp cord with one wider blade."),
   slot({ id: "figure", chapter: "What you need", secs: 9, title: "The printed parts", film: "Top view: all the printed parts laid out, black frame and red armour. Credit on screen: Gabriel Rosiak, SpaceKaseJase", say: "The figure is Dummy 13, by Gabriel Rosiak. The lamp head is by SpaceKaseJase. Links below." }),
   ...builds,
   slot({ id: "fail", chapter: "First power", secs: 11, title: "What went wrong", film: "Whatever really went wrong, uncut: a tight joint, a test that failed, a lamp that fell over. Then the cause", say: "It did not all work the first time. This is what it was." }),

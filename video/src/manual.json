@@ -159,8 +159,7 @@
    "tag": "",
    "need": [
     "1 x joint box",
-    "1 x joint box lid",
-    "2 x 2-way lever connector"
+    "1 x joint box lid"
    ],
    "img": "d3"
   },
@@ -194,18 +193,27 @@
    "title": "Look at the cord",
    "tag": "nothing plugged in",
    "need": [
-    "1 x cord with switch"
+    "1 x laptop cord, end cut off"
    ],
    "img": "part-cord"
   },
   {
    "id": "E3",
-   "title": "Prove the cord with the meter",
+   "title": "Cut the end off",
    "tag": "nothing plugged in",
    "need": [
-    "1 x cord with switch"
+    "1 x laptop cord, end cut off"
    ],
-   "img": "part-cord"
+   "img": "cut"
+  },
+  {
+   "id": "E4",
+   "title": "Name the three wires",
+   "tag": "plug in your hand",
+   "need": [
+    "1 x laptop cord, end cut off"
+   ],
+   "img": "t-meter"
   },
   {
    "id": "F1",
@@ -219,33 +227,58 @@
   },
   {
    "id": "F2",
-   "title": "Strip and try one connector",
+   "title": "Cut to length, and tubes on first",
    "tag": "unplugged",
    "need": [
-    "2 x 2-way lever connector"
+    "6 x adhesive-lined shrink tube"
    ],
-   "img": "strip"
+   "img": "part-tube"
   },
   {
    "id": "F3",
-   "title": "Two joints in the box",
-   "tag": "unplugged",
+   "title": "Wrap, then solder",
+   "tag": "unplugged, head 10 cm away",
    "need": [
-    "1 x joint box",
-    "2 x 2-way lever connector",
-    "2 x nylon cable tie"
+    "1 x laptop cord, end cut off",
+    "1 x GU10 socket"
    ],
-   "img": "e3"
+   "img": "part-cord"
   },
   {
    "id": "F4",
+   "title": "Check each bare joint",
+   "tag": "unplugged",
+   "need": [],
+   "img": "t-meter"
+  },
+  {
+   "id": "F5",
+   "title": "Shrink two tubes, cap the earth",
+   "tag": "unplugged",
+   "need": [
+    "6 x adhesive-lined shrink tube"
+   ],
+   "img": "f5"
+  },
+  {
+   "id": "F6",
    "title": "Prove the whole lamp with the meter",
    "tag": "unplugged, bulb out",
    "need": [],
    "img": "part-socket"
   },
   {
-   "id": "F5",
+   "id": "F7",
+   "title": "Lay the wiring in the box",
+   "tag": "unplugged, all cold",
+   "need": [
+    "1 x joint box",
+    "2 x nylon cable tie"
+   ],
+   "img": "e3"
+  },
+  {
+   "id": "F8",
    "title": "Close the box",
    "tag": "unplugged",
    "need": [
@@ -255,7 +288,7 @@
    "img": "e4"
   },
   {
-   "id": "F6",
+   "id": "F9",
    "title": "Set the cord's way out",
    "tag": "unplugged",
    "need": [
@@ -301,6 +334,7 @@
   "c3",
   "c4",
   "circuit",
+  "cut",
   "d1",
   "d2",
   "d3",
@@ -310,6 +344,7 @@
   "e3",
   "e4",
   "e5",
+  "f5",
   "hero",
   "hero-cut",
   "hero-dark",
@@ -349,6 +384,7 @@
   "part-thigh-f",
   "part-tie",
   "part-toe",
+  "part-tube",
   "part-uarm",
   "part-uarm-f",
   "part-waist",
@@ -356,7 +392,8 @@
   "part-waist-f",
   "plug",
   "routes",
-  "strip",
+  "splice",
+  "stagger",
   "t-cord",
   "t-lamp",
   "t-meter",

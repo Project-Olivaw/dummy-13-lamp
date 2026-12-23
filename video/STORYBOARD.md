@@ -23,12 +23,12 @@ can build it, or know exactly at which point to call an electrician.
 | When | Segment | The viewer must understand |
 | --- | --- | --- |
 | 0:00 | Hook, title, warning | it is charming, and it is wall voltage |
-| 0:25 | One loop (drawn) | live out, neutral back, switch in the live; a short is a beep |
-| 0:49 | What you need | ready-made cord; why not the bare rocker; whose designs these are |
+| 0:25 | One loop (drawn) | live out, neutral back; strip off for dark, plug out for hands; a short is a beep |
+| 0:49 | What you need | a cut laptop cord; the switch is on the strip; whose designs these are |
 | then | Torso, Legs, Arms | a figure of ball joints, no screws |
 | then | Lamp parts | one hole opened; the box that holds both joints |
-| then | Test the cord | one wide blade; the switch cuts the live wire, proven |
-| then | Wiring | two joints, ties on both sides, four tests |
+| then | Test the cord | round pin down, live is left; end cut off, plug in a bag; three wires named by the meter |
+| then | Wiring | tubes first, wrap, solder, test, two tubes, earth capped, ties on both sides, six tests |
 | then | First power | power strip, nobody touches it, then one hour with a thermometer |
 | end | What went wrong, poses, end card | honest failure; LED only |
 
@@ -36,6 +36,8 @@ can build it, or know exactly at which point to call an electrician.
 
 - Camera above the table for build steps, plain light surface, one step per clip.
 - Keep the top-left and both bottom corners free: overlays sit there.
+- From the cut in E3 until chapter G the plug sits in its bag, except while the meter is on it.
+- Solder and hot air: head and box well away, ventilated room, eyes protected.
 - Record the meter's beep with real sound: it is the hero of the video.
 - Film the first power-up in one uncut shot. If it fails, keep it: it goes in "What went wrong".
 - Show real temperatures in G3, also if they are bad.
