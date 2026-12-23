@@ -38,6 +38,8 @@ def wire(a, pts, c, lw=5, z=3):
 
 def switch(a, x, y, on, w=16):
     box(a, x, y - 5, w, 13, PALE)
+    if not on:  # an open switch must show a gap: hide the wire that was drawn straight through
+        a.add_patch(Rectangle((x + 3, y - 1.2), w - 6, 2.4, fc=PALE, ec="none", zorder=5))
     for k in (3, w - 3):
         a.add_patch(Circle((x + k, y), .9, fc=ORANGE, ec=INK, lw=1.5, zorder=7))
     a.plot([x + 3, x + w - 3], [y, y if on else y + 5.5], color=ORANGE, lw=5, zorder=6)
@@ -133,8 +135,10 @@ def cord_panel(a, x, y, on, ends, text, c, title):
     for yy in (5.5, -5.3):
         a.plot([x + 74, x + 79], [y + yy] * 2, color="#C77B3B", lw=4, zorder=3)
     P = {"n": (x + 1, y + 5.5), "w": (x + 1, y - 5.3), "l": (x + 78, y + 5.5), "z": (x + 78, y - 5.3)}
+    side = {"n": x - 2.6, "w": x - 1.2, "l": x + 85.4, "z": x + 85.4}  # leads run outside, over no other contact
     for e, col, d in zip(ends, (RED, BLUE), (0, 3)):
-        px, py = P[e]; probe(a, [(x + 42 + (-5 if px < x + 40 else 5), y - 17), ((px - 0 if px < x + 40 else px), y - 15 - d), (px, py)], col)
+        px, py = P[e]; sx = side[e]
+        probe(a, [(x + 42 + (-5 if px < x + 40 else 5), y - 17), (sx, y - 15 - d), (sx, py), (px, py)], col)
     box(a, x + 29, y - 22, 26, 9, "#DDE6D5", r=1, z=8); t(a, x + 42, y - 17.5, text, 14, c, z=9); t(a, x + 42, y + 24, title, 13)
 
 
