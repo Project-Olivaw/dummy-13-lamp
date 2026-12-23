@@ -1,0 +1,33 @@
+"""What this manual is about. Everything project-specific that the shared tools need lives here."""
+NAME = "Dummy 13 Lamp"
+SUBTITLE = "A poseable printed figure that holds a GU10 LED spotlight, wired by a beginner with a meter in hand"
+SUMMARY = ("A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head and a small printed box for the two mains joints. "
+           "Written for a maker who prints well and has never wired anything to the wall. "
+           "57 printed pieces from the plates used here, 2 of ours, and one ready-made cord. "
+           "Nothing has been wired or tested yet: every picture is a drawing, not a photograph.")
+AUTHOR = "Juan Manuel Young Hoyos"
+HANDLE = "@Youngermaster"
+VERSION = "0.1"
+PLACE_DATE = "Medellín, December 2026"
+REPO = "https://github.com/Project-Olivaw/dummy-13-lamp"
+KEYWORDS = "Dummy 13, GU10, LED, desk lamp, 3D printing, PETG, mains wiring, beginner, Colombia, RETIE"
+PDF = "dummy-13-lamp-build-guide.pdf"
+STEP = "hardware/cad/joint-box.step"          # our own part; the figure and lamp parts are other people's (LICENSES.md)
+
+# (label, link, what is there): cover, About page, top of the Markdown manual
+LINKS = [
+    ("The lamp", "https://www.printables.com/model/1147982-dummy-13-gu10-lamp-remix", "Dummy 13 GU10 Lamp Remix by SpaceKaseJase, CC BY-NC-SA 4.0: the head, ring and neck socket"),
+    ("The figure", "https://www.printables.com/model/981111-dummy-13-version-10", "Dummy 13 Version 1.0 by Gabriel Rosiak (soozafone), CC BY 4.0: the figure and its official assembly guide"),
+    ("Project Olivaw", "https://github.com/Project-Olivaw", "Everything else in Project Olivaw"),
+]
+FACTS = [("Printed", "figure at 250 %, lamp head, and our joint box (2 pieces)"),
+         ("Light", "one 7 W GU10 LED at 120 V, 60 Hz: about 0.06 A"),
+         ("Status", "Designed. Nothing wired, powered or tested yet.")]
+
+CONTENT_MODULES = ["content_a", "content_b", "content_c"]
+SHOT_MODULES = []                             # the pictures come from ../pictures.sh, not from the kit's renderer
+COLORS = []
+
+
+def extra_parts(parts):
+    return {}

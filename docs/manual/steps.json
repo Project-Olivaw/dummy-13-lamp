@@ -1,0 +1,317 @@
+[
+ {
+  "id": "A1",
+  "title": "Chest",
+  "tag": "",
+  "need": [
+   "1 x chest frame",
+   "1 x inner chest block",
+   "1 x chest armour"
+  ],
+  "img": "a1",
+  "text": "Push the inner block up from below, then the chest armour down from above. The square hole faces the back: the joint box plugs into it later."
+ },
+ {
+  "id": "A2",
+  "title": "Abdomen",
+  "tag": "",
+  "need": [
+   "1 x abdomen frame",
+   "1 x abdomen armour"
+  ],
+  "img": "a2",
+  "text": "Slide the abdomen armour down over the ball until it stops."
+ },
+ {
+  "id": "A3",
+  "title": "Waist",
+  "tag": "",
+  "need": [
+   "1 x hip bar",
+   "1 x waist frame",
+   "1 x crotch clip",
+   "1 x waist armour"
+  ],
+  "img": "a3",
+  "text": "Clip the waist frame on the middle ball of the hip bar. The crotch clip goes on from the front, the waist armour from the back."
+ },
+ {
+  "id": "A4",
+  "title": "Stack the torso",
+  "tag": "",
+  "need": [
+   "1 x neck",
+   "1 x neck armour"
+  ],
+  "img": "a4",
+  "text": "Clip the neck armour on the neck. Then press abdomen on waist, chest on abdomen, neck on chest. The figure's own head stays in the box."
+ },
+ {
+  "id": "B1",
+  "title": "Thigh",
+  "tag": "make 2",
+  "need": [
+   "1 x hip or arm swivel",
+   "1 x thigh frame",
+   "1 x thigh armour"
+  ],
+  "img": "b1",
+  "text": "Slide the swivel's disc sideways into the top of the thigh. Then push the armour up from below: it locks the disc in."
+ },
+ {
+  "id": "B2",
+  "title": "Shin",
+  "tag": "make 2",
+  "need": [
+   "1 x shin frame",
+   "1 x shin armour"
+  ],
+  "img": "b2",
+  "text": "Slide the shin armour down over the frame. The calf goes to the back."
+ },
+ {
+  "id": "B3",
+  "title": "Knee",
+  "tag": "make 2",
+  "need": [
+   "1 x knee or elbow clamp",
+   "1 x knee cap"
+  ],
+  "img": "b3",
+  "text": "Press the clamp on both pins from behind, one pin at a time. The knee cap clips on from the front."
+ },
+ {
+  "id": "B4",
+  "title": "Foot",
+  "tag": "make 2",
+  "need": [
+   "1 x foot",
+   "1 x toe",
+   "1 x ankle"
+  ],
+  "img": "b4",
+  "text": "Clip the toe on the front and the ankle on top. Then press the ankle on the ball of the shin."
+ },
+ {
+  "id": "B5",
+  "title": "Legs on",
+  "tag": "both sides",
+  "need": [
+   "2 x hip cap"
+  ],
+  "img": "b5",
+  "text": "Press each leg on its hip ball, then the hip cap from the outside. The knee caps face forward."
+ },
+ {
+  "id": "C1",
+  "title": "Upper arm",
+  "tag": "make 2",
+  "need": [
+   "1 x hip or arm swivel",
+   "1 x upper-arm frame",
+   "1 x upper-arm armour"
+  ],
+  "img": "c1",
+  "text": "The same idea as the thigh: the disc sideways in, the armour up from below."
+ },
+ {
+  "id": "C2",
+  "title": "Forearm",
+  "tag": "make 2",
+  "need": [
+   "1 x forearm frame",
+   "1 x forearm armour"
+  ],
+  "img": "c2",
+  "text": "Slide the armour down over the frame. The tall guard goes to the back of the elbow."
+ },
+ {
+  "id": "C3",
+  "title": "Elbow and hand",
+  "tag": "make 2",
+  "need": [
+   "1 x knee or elbow clamp",
+   "1 x hand"
+  ],
+  "img": "c3",
+  "text": "Press the clamp on both pins from the back. Press the hand on the wrist ball."
+ },
+ {
+  "id": "C4",
+  "title": "Arms on",
+  "tag": "both sides",
+  "need": [
+   "2 x shoulder link",
+   "2 x shoulder cap"
+  ],
+  "img": "c4",
+  "text": "Press a shoulder link on the chest ball, then the arm on the link, then the cap from the outside."
+ },
+ {
+  "id": "D1",
+  "title": "Open one hole in the head",
+  "tag": "",
+  "need": [
+   "1 x lamp head"
+  ],
+  "img": "d1",
+  "text": "Open **one** of the two rear holes from about 4 to 7 mm, by hand, with a drill bit or a round file. Take off every sharp edge inside and out: this edge touches the sleeve for years."
+ },
+ {
+  "id": "D2",
+  "title": "Neck socket",
+  "tag": "",
+  "need": [
+   "1 x head neck socket"
+  ],
+  "img": "d2",
+  "text": "Push the stem into the slot under the head. It is a tight fit: press on a table, not in your palm. A user on the model's page printed this part at 98 % when it would not go in."
+ },
+ {
+  "id": "D3",
+  "title": "Joint box, dry",
+  "tag": "",
+  "need": [
+   "1 x joint box",
+   "1 x joint box lid",
+   "2 x 2-way lever connector"
+  ],
+  "img": "d3",
+  "text": "Try the two empty connectors in their pockets and close the lid. If the lid does not sit flat, the connectors are bigger than we drew them [measure]: stop and change the box, do not force it."
+ },
+ {
+  "id": "D4",
+  "title": "Head, dry",
+  "tag": "",
+  "need": [
+   "1 x GU10 socket",
+   "1 x GU10 LED, 7 W",
+   "1 x ring"
+  ],
+  "img": "d4",
+  "text": "Try the socket in its cradle, the bulb in the socket and the ring on the head. Nothing may be forced. Then take all three **out** again."
+ },
+ {
+  "id": "D5",
+  "title": "Box on the back",
+  "tag": "",
+  "need": [],
+  "img": "d5",
+  "text": "Press the box's peg into the square hole. It should hold when you lift the figure by the box. If it does not, one long cable tie round box and chest holds it."
+ },
+ {
+  "id": "E1",
+  "title": "Check the meter",
+  "tag": "nothing plugged in",
+  "need": [],
+  "img": "t-meter",
+  "text": "Black lead in COM, red lead in the socket marked with the ohm sign. Dial on **continuity**. Tips apart: OL or 1, no sound. Tips together: a beep. No beep? Use the lowest ohm range instead: a few ohms means connected, OL means open. Do this before every round of tests."
+ },
+ {
+  "id": "E2",
+  "title": "Look at the cord",
+  "tag": "nothing plugged in",
+  "need": [
+   "1 x cord with switch"
+  ],
+  "img": "part-cord",
+  "text": "Compare the two blades. **Same width: do not use this cord.** Then look for the wire size printed on it (18 AWG or 0.75 mm2, or thicker), and for cuts, a loose switch or a cracked plug. On most flat cord the **ribbed or striped wire is neutral** and the smooth one is live. That is a custom, not a proof: the meter decides in E3."
+ },
+ {
+  "id": "E3",
+  "title": "Prove the cord with the meter",
+  "tag": "nothing plugged in",
+  "need": [
+   "1 x cord with switch"
+  ],
+  "img": "part-cord",
+  "text": "Strip 11 mm at the two bare ends and keep them apart. Do the five tests in the picture below. Then write **LIVE** on a flag of tape on the wire that beeps with the narrow blade."
+ },
+ {
+  "id": "F1",
+  "title": "Leads through the head",
+  "tag": "unplugged",
+  "need": [
+   "1 x GU10 socket",
+   "1 x insulating sleeve"
+  ],
+  "img": "e2",
+  "text": "Slide **both** socket leads into one piece of sleeve. Pass the sleeve through the 7 mm hole from inside, and seat the socket in its cradle. At least 5 mm of sleeve stays inside the head, so no lead touches the edge of the hole."
+ },
+ {
+  "id": "F2",
+  "title": "Strip and try one connector",
+  "tag": "unplugged",
+  "need": [
+   "2 x 2-way lever connector"
+  ],
+  "img": "strip",
+  "text": "Strip each socket lead 11 mm, or the length printed on your connector. Lever up, wire to the stop, lever down, then pull firmly. It must not move, and no copper may show."
+ },
+ {
+  "id": "F3",
+  "title": "Two joints in the box",
+  "tag": "unplugged",
+  "need": [
+   "1 x joint box",
+   "2 x 2-way lever connector",
+   "2 x nylon cable tie"
+  ],
+  "img": "e3",
+  "text": "Sleeve in through the top, cord in through the bottom. **LIVE cord wire and one socket lead** in one connector, **neutral cord wire and the other lead** in the second. A GU10 bulb works either way round, so either lead will do. Push the connectors into their pockets, then tie the sleeve and the cord to their bars with one nylon tie each."
+ },
+ {
+  "id": "F4",
+  "title": "Prove the whole lamp with the meter",
+  "tag": "unplugged, bulb out",
+  "need": [],
+  "img": "part-socket",
+  "text": "Four tests, in the picture below, with the lid still open. Touch the contacts **inside** the socket's holes. Any other result means unplugged, open the connectors, and start again at F2."
+ },
+ {
+  "id": "F5",
+  "title": "Close the box",
+  "tag": "unplugged",
+  "need": [
+   "1 x joint box lid",
+   "2 x nylon cable tie"
+  ],
+  "img": "e4",
+  "text": "Tuck the leads in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle: nothing may slide. Do the four tests of F4 again."
+ },
+ {
+  "id": "F6",
+  "title": "Set the cord's way out",
+  "tag": "unplugged",
+  "need": [
+   "1 x ring",
+   "1 x GU10 LED, 7 W"
+  ],
+  "img": "e5",
+  "text": "Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade with the switch on: it must **not** beep."
+ },
+ {
+  "id": "G1",
+  "title": "Set the table",
+  "tag": "strip switched off",
+  "need": [],
+  "img": "t-power",
+  "text": "Lamp on a bare, hard table, with no paper, curtain or bedding near. Power strip switched **off**, plugged into a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Lamp switch **on**. Plug the lamp into the strip. Dry hands, dry floor."
+ },
+ {
+  "id": "G2",
+  "title": "The first ten seconds",
+  "tag": "nobody touches the lamp",
+  "need": [],
+  "img": "hero",
+  "text": "Stand back and switch on **at the strip**. The lamp lights: look, listen and smell for ten seconds. Then switch off at the strip, unplug, and feel the box, the cord and the connectors through the box. They must be as cool as the room."
+ },
+ {
+  "id": "G3",
+  "title": "The first hour, with you in the room",
+  "tag": "",
+  "need": [],
+  "img": "part-housing",
+  "text": "Light on, pointing down as it will be used. After 10, 30 and 60 minutes: strip off, unplug, and measure the red shell near the ring and near the top. An infrared or kitchen probe thermometer works. Without one: if you cannot keep a finger on it for five seconds, it is too hot."
+ }
+]
