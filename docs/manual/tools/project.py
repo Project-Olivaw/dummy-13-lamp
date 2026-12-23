@@ -3,14 +3,14 @@ NAME = "Dummy 13 Lamp"
 SUBTITLE = "A poseable printed figure that holds a GU10 LED spotlight, wired by a beginner with a meter in hand"
 SUMMARY = ("A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head and a small printed box for the two mains joints. "
            "Written for a maker who prints well and has never wired anything to the wall. "
-           "57 printed pieces from the plates used here, 2 of ours, and one ready-made cord. "
+           "57 printed pieces from the plates used here, 2 of ours, and one laptop power cord with its end cut off. "
            "Nothing has been wired or tested yet: every picture is a drawing, not a photograph.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
 VERSION = "0.1"
 PLACE_DATE = "Medellín, December 2026"
 REPO = "https://github.com/Project-Olivaw/dummy-13-lamp"
-KEYWORDS = "Dummy 13, GU10, LED, desk lamp, 3D printing, PETG, mains wiring, beginner, Colombia, RETIE"
+KEYWORDS = "Dummy 13, GU10, LED, desk lamp, 3D printing, PETG, mains wiring, soldering, heat shrink, beginner, Colombia, RETIE"
 PDF = "dummy-13-lamp-build-guide.pdf"
 STEP = "hardware/cad/joint-box.step"          # our own part; the figure and lamp parts are other people's (LICENSES.md)
 

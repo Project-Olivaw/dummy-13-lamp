@@ -6,13 +6,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]
 for f in ("Bold", "Regular"):
     fm.fontManager.addfont(os.path.join(HERE, "..", "latex", "fonts", f"SourceSansPro-{f}.otf"))
 plt.rcParams["font.family"] = "Source Sans Pro"
 INK, ORANGE, RED, BLUE, GREY, PALE, GREEN = "#1F1D1A", "#C84005", "#C81E24", "#1F5FBF", "#8A8A8A", "#F1F0EE", "#2E7D4F"
+SLV = "#F2541B"
 LIVE, NEUT = INK, "#9A9A9A"
 
 
@@ -51,10 +52,6 @@ def plug(a, x, y, w=13, h=22):
     a.add_patch(Rectangle((x - 9, y + 4), 9, 3, fc="#D9B65C", ec=INK, lw=1.5, zorder=3)); a.add_patch(Rectangle((x - 9, y - 7.6), 9, 4.6, fc="#D9B65C", ec=INK, lw=1.5, zorder=3))
 
 
-def lever(a, x, y, c=ORANGE):
-    box(a, x, y - 3.5, 13, 7, "#E3EEF2"); box(a, x + 1, y - 1.2, 11, 3.6, c, lw=1.2, r=.6, z=5)
-
-
 def meter(a, x, y, text, color, note=""):
     box(a, x, y, 24, 30, "#F7C948"); box(a, x + 3, y + 17, 18, 10, "#DDE6D5", lw=1.5, r=.6, z=4); t(a, x + 12, y + 22, text, 17, color)
     a.add_patch(Circle((x + 12, y + 9), 5, fc="#333", ec=INK, zorder=4)); a.plot([x + 12, x + 15], [y + 9, y + 12.5], color="white", lw=2.5, zorder=5)
@@ -69,56 +66,126 @@ def save(n):
     plt.savefig(os.path.join(OUT, n + ".png"), dpi=170, facecolor="white"); plt.close()
 
 
+def plug3(a, x, y, w=10):
+    """Side view of the three-pin plug, tips to the left: live, neutral, earth from top to bottom."""
+    box(a, x, y - 11, w, 22, "#3a3a3a")
+    for dy, h in ((6, 2.6), (0, 3.2)):
+        a.add_patch(Rectangle((x - 9, y + dy - h / 2), 9, h, fc="#D9B65C", ec=INK, lw=1.5, zorder=3))
+    a.add_patch(FancyBboxPatch((x - 10.5, y - 7), 11, 2, boxstyle="round,pad=.5", fc="#D9B65C", ec=INK, lw=1.5, zorder=1.8))
+
+
+def cap(a, x, y):
+    a.plot([x, x + 5], [y, y], color=INK, lw=13, zorder=6, solid_capstyle="round")
+
+
+def joint(a, x, y, w=11):
+    a.plot([x, x + w], [y, y], color="#111111", lw=15, zorder=6, solid_capstyle="butt")
+
+
 def circuit():
-    a = fig(180, 72); y1, y2 = 47, 21
-    box(a, 3, 12, 20, 44, PALE); t(a, 13, 61, "wall outlet\n120 V, 60 Hz", 14)
-    a.add_patch(Rectangle((11, y1 - 2.5), 2.2, 5, fc=INK, zorder=4)); a.add_patch(Rectangle((11, y2 - 4), 2.2, 8, fc=INK, zorder=4))
-    wire(a, [(13, y1), (128, y1), (150, y1), (150, 40)], LIVE); wire(a, [(13, y2), (128, y2), (150, y2), (150, 27)], NEUT)
-    switch(a, 48, y1, False, 20); t(a, 60, 63, "switch in\nthe LIVE wire", 15, ORANGE)
-    box(a, 93, 10, 26, 48, "#FBE9E2", ORANGE, z=1.5); lever(a, 99.5, y1); lever(a, 99.5, y2); t(a, 106, 63, "joint box", 15, ORANGE)
-    a.add_patch(Circle((150, 34), 7.5, fc="#FFF3C4", ec=INK, lw=2, zorder=5)); t(a, 150, 34, "LED\n7 W", 13)
-    t(a, 35, y1 + 7, "live:\nnarrow blade", 13); t(a, 40, y2 - 6, "neutral: wide blade", 13, "#555"); t(a, 58, 34, "ready-made cord", 14, GREY)
-    t(a, 168, 34, "socket\nleads in\na sleeve", 13, GREY); t(a, 90, 4, "7 W / 120 V = 0.06 A.  Lowest-rated part in the loop, the switch: 3 A or more.", 14)
+    a = fig(190, 80); y1, y2, y3 = 56, 38, 24
+    box(a, 3, 16, 17, 50, PALE); t(a, 11.5, 72, "wall outlet\n120 V, 60 Hz", 14)
+    for y, h in ((y1, 4.5), (y2, 7)):
+        a.add_patch(Rectangle((10, y - h / 2), 2, h, fc=INK, zorder=4))
+    a.add_patch(Circle((11, y3), 1.8, fc=INK, zorder=4))
+    wire(a, [(12, y1), (160, y1), (160, 53)], LIVE); wire(a, [(12, y2), (160, y2), (160, 41)], NEUT); wire(a, [(12, y3), (119, y3)], GREEN)
+    box(a, 30, 16, 32, 50, "#EDEDED", z=1.5); t(a, 46, 72, "power strip", 15, RED); switch(a, 36, y1, False, 20)
+    t(a, 85, 61, "live", 14); t(a, 85, 43, "neutral", 14, "#555"); t(a, 85, 29, "earth", 14, GREEN); t(a, 85, 72, "cut laptop cord", 14, GREY)
+    box(a, 107, 15, 30, 51, "#FBE9E2", ORANGE, z=1.5); joint(a, 119, y1); joint(a, 112, y2); cap(a, 119, y3); t(a, 122, 72, "joint box", 15, ORANGE)
+    a.add_patch(Circle((160, 47), 7.5, fc="#FFF3C4", ec=INK, lw=2, zorder=5)); t(a, 160, 47, "LED\n7 W", 13)
+    t(a, 179, 47, "socket\nleads in\na sleeve", 13, GREY); t(a, 156, 24, "earth: capped,\njoined to nothing", 13, GREEN)
+    t(a, 95, 7, "7 W / 120 V = 0.06 A.  The cord is listed for 2.5 A.", 15)
     save("circuit")
 
 
+def face(a, x, y, plug, cut=False):
+    """Outlet or plug seen from the front with the earth DOWN. NEMA 5-15: outlet neutral left, live right; plug mirrored."""
+    c, fc = ("#D9B65C", "#3a3a3a") if plug else (INK, PALE)
+    box(a, x, y, 38, 42, fc, z=2)
+    for left in (True, False):
+        neutral = left != plug
+        h = 13 if neutral else 10.4
+        a.add_patch(Rectangle((x + (10 if left else 25), y + 26 - h / 2), 3, h, fc=c, ec=INK, lw=1.5, zorder=4))
+    if cut:
+        a.plot([x + 13, x + 25], [y + 5, y + 15], color=RED, lw=5, zorder=6); a.plot([x + 13, x + 25], [y + 15, y + 5], color=RED, lw=5, zorder=6)
+    else:
+        a.add_patch(Circle((x + 19, y + 10), 3, fc=c, ec=INK, lw=1.5, zorder=4))
+
+
 def plug_ends():
-    a = fig(180, 74)
-    t(a, 30, 69, "outlet, seen from the front", 14); box(a, 12, 18, 36, 44, PALE)
-    a.add_patch(Rectangle((20, 35), 3, 17, fc=INK, zorder=4)); a.add_patch(Rectangle((36, 38), 3, 12.6, fc=INK, zorder=4)); a.add_patch(Circle((30, 27), 3, fc=INK, zorder=4))
-    t(a, 14, 12, "wide:\nneutral", 13, "#555"); t(a, 45, 12, "narrow:\nlive", 13); 
-    t(a, 88, 69, "the plug you want", 14, GREEN); box(a, 72, 34, 32, 27, "#3a3a3a")
-    a.add_patch(Rectangle((79, 17), 7.9, 17, fc="#D9B65C", ec=INK, lw=1.5)); a.add_patch(Rectangle((93, 17), 6.3, 17, fc="#D9B65C", ec=INK, lw=1.5))
-    t(a, 83, 12, "7.9 mm", 13); t(a, 97, 12, "6.3 mm", 13); t(a, 89, 5, "one blade is wider: it fits one way", 13, GREEN)
-    t(a, 148, 69, "send this back", 14, RED); box(a, 132, 34, 32, 27, "#8a8a8a")
-    a.add_patch(Rectangle((139, 17), 6.3, 17, fc="#D9B65C", ec=INK, lw=1.5)); a.add_patch(Rectangle((152, 17), 6.3, 17, fc="#D9B65C", ec=INK, lw=1.5))
-    t(a, 148, 12, "same width", 13); t(a, 148, 5, "fits both ways: the switch may\nend up in the neutral", 13, RED); save("plug")
+    a = fig(180, 80)
+    face(a, 14, 20, False); t(a, 33, 72, "outlet, facing you,\nround hole down", 14); t(a, 25, 14, "neutral", 14, "#555"); t(a, 42, 14, "live", 14)
+    face(a, 72, 20, True); t(a, 91, 72, "plug, blades facing you,\nround pin down", 14, GREEN); t(a, 82, 14, "LIVE", 15); t(a, 100, 14, "neutral", 14, "#555"); t(a, 91, 6, "pin down: Live is on the Left", 15, GREEN)
+    face(a, 130, 20, True, True); t(a, 149, 72, "never cut the pin off,\nnever use an adapter", 14, RED); t(a, 149, 11, "no round hole at the wall:\nuse another outlet", 14, RED); save("plug")
 
 
 def routes():
-    a = fig(180, 84)
-    def row(y, title, c):
-        t(a, 4, y + 17, title, 14, c, ha="left"); plug(a, 14, y, 10, 17)
-    row(58, "Route A: ready-made cord with its own switch.  Two joints, both inside the box.", GREEN)
-    wire(a, [(24, 60.5), (145, 60.5)], LIVE, 4); wire(a, [(24, 55.5), (145, 55.5)], NEUT, 4); switch(a, 50, 60.5, False, 18); t(a, 59, 50, "closed, factory-made", 12, GREY)
-    box(a, 112, 48, 23, 20, "#FBE9E2", ORANGE, z=1.5); lever(a, 117, 62.2); lever(a, 117, 53.8)
-    row(18, "Route B: plug cord and the loose rocker.  Two joints and two open blades to cover and hold.", RED)
-    wire(a, [(24, 20.5), (145, 20.5)], LIVE, 4); wire(a, [(24, 15.5), (145, 15.5)], NEUT, 4)
-    box(a, 78, 23, 14, 9, "#3a3a3a"); a.add_patch(Rectangle((80, 16.5), 2, 7, fc="#D9B65C", ec=RED, lw=2, zorder=8)); a.add_patch(Rectangle((88, 16.5), 2, 7, fc="#D9B65C", ec=RED, lw=2, zorder=8))
-    a.add_patch(Rectangle((82, 19), 6, 3, fc="white", zorder=7)); t(a, 85, 7, "bare blades, live:\nneed a closed box and strain relief", 12, RED)
-    box(a, 112, 8, 23, 20, "white", RED, z=1.5); lever(a, 117, 22.2); lever(a, 117, 13.8)
-    for y in (58, 18):
+    a = fig(180, 92)
+    t(a, 4, 86, "Main: the cut laptop cord, switched at the power strip.", 15, GREEN, ha="left")
+    box(a, 4, 58, 26, 21, "#EDEDED", z=1.5); switch(a, 9, 67.5, False, 16); t(a, 17, 54, "strip", 13, GREY); plug3(a, 41, 68, 8)
+    wire(a, [(49, 74), (145, 74)], LIVE, 4); wire(a, [(49, 68), (145, 68)], NEUT, 4); wire(a, [(49, 62), (112, 62)], GREEN, 4)
+    box(a, 102, 57, 28, 22, "#FBE9E2", ORANGE, z=1.5); joint(a, 114, 74, 10); joint(a, 107, 68, 10); cap(a, 112, 62); t(a, 75, 57, "earth wire: capped", 13, GREEN)
+    t(a, 4, 42, "Other way: a ready-made lamp cord with a switch, one blade wider.", 15, BLUE, ha="left")
+    plug(a, 14, 24, 10, 17); wire(a, [(24, 27), (145, 27)], LIVE, 4); wire(a, [(24, 21), (145, 21)], NEUT, 4); switch(a, 50, 27, False, 18)
+    box(a, 102, 13, 28, 21, "#FBE9E2", ORANGE, z=1.5); joint(a, 114, 27, 10); joint(a, 107, 21, 10); t(a, 59, 14, "closed, factory-made", 13, GREY); t(a, 90, 5, "Both: two soldered joints, each under two tubes.", 15)
+    for y in (71, 24):
         a.add_patch(Circle((151, y), 7, fc="#FFF3C4", ec=INK, lw=2, zorder=5)); t(a, 151, y, "LED", 13)
     save("routes")
 
 
-def strip():
-    a = fig(150, 62)
-    wire(a, [(6, 44), (52, 44)], LIVE, 12); a.plot([52, 70], [44, 44], color="#C77B3B", lw=8, zorder=3)
-    a.annotate("", (52, 35), (70, 35), arrowprops=dict(arrowstyle="<->", color=BLUE, lw=2.5)); t(a, 61, 30, "11 mm", 22, BLUE); t(a, 34, 54, "strip, no nicks", 20)
-    box(a, 96, 34, 40, 18, "#E3EEF2"); wire(a, [(76, 43), (98, 43)], LIVE, 12); a.plot([98, 116], [43, 43], color="#C77B3B", lw=8, zorder=4)
-    box(a, 100, 47, 32, 5, ORANGE, r=1); t(a, 116, 58, "lever down: held", 20, ORANGE); t(a, 116, 28, "no copper outside", 20)
-    t(a, 75, 12, "One wire per hole. Wire to the stop,\nlever down, then pull.\nNo tape, no twisted joints.", 21); save("strip")
+CU = "#C77B3B"
+
+
+def core(a, x0, x1, y, c, lw=16):
+    a.plot([x0, x1], [y, y], color=c, lw=lw, zorder=3, solid_capstyle="butt")
+
+
+def coil(a, x0, n, y, step=2.0):
+    for k in range(n):
+        a.plot([x0 + k * step, x0 + k * step + 1.4], [y - 2.6, y + 2.6], color=CU, lw=5, zorder=5, solid_capstyle="round")
+
+
+def splice():
+    a = fig(180, 128); lead = "#8C9099"
+    t(a, 45, 123, "1  tubes on first, then strip 28 mm", 15); y = 104
+    core(a, 4, 14, y, INK); core(a, 14, 32, y, CU, 7); core(a, 58, 88, y, lead); core(a, 40, 58, y, CU, 7)
+    a.add_patch(Rectangle((61, y - 3.2), 11, 6.4, fc="#777", ec=INK, lw=1.5, zorder=5)); a.add_patch(Rectangle((74, y - 4), 11, 8, fc="#555", ec=INK, lw=1.5, zorder=5)); t(a, 70, y - 10, "two tubes on the socket lead", 13, GREY); t(a, 12, y - 10, "cord wire", 13, GREY)
+    t(a, 135, 123, "2  cross in the middle and wrap", 15)
+    core(a, 96, 122, y, INK); core(a, 150, 176, y, lead); a.plot([122, 150], [y, y], color=CU, lw=6, zorder=3); coil(a, 126, 4, y); coil(a, 139, 4, y); t(a, 136, y - 10, "3 or more tight turns each way", 13, GREY)
+    t(a, 45, 82, "3  pull, then solder", 15); y = 63
+    core(a, 4, 32, y, INK); core(a, 58, 88, y, lead); a.add_patch(FancyBboxPatch((33, y - 2.4), 24, 4.8, boxstyle="round,pad=.6", fc="#C9CDD2", ec=INK, lw=1.5, zorder=5)); t(a, 45, y - 10, "shiny, smooth, no spike", 13, GREY)
+    t(a, 135, 82, "4  two tubes, one over the other", 15)
+    core(a, 96, 176, y, INK); a.plot([150, 176], [y, y], color=lead, lw=16, zorder=3.1, solid_capstyle="butt")
+    a.add_patch(Rectangle((112, y - 5.6), 48, 11.2, fc="#D8DADC", ec=INK, lw=1.8, zorder=4)); a.add_patch(Rectangle((115, y - 4.2), 42, 8.4, fc="#8E9296", ec=INK, lw=1.5, zorder=5)); a.add_patch(Rectangle((129, y - 2.4), 14, 4.8, fc="#E6E8EA", ec=INK, lw=1.2, zorder=6))
+    for x0, x1 in ((115, 129), (143, 157)):
+        a.annotate("", (x0, y - 9.5), (x1, y - 9.5), arrowprops=dict(arrowstyle="<->", color=BLUE, lw=2.2))
+    t(a, 136, y - 14.5, "10 mm or more past the metal, each side", 13, BLUE)
+    t(a, 90, 38, "Never like this", 15, RED); y = 24
+    a.add_patch(Rectangle((14, y - 7), 50, 14, fc="#D8DADC", ec=RED, lw=2.5, zorder=2)); core(a, 4, 74, y + 3, INK, 9); core(a, 4, 74, y - 3, "#B9BCC0", 9)
+    for dy in (3, -3):
+        a.plot([32, 46], [y + dy, y + dy], color=CU, lw=8, zorder=5)
+    t(a, 39, 9, "one tube round both bare joints", 13, RED)
+    core(a, 100, 126, y, INK); core(a, 146, 172, y, lead); a.plot([126, 146], [y, y], color=CU, lw=6, zorder=3); a.add_patch(Polygon([(134, y + 1), (137, y + 10), (139, y + 1)], fc="#C9CDD2", ec=RED, lw=2, zorder=6))
+    t(a, 136, 9, "a spike, tape, or a twist with no solder", 13, RED); save("splice")
+
+
+def stagger():
+    a = fig(180, 70); lead = "#8C9099"
+    box(a, 4, 22, 36, 26, "#3a3a3a", z=2); t(a, 22, 35, "jacket", 15, "white")
+    core(a, 40, 78, 44, INK, 12); core(a, 40, 56, 35, "#fff", 12); wire(a, [(40, 35), (58, 35)], GREEN, 11); core(a, 40, 98, 26, INK, 14); core(a, 40, 98, 26, "white", 10)
+    core(a, 78, 156, 44, lead, 12); core(a, 98, 156, 26, lead, 12)
+    for x, y in ((62, 44), (88, 26)):
+        a.plot([x, x + 34], [y, y], color="#111", lw=20, zorder=5, solid_capstyle="butt"); a.plot([x + 12, x + 22], [y, y], color=CU, lw=5, zorder=6, solid_capstyle="butt")
+    a.plot([52, 64], [35, 35], color="#111", lw=17, zorder=5, solid_capstyle="round"); box(a, 156, 20, 18, 30, SLV, z=2); t(a, 165, 35, "sleeve", 13, "white")
+    t(a, 79, 54, "live joint", 14); t(a, 105, 15.5, "neutral joint", 14); t(a, 80, 35, "earth: cap", 13, GREEN); t(a, 90, 64, "The bare parts (copper colour) never lie side by side", 15)
+    t(a, 90, 6, "Live cord wire: 15 mm shorter.  Neutral socket lead: 15 mm shorter.  Earth: 20 mm.", 14); save("stagger")
+
+
+def cord_cut():
+    a = fig(180, 62)
+    plug3(a, 16, 34, 12); core(a, 28, 122, 34, "#2b2b2b", 26); box(a, 122, 22, 30, 24, "#3a3a3a"); t(a, 137, 34, "C5 end", 14, "white")
+    a.plot([112, 112], [20, 48], color=RED, lw=4, ls=(0, (2, 1)), zorder=6); t(a, 112, 53, "1  cut here", 15, RED); t(a, 137, 16, "2  cut the stump flush\nand throw it away", 13, RED)
+    t(a, 22, 53, "bag over the plug", 15, ORANGE); box(a, 1.5, 19, 32, 30, "none", ORANGE, lw=3, z=7); t(a, 70, 12, "3  the plug stays in its bag until chapter G", 14, ORANGE); save("cut")
 
 
 def meter_check():
@@ -128,38 +195,36 @@ def meter_check():
     t(a, 75, 52, "Dial on continuity. 0.3 is only an example.", 18); save("t-meter")
 
 
-def cord_panel(a, x, y, on, ends, text, c, title):
-    """ends: which two of n(arrow blade) w(ide blade) l(ive end) z(neutral end) the probes touch"""
-    plug(a, x + 9, y, 9, 18); wire(a, [(x + 18, y + 5.5), (x + 74, y + 5.5)], LIVE, 4); wire(a, [(x + 18, y - 5.3), (x + 74, y - 5.3)], NEUT, 4)
-    switch(a, x + 34, y + 5.5, on, 16); t(a, x + 42, y + 17, "ON" if on else "OFF", 13, ORANGE)
-    for yy in (5.5, -5.3):
-        a.plot([x + 74, x + 79], [y + yy] * 2, color="#C77B3B", lw=4, zorder=3)
-    P = {"n": (x + 1, y + 5.5), "w": (x + 1, y - 5.3), "l": (x + 78, y + 5.5), "z": (x + 78, y - 5.3)}
-    side = {"n": x - 2.6, "w": x - 1.2, "l": x + 85.4, "z": x + 85.4}  # leads run outside, over no other contact
-    for e, col, d in zip(ends, (RED, BLUE), (0, 3)):
-        px, py = P[e]; sx = side[e]
-        probe(a, [(x + 42 + (-5 if px < x + 40 else 5), y - 17), (sx, y - 15 - d), (sx, py), (px, py)], col)
-    box(a, x + 29, y - 22, 26, 9, "#DDE6D5", r=1, z=8); t(a, x + 42, y - 17.5, text, 14, c, z=9); t(a, x + 42, y + 24, title, 13)
+def cord_panel(a, x, y, ends, text, c, title, lamp=False):
+    """Contacts: L N E at the plug (left), l n e at the far end (right). Leads run outside, over no other contact."""
+    plug3(a, x + 12, y, 8); Y = {"l": y + 6, "n": y, "e": y - 6}
+    for k, col in (("l", LIVE), ("n", NEUT), ("e", GREEN)):
+        far = x + 72 if not (lamp and k == "e") else x + 58
+        wire(a, [(x + 20, Y[k]), (far, Y[k])], col, 4)
+        if not lamp: a.plot([x + 72, x + 77], [Y[k]] * 2, color=CU, lw=4, zorder=3)
+    if lamp:
+        box(a, x + 48, y - 10, 15, 20, "#FBE9E2", ORANGE, z=1.5); joint(a, x + 53, Y["l"], 7); joint(a, x + 50, Y["n"], 7); a.plot([x + 56, x + 58], [Y["e"]] * 2, color=INK, lw=11, zorder=6, solid_capstyle="round")
+        box(a, x + 71, y - 5, 10, 16, "#F3F1EC", z=2.5)
+        for k in "ln": a.add_patch(Circle((x + 76, Y[k]), 2, fc="#444", ec=INK, zorder=4))
+    side = {"L": x - 1.5, "N": x + .2, "E": x - 1.5, "l": x + 84, "n": x + 84, "e": x + 84}
+    for i, (e, col, d) in enumerate(zip(ends, (RED, BLUE), (0, 3))):
+        left = e.isupper(); px = x + (4 if e != "E" else 2.5) if left else x + (76 if lamp else 76); py = Y[e.lower()]; sx = side[e] - (1.8 * i if left else 0)
+        probe(a, [(x + 42 + (-5 if left else 5), y - 18), (sx, y - 16 - d), (sx, py), (px, py)], col)
+    box(a, x + 28, y - 23, 28, 9, "#DDE6D5", r=1, z=8); t(a, x + 42, y - 18.5, text, 14, c, z=9); t(a, x + 42, y + 16, title, 13.5)
 
 
 def t_cord():
-    a = fig(180, 156)
-    cord_panel(a, 4, 122, True, "nl", "beep", GREEN, "1  narrow blade to live end, ON"); cord_panel(a, 94, 122, False, "nl", "O L, silent", INK, "2  the same, switch OFF")
-    cord_panel(a, 4, 70, True, "wz", "beep", GREEN, "3  wide blade to neutral end, ON"); cord_panel(a, 94, 70, False, "wz", "still beeps", GREEN, "4  the same, OFF: still beeps")
-    cord_panel(a, 49, 20.5 + 4, True, "nw", "O L, silent", INK, "5  blade to blade, ON: silent"); save("t-cord")
-
-
-def lamp_panel(a, x, y, on, ends, text, c, title):
-    cord_panel(a, x, y, on, ends, text, c, title)
-    box(a, x + 60, y - 10, 11, 20, "#FBE9E2", ORANGE, z=5); box(a, x + 75, y - 10, 9, 20, "#F3F1EC", z=2.5)
-    for yy in (5.5, -5.3):
-        a.add_patch(Circle((x + 79.5, y + yy), 2.4, fc="#444", ec=INK, zorder=4))
+    a = fig(184, 146)
+    cord_panel(a, 5, 122, "Ll", "beep", GREEN, "1  live blade to one wire: mark it LIVE"); cord_panel(a, 97, 122, "Nn", "beep", GREEN, "2  neutral blade: mark NEUTRAL")
+    cord_panel(a, 5, 74, "Ee", "beep", GREEN, "3  round pin: mark EARTH"); cord_panel(a, 97, 74, "LN", "O L, silent", INK, "4  blade to blade")
+    cord_panel(a, 5, 26, "EL", "O L, silent", INK, "5  round pin to live blade"); cord_panel(a, 97, 26, "EN", "O L, silent", INK, "6  round pin to neutral blade"); save("t-cord")
 
 
 def t_lamp():
-    a = fig(180, 104)
-    lamp_panel(a, 3, 72, True, "nw", "O L, silent", INK, "1  blade to blade, ON and OFF: silent"); lamp_panel(a, 93, 72, True, "nl", "beep", GREEN, "2  narrow blade to one contact, ON")
-    lamp_panel(a, 3, 24, False, "nl", "O L, silent", INK, "3  the same contact, OFF: silent"); lamp_panel(a, 93, 24, False, "wz", "beep", GREEN, "4  wide blade to the other: always beeps"); save("t-lamp")
+    a = fig(184, 146)
+    cord_panel(a, 5, 122, "LN", "O L, silent", INK, "1  blade to blade", True); cord_panel(a, 97, 122, "Ll", "beep", GREEN, "2  live blade to one contact", True)
+    cord_panel(a, 5, 74, "Nn", "beep", GREEN, "3  neutral blade to the other contact", True); cord_panel(a, 97, 74, "EL", "O L, silent", INK, "4  round pin to live blade", True)
+    cord_panel(a, 5, 26, "EN", "O L, silent", INK, "5  round pin to neutral blade", True); cord_panel(a, 97, 26, "El", "O L, silent", INK, "6  round pin to each socket contact", True); save("t-lamp")
 
 
 def first_power():
@@ -174,5 +239,5 @@ def first_power():
     a.add_patch(FancyArrowPatch((26, 12), (40, 32), arrowstyle="-|>", mutation_scale=22, color=BLUE, lw=4, zorder=8)); t(a, 24, 8, "your hand goes here, and nowhere else", 20, BLUE, ha="left"); save("t-power")
 
 
-for f in (circuit, plug_ends, routes, strip, meter_check, t_cord, t_lamp, first_power):
+for f in (circuit, plug_ends, routes, splice, stagger, cord_cut, meter_check, t_cord, t_lamp, first_power):
     f()

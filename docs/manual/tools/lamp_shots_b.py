@@ -14,7 +14,9 @@ P, PT = figure(REST)
 HEAD = np.eye(4); HEAD[:3, :3] = np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]], float)     # lying as on the figure: light to the front (-Y)
 BACK = (1, 1.15, .6)
 HOLE = (0, 10.5, 28.3)                       # the dome's wire hole, in the head's axes
-CY = 7.6                                     # pocket centres in the joint box
+RED_SW = (.8, .05, .03)
+CY = 13.7                                    # middle of the joint box's side channels
+EARTH, SHRINK = (.12, .42, .16), (.045, .045, .05)
 
 
 def connector(s, y, M=E4, lift=(0, 0, 0)):
@@ -26,26 +28,54 @@ def connector(s, y, M=E4, lift=(0, 0, 0)):
         s.tube([np.array([x, y + k, .3]) + d, np.array([x, y + k, .7]) + d], 1.9, (.1, .1, .1), "entry", m=M)
 
 
-def ties(s, M=E4, zs=(-24, 18), lift=0.0):
+def ties(s, M=E4, zs=(-30, 30), lift=0.0):
     for z in zs:
         x0, x1, y = -1.0, -27.2, 20.0
         s.tube([(x0, -y, z), (x0, y, z), (x1, y, z), (x1, -y, z), (x0, -y, z)], 1.5, TIE, "tie", smooth=False, m=M)
         s.box((4, 6, 5), (x1 - 1.0, 9, z), TIE, M, "tiehead", .6)
 
 
-def wires(s, M=E4, cord_down=30, sleeve_up=30, head=None):
-    """Everything that enters the box: the cord from below, the two leads in their sleeve from above."""
-    s.twin([(-13.5, 0, -36 - cord_down), (-13.5, 0, -40), (-12.2, 0, -32), (-11.3, 0, -26), (-12, 0, -18)], 1.45, CORD, (0, 1, 0), m=M)
-    for sg, col in ((1, LIVE), (-1, NEUTRAL)):
-        s.tube([(-12, sg * 1.4, -18), (-11.5, sg * 2.6, -13), (-9, sg * 4.2, -7), (-7.4, sg * 4.5, -2), (-7.4, sg * 4.5, 1)], 1.35, col, "core", m=M)
-        s.tube([(-13.2, sg * 1.3, 16), (-16, sg * 5, 11), (-17, sg * 10.2, 3), (-15.5, sg * 10.7, -8), (-11, sg * 10.7, -12), (-7.8, sg * 10.7, -7), (-7.4, sg * 10.7, 1)], 1.35, (.55, .56, .6), "lead", m=M)
-    if head is None:
-        s.tube([(-13.2, 0, 15), (-11.6, 0, 21.5), (-13.2, 0, 27), (-13.5, 0, 28 + sleeve_up)], 3.0, SLEEVE, "sleeve", m=M)
-    for z, w in ((-26, 3.4), (21.5, 3.6)):                      # the two inner cable ties round their bars
-        s.tube([(-5, 0, z - 3.4), (-14.8, 0, z - 3.2), (-14.8, 0, z + 3.2), (-5, 0, z + 3.4), (-5, 0, z - 3.4)], 1.1, TIE, "innertie", smooth=False, m=M)
+def flat(s, pts, r=1.45, side=(0, 1, 0), m=None):
+    """The flat three-wire cord, 8 x 3 mm: three wires side by side in one jacket."""
+    side = np.asarray(side, float)
+    for k in (-1, 0, 1):
+        s.tube([np.asarray(p, float) + k * 1.8 * r * side for p in pts], r, CORD, "cord", m=m)
+
+
+JOINTS = {1: -2.0, -1: 10.0}                  # height of each joint's middle: live low (+y), neutral high (-y)
+
+
+def wires(s, M=E4, cord_down=30, sleeve_up=30, lift=(0, 0, 0), tied=True):
+    """The finished wiring as it lies in the box: cord from below, both leads in their sleeve from above."""
+    d = np.asarray(lift, float)
+    tube = lambda pts, *a: s.tube([np.asarray(p, float) + d for p in pts], *a, m=M)
+    flat(s, [np.array(p) + d for p in [(-13.5, 0, -37 - cord_down), (-13.5, 0, -41), (-13.2, 0, -35), (-11.6, 0, -26), (-12, 0, -21)]], m=M)
+    lo, hi = JOINTS[1], JOINTS[-1]
+    tube([(-12, 2.6, -21.5), (-12.5, 5.5, -19), (-12, 10, -22), (-10, 13, -25.5), (-8, CY, -23), (-8, CY, lo - 14)], 1.3, LIVE, "core")
+    tube([(-12, -2.6, -21.5), (-12, -6, -17.5), (-10, -11.5, -15.5), (-8, -CY, -11), (-8, -CY, hi - 14)], 1.3, NEUTRAL, "core")
+    tube([(-12, 0, -21.5), (-12, 0, -12)], 1.3, EARTH, "core"); tube([(-12, 0, -13.5), (-12, 0, 2)], 2.5, SHRINK, "cap"); tube([(-12, 0, 1.5), (-12, 0, 6)], 1.5, SHRINK, "cap")
+    tube([(-13.4, 1.3, 29), (-14.5, 5.5, 28.5), (-12, 11.5, 26), (-9, CY, lo + 22), (-8, CY, lo + 14)], 1.3, (.55, .56, .6), "lead")
+    tube([(-13.4, -1.3, 29), (-13, -7, 29), (-10, -12.5, 29.5), (-8, -CY, hi + 18.5), (-8, -CY, hi + 14)], 1.3, (.55, .56, .6), "lead")
+    for sg, z in JOINTS.items():
+        tube([(-8, sg * CY, z - 17.5), (-8, sg * CY, z + 17.5)], 3.3, SHRINK, "joint")
+    tube([(-13.3, 0, 28), (-11.8, 0, 33.5), (-13.3, 0, 39), (-13.5, 0, 40 + sleeve_up)], 3.0, SLEEVE, "sleeve")
+    for z in (-26, 33.5) if tied else ():                                       # the two inner cable ties round their bars
+        tube([(-5, 0, z - 3.4), (-15, 0, z - 3.2), (-15, 0, z + 3.2), (-5, 0, z + 3.4), (-5, 0, z - 3.4)], 1.1, TIE, "innertie")
 
 
 # ---------------------------------------------------------------- the lamp in its pose
+def strip(s, at):
+    """A power strip with its own switch, and the lamp's plug in it. Its own cord leaves out of the picture."""
+    x, y, z = at
+    s.box((46, 128, 24), (x, y, z + 12), (.82, .82, .8), name="strip", bevel=5)
+    s.box((20, 14, 5), (x, y - 48, z + 25), RED_SW, name="stripswitch", bevel=1.5)
+    for k in (-20, 16):
+        for dx, w in ((-6.3, 7.9), (6.3, 6.3)):                # facing you with the earth hole down: wide on the left
+            s.box((2, w, 1), (x + dx, y + k, z + 24.1), (.05, .05, .05), name="slot")
+        s.lathe([(2.4, 0), (2.4, .7)], np.array([[1, 0, 0, x], [0, 1, 0, y + k - 11], [0, 0, 1, z + 24], [0, 0, 0, 1.0]]), (.05, .05, .05), name="earthhole", n=24)
+    s.box((24, 27, 20), (x, y + 42, z + 34), (.05, .05, .055), name="plug", bevel=5)
+
+
 def lamp(s, lit=0.0, cord=True, pale=False, skip=()):
     Q, T = figure(LAMP)
     for n, m in Q.items():
@@ -55,17 +85,13 @@ def lamp(s, lit=0.0, cord=True, pale=False, skip=()):
     s.part("BOX", B); s.part("LID", B); ties(s, B)
     s.bulb(H, lit); s.socket(H)
     a, b = AT(H, (0, 6, 24)), AT(H, HOLE)
-    up = AT(H, (0, 14, 36)); top = AT(B, (-13.5, 0, 24)); over = AT(B, (-14.5, 0, 38))
+    up = AT(H, (0, 14, 36)); top = AT(B, (-13.5, 0, 36)); over = AT(B, (-14.5, 0, 50))
     s.tube([a, b, up, (up + over) / 2 + np.array([0, 3, 1]), over, top], 3.0, SLEEVE, "sleeve")
     floor = min((o.matrix_world @ v.co).z for o in s.s.objects if o.name[:3] in ("A05", "A06") for v in o.data.vertices)
     if cord:
         z = floor + 1.6
-        p = [AT(B, (-13.5, 0, -30)), AT(B, (-13.5, 0, -52)), (6, 74, floor + 55), (14, 92, floor + 14), (34, 118, z), (95, 135, z), (150, 120, z)]
-        s.twin(p, 1.5, CORD, (0, 1, 0)); s.box((44, 19, 13), (170, 118, floor + 6.5), (.05, .05, .055), name="switch", bevel=4)
-        s.box((13, 9, 4), (172, 118, floor + 13.5), ORANGE, name="rocker", bevel=1.5)
-        s.twin([(190, 117, z), (215, 112, z), (232, 88, z), (234, 62, z + 5)], 1.5, CORD, (1, 0, 0)); s.box((22, 26, 15), (234, 48, floor + 7.5), (.05, .05, .055), name="plug", bevel=4)
-        for k, w in ((-6.3, 6.3), (6.3, 7.9)):
-            s.box((1.5, 17, w), (234 + k, 28, floor + 7.5), (.7, .55, .25), name="blade")
+        p = [AT(B, (-13.5, 0, -30)), AT(B, (-13.5, 0, -52)), (6, 74, floor + 55), (14, 92, floor + 14), (34, 116, z), (80, 128, z), (120, 112, z + 4), (146, 92, floor + 27), (160, 80, floor + 33)]
+        flat(s, p); strip(s, (172, 58, floor))
     return Q, T, floor
 
 
@@ -102,13 +128,13 @@ def thumb(name, scale, view, draw, center=(0, 0, 0)):
 
 def head_map():
     Q, T, floor = None, None, None
-    s = Shot("map", (1, -1.2, .42), (75, 40, 18), 520, (1700, 1450))
+    s = Shot("map", (1, -1.2, .42), (75, 25, 12), 520, (1700, 1450))
     Q, T, floor = lamp(s)
     H, B = Q["HD"], Q["BP"]
     s.label("A  torso", Q["A14"][:3, 3], 330, 60); s.label("B  legs, two", Q["A19"][:3, 3], -300, 60)
     s.label("C  arms, two", Q["A11"][:3, 3], -330, -40); s.label("D  lamp head: bulb, socket", AT(H, (0, 0, -20)), -300, -150)
     s.label("D  joint box: both mains joints", AT(B, (-28, 0, 0)), 470, -60); s.label("sleeve: no bare lead", AT(H, (6, 19, 34)), 380, -90)
-    s.label("inline switch", (170, 118, floor + 14), 40, -190); s.label("plug: one wide blade", (234, 40, floor + 10), -40, 130)
+    s.label("three-pin plug", (172, 100, floor + 44), 60, -200); s.label("the switch is on the strip", (172, 10, floor + 28), -60, 220)
     s.save()
 
 
@@ -125,11 +151,10 @@ def d2():
 
 
 def d3():
-    s = Shot("d3", (-1, -.62, .5), (-18, 0, -4), 150, (1500, 1150)); s.part("BOX"); s.part("LID", lift=(-46, 0, 0))
-    connector(s, -CY); connector(s, CY)
-    s.arrow((-58, 0, -4), (-31, 0, -4))
-    s.label("sleeve comes in here", (-13.5, 0, 28), 60, -120); s.label("cord comes in here", (-13.5, -2, -36), 330, 60)
-    s.label("bar: tie the cord to it", (-9, -5, -26), 430, 10); s.label("lever connectors, two", (-12, -CY, 9), 420, -90); s.label("peg into the back", (18, -3.6, -11.4), 170, 130); s.save()
+    s = Shot("d3", (-1, -.62, .5), (-18, 0, 2), 165, (1500, 1200)); s.part("BOX"); s.part("LID", lift=(-46, 0, 0))
+    s.arrow((-58, 0, 2), (-31, 0, 2))
+    s.label("slot for the sleeve", (-20, 0, 40), 60, -110); s.label("slot for the cord", (-20, -2, -36), 360, 90)
+    s.label("bars for the cable ties", (-9, -5, -26), 430, 10); s.label("two ribs, two channels", (-19, -8.6, 12), 440, -90); s.label("tongues close the slots", (-62, 0, 38), -40, -190); s.save()
 
 
 def d4():
@@ -159,50 +184,67 @@ def e2():
     s.label("sleeve starts inside the head", a, -330, -140); s.label("both leads in one sleeve", AT(H, (-4, 22, 56)), 120, -210); s.save()
 
 
-def e3(name="e3", labels=True):
-    s = Shot(name, (-1, -.34, .28), (-14, 0, -4), 128, (1400, 1400)); s.part("BOX", pale=True); connector(s, -CY); connector(s, CY); wires(s, sleeve_up=22, cord_down=22)
-    if labels:
-        s.label("sleeve, tied to its bar", (-14.8, 0, 22), 390, -110); s.label("live joint", (-13, CY, 14), -330, -130); s.label("neutral joint", (-13, -CY, 14), 370, 20)
-        s.label("cord, tied to its bar", (-14.8, 0, -26), 390, 70); s.label("leads loop, not pulled tight", (-13, 10.7, -11), -330, 120)
-    s.save()
+def e3():
+    s = Shot("e3", (-1, -.05, .16), (-14, 0, 2), 142, (1500, 1450)); s.part("BOX", pale=True); wires(s, sleeve_up=20, cord_down=20)
+    s.label("sleeve, tied to its bar", (-15, 0, 34), 400, -90); s.label("live joint, own channel", (-11.3, CY, -2), -370, -90); s.label("neutral joint, own channel", (-11.3, -CY, 8), 390, 0)
+    s.label("cord, tied to its bar", (-15, 0, -26), 400, 80); s.label("earth wire: capped, joined to nothing", (-14.5, 0, -4), -380, 250); s.save()
 
 
 def e4():
-    s = Shot("e4", (-1, -.62, .5), (-16, 0, -4), 140, (1500, 1150)); s.part("BOX", pale=True); s.part("LID", lift=(-40, 0, 0)); connector(s, -CY); connector(s, CY); wires(s, sleeve_up=20, cord_down=20)
-    s.arrow((-54, 0, -4), (-32, 0, -4)); s.save()
+    s = Shot("e4", (-1, -.62, .5), (-16, 0, 2), 155, (1500, 1200)); s.part("BOX", pale=True); s.part("LID", lift=(-40, 0, 0)); wires(s, sleeve_up=18, cord_down=18)
+    s.arrow((-54, 0, 2), (-32, 0, 2)); s.save()
 
 
 def e5():
-    s = Shot("e5", (.8, 1.25, .5), (40, 40, 5), 470, (1500, 1450)); Q, T, floor = lamp(s)
+    s = Shot("e5", (.8, 1.25, .5), (70, 45, 0), 520, (1600, 1450)); Q, T, floor = lamp(s)
     H, B = Q["HD"], Q["BP"]
     s.label("slack loop: the neck can turn", AT(H, (0, 18, 44)), 330, -120); s.label("two cable ties hold the lid", AT(B, (-28, 5, 18)), 420, 30)
-    s.label("cord hangs free, no joint pinches it", AT(B, (-13.5, 0, -56)), 380, 120); s.save()
+    s.label("cord hangs free, no joint pinches it", AT(B, (-13.5, 0, -56)), 330, 60); s.save()
+
+
+def f5():
+    """The two shrunk joints and the capped earth on the bench, laid out straight."""
+    s = Shot("f5", (.35, -1, 1.1), (0, 0, 0), 190, (1600, 800))
+    s.tube([(-88, -9, 0), (-24, -9, 0)], 1.4, LIVE, "c", smooth=False); s.tube([(6, -9, 0), (88, -9, 0)], 1.4, (.55, .56, .6), "l", smooth=False)
+    s.tube([(-88, 9, 0), (-10, 9, 0)], 1.4, NEUTRAL, "c", smooth=False); s.tube([(20, 9, 0), (88, 9, 0)], 1.4, (.55, .56, .6), "l", smooth=False)
+    for y, x in ((-9, -10), (9, 4)):
+        s.tube([(x - 17.5, y, 0), (x + 17.5, y, 0)], 3.4, SHRINK, "outer", smooth=False)
+        for q in (-1, 1):
+            s.tube([(x + q * 17.5, y, 0), (x + q * 18.6, y, 0)], 2.4, (.35, .35, .36), "glue", smooth=False)
+    s.tube([(-88, 0, 0), (-66, 0, 0)], 1.4, EARTH, "e", smooth=False); s.tube([(-72, 0, 0), (-55, 0, 0)], 2.6, SHRINK, "cap", smooth=False); s.box((7, 5, 1.2), (-52, 0, 0), SHRINK, name="pinch")
+    s.label("live", (-10, -9, 3), -80, 130); s.label("neutral, a little further on", (4, 9, 3), 190, -120); s.label("earth: capped and pinched shut", (-60, 0, 3), -40, -170); s.label("ring of glue", (8.4, -9, 2), 160, 130); s.save()
+
+
+def plug3(s, x, y):
+    """The three-pin plug, blades to -y, earth pin down (-z). Facing its blades (from -y): live left (-x), neutral right (+x)."""
+    s.box((23, 22, 21), (x, y, -2), (.05, .05, .055), name="plug", bevel=5)
+    for k, w in ((-6.3, 6.3), (6.3, 7.9)):
+        s.box((1.5, 16, w), (x + k, y - 18, 2), (.7, .55, .25), name="blade")
+    s.tube([(x, y - 10, -8.5), (x, y - 28, -8.5)], 2.4, (.7, .55, .25), "earthpin", smooth=False)
 
 
 def cord_thumb(s):
-    s.twin([(-40, 8, 0), (-20, 2, 0), (-8, 0, 0)], 1.5, CORD, (0, 1, 0)); s.box((32, 15, 10), (8, 0, 0), (.05, .05, .055), name="sw", bevel=3); s.box((9, 7, 3), (8, 0, 5.5), ORANGE, name="r", bevel=1)
-    s.twin([(24, 0, 0), (36, -4, 0), (44, -14, 0)], 1.5, CORD, (1, 0, 0)); s.box((17, 18, 11), (44, -24, 0), (.05, .05, .055), name="plug", bevel=3)
-    for k, w in ((-5, 5), (5, 7)):
-        s.box((1.3, 14, w), (44 + k, -39, 0), (.7, .55, .25), name="bl")
-    for k in (-1, 1):
-        s.tube([(-40, 8 + k * 1.4, 0), (-47, 10 + k * 5, 0)], 1.3, CORD if k > 0 else NEUTRAL, "c"); s.tube([(-47, 10 + k * 5, 0), (-54, 11 + k * 7, 0)], .7, (.8, .4, .2), "cu")
+    flat(s, [(-46, 18, 0), (-20, 22, 0), (8, 10, 0), (24, 0, 0), (26, -14, 0)], side=(.3, .95, 0)); plug3(s, 26, -24)
+    for k, c in ((-1, LIVE), (0, EARTH), (1, NEUTRAL)):
+        s.tube([(-45, 18 + k * 2.6, 0), (-52, 18 + k * 5, 0), (-60, 18 + k * 8, 0)], 1.25, c, "c"); s.tube([(-60, 18 + k * 8, 0), (-68, 18 + k * 9.5, 0)], .7, (.8, .4, .2), "cu")
 
 
 V = (1, -1.35, .75)
 SHOTS = {
-    "map": head_map, "d1": d1, "d2": d2, "d3": d3, "d4": d4, "d5": d5, "e2": e2, "e3": e3, "e4": e4, "e5": e5,
+    "map": head_map, "f5": f5, "d1": d1, "d2": d2, "d3": d3, "d4": d4, "d5": d5, "e2": e2, "e3": e3, "e4": e4, "e5": e5,
     "hero": lambda: photo("hero", (1, -1.25, .42), (75, 25, 8), 500, (1800, 1500), False),
     "hero-dark": lambda: photo("hero-dark", (1, -1.05, .30), (40, -45, 0), 700, (1920, 1200), True),
     "part-housing": lambda: thumb("part-housing", 95, (1, 1.2, .6), lambda s: s.part("HD", HEAD)),
     "part-ring": lambda: thumb("part-ring", 85, V, lambda s: s.part("HR", HEAD)),
     "part-headneck": lambda: thumb("part-headneck", 42, V, lambda s: s.part("HN")),
-    "part-box": lambda: thumb("part-box", 100, (-1, -.7, .5), lambda s: s.part("BOX"), (-2, 0, -4)),
-    "part-lid": lambda: thumb("part-lid", 88, (1, -.9, .5), lambda s: s.part("LID"), (-25, 0, -4)),
+    "part-box": lambda: thumb("part-box", 112, (-1, -.7, .5), lambda s: s.part("BOX"), (-2, 0, 2)),
+    "part-lid": lambda: thumb("part-lid", 100, (1, -.9, .5), lambda s: s.part("LID"), (-23, 0, 2)),
     "part-bulb": lambda: thumb("part-bulb", 74, (1, -.5, .5), lambda s: s.bulb(HEAD), (0, -9, 0)),
     "part-socket": lambda: thumb("part-socket", 62, (1, -.9, .6), lambda s: (s.socket(HEAD), [s.tube([(0, 21, k * 4), (0, 32, k * 5), (8, 42, k * 9)] and [AT(HEAD, (k * 4, 0, 21)), AT(HEAD, (k * 5, 3, 31)), AT(HEAD, (k * 9, 0, 42))], 1.3, (.55, .56, .6), "l") for k in (-1, 1)]), (0, 26, 0)),
     "part-conn": lambda: thumb("part-conn", 34, (-1, -.8, -.35), lambda s: connector(s, 0), (-8, 0, 9.5)),
     "part-sleeve": lambda: thumb("part-sleeve", 70, V, lambda s: s.tube([(-28, 0, -6), (-10, 0, 3), (10, 0, -2), (28, 0, 7)], 3.2, SLEEVE)),
-    "part-cord": lambda: thumb("part-cord", 125, (.35, -1, 1), cord_thumb, (0, -10, 0)),
+    "part-tube": lambda: thumb("part-tube", 66, V, lambda s: [s.tube([(-17, y, 0), (17, y, 0)], q, SHRINK, smooth=False) for y, q in ((10, 5), (-8, 3.4))]),
+    "part-cord": lambda: thumb("part-cord", 135, (.35, -1, .8), cord_thumb, (-8, 0, 0)),
     "part-tie": lambda: thumb("part-tie", 62, V, lambda s: (s.tube([(20 * np.cos(t), 20 * np.sin(t), 0) for t in np.linspace(0, 5.9, 24)] + [(24, -14, 0), (30, -26, 0)], 1.4, TIE), s.box((6, 6, 5), (19, -7, 0), TIE, bevel=.8))),
 }
 

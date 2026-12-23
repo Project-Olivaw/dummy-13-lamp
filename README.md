@@ -22,14 +22,16 @@ on the figure's back that holds the two mains joints.
 
 ## The wiring in four lines
 
-1. Buy a **ready-made lamp cord with moulded plug and inline switch**, one blade wider than the other.
-2. Prove with a multimeter that its switch breaks the **live** wire.
-3. Make **two joints**, both in lever connectors, inside the closed box, with cord and leads tied down on each side.
+1. Buy a **laptop power cord with a three-pin plug**, cut its other end off, and name the wires with a multimeter.
+2. Make **two soldered joints**: wrapped, soldered, each under **two adhesive-lined shrink tubes marked 600 V**. Cap the earth wire.
+3. Lay them in the closed box, one in each channel, with cord and leads tied down on each side.
 4. Prove with the meter that there is no short **before** the plug goes near the wall.
 
+The cord has no switch: the light is switched at a power strip, and the **plug comes out** before anybody touches the lamp.
+A ready-made lamp cord with a switch, or lever connectors in place of solder, also work: the guide has both.
+
 The lamp draws 7 W / 120 V = 0.06 A, so no part is near its current limit. What matters is no short, nothing live to
-touch, and a cool head. The small panel rocker is strong enough, but its bare blades make it a poor first mains project:
-the guide explains why.
+touch, and a cool head.
 
 **Wall voltage can kill and can start a fire.** The guide lowers the risk and does not remove it. If a test fails, stop
 and ask an electrician.
@@ -38,18 +40,19 @@ and ask an electrician.
 
 | Owned | To buy |
 | --- | --- |
-| figure, armour and lamp prints | lamp cord with plug and inline switch |
-| GU10 ceramic sockets with leads | 2 lever connectors, 2-way |
-| GU10 LED bulbs, 7 W | 15 cm of 6 mm insulating sleeve |
-| PETG | 6 nylon cable ties |
-| | multimeter that beeps, power strip with a switch, if not owned |
+| figure, armour and lamp prints | laptop power cord, three-pin plug to C5 |
+| GU10 ceramic sockets with leads | 15 cm of 6 mm insulating sleeve |
+| GU10 LED bulbs, 7 W | 6 nylon cable ties |
+| PETG, soldering iron, solder (must be rosin-core) | hot-air gun, if not owned |
+| 5:1 adhesive-lined shrink tube kit (must be marked 600 V) | power strip with a switch, three-hole outlets, if not owned |
+| | multimeter that beeps, if not owned |
 | | to print: our joint box, and a **second hand** (the plate has only one) |
 
 ## Still unknown
 
 - **How hot the head gets.** The bulb sits in a nearly closed PETG cup. The guide has a one-hour check with stop limits.
 - Whether the joint box fits: it has never been printed. Print the peg test first.
-- The real size of the connectors, sleeve and leads, and what is inside the cord that arrives.
+- Whether the shrink tube kit is rated 600 V, and what is inside the cord that arrives: copper, wire size, round or flat.
 
 ## Rebuild
 

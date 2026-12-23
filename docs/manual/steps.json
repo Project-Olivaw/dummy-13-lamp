@@ -173,11 +173,10 @@
   "tag": "",
   "need": [
    "1 x joint box",
-   "1 x joint box lid",
-   "2 x 2-way lever connector"
+   "1 x joint box lid"
   ],
   "img": "d3",
-  "text": "Try the two empty connectors in their pockets and close the lid. If the lid does not sit flat, the connectors are bigger than we drew them [measure]: stop and change the box, do not force it."
+  "text": "Slide the lid on: its two tongues close the slots. It must sit flat. Take off any strings or sharp edges on the slots, bars and ribs. Then take the box away: it comes back when the hot work is over."
  },
  {
   "id": "D4",
@@ -197,7 +196,7 @@
   "tag": "",
   "need": [],
   "img": "d5",
-  "text": "Press the box's peg into the square hole. It should hold when you lift the figure by the box. If it does not, one long cable tie round box and chest holds it."
+  "text": "Press the box's peg into the square hole. Try it empty. It should hold when you lift the figure by the box. If it does not, one long cable tie round box and chest holds it. Take it off again."
  },
  {
   "id": "E1",
@@ -212,20 +211,30 @@
   "title": "Look at the cord",
   "tag": "nothing plugged in",
   "need": [
-   "1 x cord with switch"
+   "1 x laptop cord, end cut off"
   ],
   "img": "part-cord",
-  "text": "Compare the two blades. **Same width: do not use this cord.** Then look for the wire size printed on it (18 AWG or 0.75 mm2, or thicker), and for cuts, a loose switch or a cracked plug. On most flat cord the **ribbed or striped wire is neutral** and the smooth one is live. That is a custom, not a proof: the meter decides in E3."
+  "text": "Look for the wire size printed on it: 18 AWG or 0.75 mm2, or thicker. Look for cuts and a cracked plug. Then hold the plug as in the picture below, **blades towards you, round pin down**: the live blade is on the **left**. The two blades may be the same width, so go by the pin."
  },
  {
   "id": "E3",
-  "title": "Prove the cord with the meter",
+  "title": "Cut the end off",
   "tag": "nothing plugged in",
   "need": [
-   "1 x cord with switch"
+   "1 x laptop cord, end cut off"
   ],
-  "img": "part-cord",
-  "text": "Strip 11 mm at the two bare ends and keep them apart. Do the five tests in the picture below. Then write **LIVE** on a flag of tape on the wire that beeps with the narrow blade."
+  "img": "cut",
+  "text": "Tie a bag over the plug. Cut the cloverleaf end off, close to it. Cut its stump flush and throw it away. **From now on this is a cord with bare ends: plugged in, it can kill.**"
+ },
+ {
+  "id": "E4",
+  "title": "Name the three wires",
+  "tag": "plug in your hand",
+  "need": [
+   "1 x laptop cord, end cut off"
+  ],
+  "img": "t-meter",
+  "text": "Take the bag off for the test. Do the six tests in the picture below, in this order. Write **LIVE**, **NEUTRAL** and **EARTH** on flags of tape as each wire beeps. Then put the bag back on."
  },
  {
   "id": "F1",
@@ -240,36 +249,64 @@
  },
  {
   "id": "F2",
-  "title": "Strip and try one connector",
+  "title": "Cut to length, and tubes on first",
   "tag": "unplugged",
   "need": [
-   "2 x 2-way lever connector"
+   "6 x adhesive-lined shrink tube"
   ],
-  "img": "strip",
-  "text": "Strip each socket lead 11 mm, or the length printed on your connector. Lever up, wire to the stop, lever down, then pull firmly. It must not move, and no copper may show."
+  "img": "part-tube",
+  "text": "Is **600 V** on the kit? Cut **earth** to 20 mm. Cut 15 mm off the **LIVE** cord wire, and 15 mm off **one** socket lead: that lead is for neutral. Now the joints cannot face each other. Slide two tubes, 35 mm long, on **each socket lead**, back against the sleeve, away from the heat."
  },
  {
   "id": "F3",
-  "title": "Two joints in the box",
-  "tag": "unplugged",
+  "title": "Wrap, then solder",
+  "tag": "unplugged, head 10 cm away",
   "need": [
-   "1 x joint box",
-   "2 x 2-way lever connector",
-   "2 x nylon cable tie"
+   "1 x laptop cord, end cut off",
+   "1 x GU10 socket"
   ],
-  "img": "e3",
-  "text": "Sleeve in through the top, cord in through the bottom. **LIVE cord wire and one socket lead** in one connector, **neutral cord wire and the other lead** in the second. A GU10 bulb works either way round, so either lead will do. Push the connectors into their pockets, then tie the sleeve and the cord to their bars with one nylon tie each."
+  "img": "part-cord",
+  "text": "Off the figure, with a piece of cardboard between head and joint: there is about 10 cm of lead to work on. Strip 28 mm. Cross the wires, wrap each round the other, **three tight turns or more**. It must hold by itself. Then solder it: heat the wires, feed the solder to the wires."
  },
  {
   "id": "F4",
+  "title": "Check each bare joint",
+  "tag": "unplugged",
+  "need": [],
+  "img": "t-meter",
+  "text": "**Look:** solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. **Pull:** firmly, by hand. Nothing moves. **Meter:** left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered."
+ },
+ {
+  "id": "F5",
+  "title": "Shrink two tubes, cap the earth",
+  "tag": "unplugged",
+  "need": [
+   "6 x adhesive-lined shrink tube"
+  ],
+  "img": "f5",
+  "text": "Let the joint cool. Centre the inner tube: at least **10 mm past the metal on each side**. Hot air from the middle to the ends, until a ring of glue shows. Let it cool, then the outer tube the same way. Earth: cut it flush, slide on a tube that passes the end by 10 mm, shrink, and pinch the tip shut with pliers while hot. Then a second one over it."
+ },
+ {
+  "id": "F6",
   "title": "Prove the whole lamp with the meter",
   "tag": "unplugged, bulb out",
   "need": [],
   "img": "part-socket",
-  "text": "Four tests, in the picture below, with the lid still open. Touch the contacts **inside** the socket's holes. Any other result means unplugged, open the connectors, and start again at F2."
+  "text": "Six tests, in the picture below. Touch the contacts **inside** the socket's holes. Do the last one on both contacts. Any other result: cut out the joint and start again at F2."
  },
  {
-  "id": "F5",
+  "id": "F7",
+  "title": "Lay the wiring in the box",
+  "tag": "unplugged, all cold",
+  "need": [
+   "1 x joint box",
+   "2 x nylon cable tie"
+  ],
+  "img": "e3",
+  "text": "Now the box comes back. Cord into the lower slot, sleeve into the upper one. **One joint in each side channel**, live low, neutral a little higher. The capped earth stays in the middle. Then one nylon tie round the cord's **jacket** and its bar, and one round the sleeve and its bar."
+ },
+ {
+  "id": "F8",
   "title": "Close the box",
   "tag": "unplugged",
   "need": [
@@ -277,10 +314,10 @@
    "2 x nylon cable tie"
   ],
   "img": "e4",
-  "text": "Tuck the leads in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle: nothing may slide. Do the four tests of F4 again."
+  "text": "Tuck the wires in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle, then the sleeve, more gently: nothing may slide. Do the six tests of F6 again."
  },
  {
-  "id": "F6",
+  "id": "F9",
   "title": "Set the cord's way out",
   "tag": "unplugged",
   "need": [
@@ -288,7 +325,7 @@
    "1 x GU10 LED, 7 W"
   ],
   "img": "e5",
-  "text": "Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade with the switch on: it must **not** beep."
+  "text": "Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade: it must **not** beep."
  },
  {
   "id": "G1",
@@ -296,7 +333,7 @@
   "tag": "strip switched off",
   "need": [],
   "img": "t-power",
-  "text": "Lamp on a bare, hard table, with no paper, curtain or bedding near. Power strip switched **off**, plugged into a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Lamp switch **on**. Plug the lamp into the strip. Dry hands, dry floor."
+  "text": "Lamp on a bare, hard table, with no paper, curtain or bedding near. Power strip switched **off**, plugged into a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Take the bag off the plug and plug the lamp into the strip. Dry hands, dry floor."
  },
  {
   "id": "G2",
@@ -304,7 +341,7 @@
   "tag": "nobody touches the lamp",
   "need": [],
   "img": "hero",
-  "text": "Stand back and switch on **at the strip**. The lamp lights: look, listen and smell for ten seconds. Then switch off at the strip, unplug, and feel the box, the cord and the connectors through the box. They must be as cool as the room."
+  "text": "Stand back and switch on **at the strip**. The lamp lights: look, listen and smell for ten seconds. Then switch off at the strip, unplug, and feel the box and the cord. They must be as cool as the room."
  },
  {
   "id": "G3",

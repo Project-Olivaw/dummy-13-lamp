@@ -12,7 +12,28 @@ Looked up on 23 December 2026. "Extract" means the page itself refused us (error
 - Ribbed or striped side of flat cord is neutral: [iFixit](https://www.ifixit.com/Guide/Electrical+Plug+Replacement/44824), [InspectAPedia](https://inspectapedia.com/electric/Electrical-Wall-Plug-Wire-ID-Connections.php)
 - A GFCI still protects with a two-blade plug: [Argonne National Laboratory](https://www.aps.anl.gov/files/APS-Uploads/ASD/pdf/2016-GFCI-PowerTools.pdf)
 
+## Which blade is live
+
+- NEMA 5-15 plug and outlet faces, white (neutral) marked: [plug](https://commons.wikimedia.org/wiki/File:NEMA_5-15P.svg) and [outlet](https://commons.wikimedia.org/wiki/File:NEMA_5-15R.svg), Wikimedia Commons, looked at on 23 December 2026. Both are drawn with the earth **up**: neutral is left on the plug and right on the outlet. Turned round, earth **down**, live is **left** on the plug and right on the outlet.
+- The same from [Wikipedia, NEMA connector](https://en.wikipedia.org/wiki/NEMA_connector): outlet with earth at the bottom has neutral upper left, live upper right; plugs run the other way round. It also says the neutral blade of a 5-15 plug is not always wider, because the earth pin already fixes the way it fits.
+- RETIE Book 2, 2.3.8.1 j, above: a plug may be polarised **or** have an earth pole.
+- NEMA's own drawing was not read. That is one more reason to use the meter, and it cannot show a mirror mistake: it only finds which wire belongs to which blade.
+
+## Solder and shrink tube
+
+- RETIE Book 3, 3.17.16, pages 89 and 90: d (solder and flux must suit the use), h (joints and free ends covered with insulation certified for the use), k (soldered joints are allowed; no hot spots; same insulation level as the wire; only in accessible places such as boxes).
+- "Spliced or joined to be mechanically and electrically secure without solder and then soldered", and insulation equal to that of the wires, free ends included: [California Title 8, 2340.14(c)](https://www.dir.ca.gov/title8/2340_14.html). It carries the wording of NEC 110.14(B). **We did not read NTC 2050 or the NEC itself.**
+- [NASA-STD-8739.4A](https://standards.nasa.gov/): 19.7 Western Union splice (three tight turns or more, ends trimmed flush, solder in every turn); 7.2.34 (one layer of tube is the rule, more layers may be added); 7.2.35 (stagger the joints); 7.2.36 (no joint where the cable flexes); 9.8.3 (no split, scorched or half-shrunk tube). Its lap splice (19.4) is not wrapped, so it does not hold before the solder: the guide does not use it.
+- 10 mm past the metal and two layers are our choice, more than NASA asks (about 5 mm, one layer).
+- Tube like the owner's, **not the owner's**: [CJS dual wall 3:1](https://www.cef.co.uk/), 1000 V, shrinks at 120 C, -55 to 125 C. Qualtek Q5, 600 V, from 100 C (extract). 4:1 dual wall kits at 600 V, 125 to 130 C (extracts). One 5:1 kit found stated no voltage at all.
+- Hot-air gun for adhesive-lined tube, hair dryers often too cool: [Clever Creations](https://clevercreations.org/).
+- Rosin core for electrical work, acid flux corrodes: Harris Products, product page.
+- Glue grips poorly on silicone: inferred from adhesive makers' notes on silicone. No source for this exact pair.
+- NEC 400.13 forbids splices in the run of a flexible cord. Here the joint is where cord meets socket leads, in the lamp's own closed box. Whether an inspector sees it that way was not settled.
+
 ## Parts
+
+- Laptop cord PC003, 2.5 A, 250 V (300 V maximum), 625 W, 1.5 m, type B plug, 8 x 3 mm: [Homecenter 3108432](https://www.homecenter.com.co/homecenter-co/product/3108432/cable-plano-de-poder-2-pc003/3108432/). Wire size and copper not listed.
 
 - Bulb, 7 W 120 V: [Lowe's listing](https://www.lowes.com/pd/-/5013366269), extract. The maker's page gave error 429. No statement about enclosed fixtures was found.
 - Socket, 250 V 300 W, 0.75 mm2, 150 mm: [reseller listing](https://www.desertcart.sg/products/769303939-dicuno-gu10-ceramic-socket-lamp-holder-6-inch-long-wire.md), extract.
@@ -35,6 +56,6 @@ Looked up on 23 December 2026. "Extract" means the page itself refused us (error
 
 ## Our own numbers
 
-- Backpack space 13 x 14 x 44 mm, sleeve run about 90 mm, one hand on the plate, feet level within 1.3 mm in the drawn pose: measured in the 3D files, not on printed parts.
+- Backpack space 13 x 14 x 44 mm, sleeve run about 65 mm, socket leads needed 139 mm (live) and 131 mm (neutral) of their 150, one hand on the plate, feet level within 1.3 mm in the drawn pose: measured in the 3D files, not on printed parts.
 - Weight estimate for the balance: plastic at 60 % fill plus an assumed 45 g for bulb and socket. [measure]
 - 123 as the emergency number, and what to do in a fire or a shock: general knowledge, not looked up for this guide.
