@@ -1,0 +1,21 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+# Other people's models are never committed: see LICENSES.md
+*.3mf
+hardware/third-party/
+# LaTeX
+docs/manual/latex/*.aux
+docs/manual/latex/*.log
+docs/manual/latex/*.out
+docs/manual/latex/*.toc
+docs/manual/latex/*.fls
+docs/manual/latex/*.fdb_latexmk
+docs/manual/latex/*.xdv
+docs/manual/latex/main.pdf
+.idea/
+.vscode/
+*.swp
+.env
