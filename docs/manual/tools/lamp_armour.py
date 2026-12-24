@@ -1,5 +1,5 @@
 """Pictures of the armour kits. Run through ../pictures-armour.sh, after hardware/armour/build.py has written ARMOUR_OUT.
-Shot names: kit-<name> (white), kit-<name>-back, stage-<name> (dark), parts-<name>, line-up."""
+Shot names: kit-<name> (white), kit-<name>-back, stage-<name> (dark), parts-<name>, duo, line-up, accessories."""
 import json
 import os
 import sys
@@ -8,12 +8,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import numpy as np
 from lamp_fig import REST, figure
-from lamp_scene import PARTS, Shot, only
+from lamp_scene import PARTS, ROOT, Shot, only
 from lamp_shots_b import AT, HOLE, SLEEVE, flat, ties
 from mathutils import Matrix, Vector
 
 OUT = os.environ["ARMOUR_OUT"]
-KITS = ["ronin", "drake", "halcyon", "nautilus", "solflor", "anubis"]
+HANDS = os.path.join(ROOT, "hardware", "hands")
+KITS = ["cathedral", "kitsune", "ronin", "drake", "halcyon", "nautilus", "solflor", "anubis"]
 SAMPLES = int(os.environ.get("SAMPLES", "128"))
 load = lambda k: json.load(open(os.path.join(OUT, k, "kit.json")))
 
@@ -28,25 +29,35 @@ def spool(K, n):
         return K["colors"]["heat"]
     if n == "HR":
         return "white" if K["key"] in ("drake", "halcyon") else "black"
-    use = K["by_part"].get(n, "frame" if n[0] == "F" or n == "HN" else "main")
-    return "black" if use == "frame" else K["colors"][use]
+    if n == "HN":
+        return K["colors"]["heat"]
+    use = n if n in K["colors"] else K["by_part"].get(n, "frame" if n[0] in "FG" else "main")
+    return K["colors"].get(use, "black")
 
 
-def stl(s, K, n, m, lift=(0, 0, 0), col=None):
+def stl(s, K, n, m, lift=(0, 0, 0), col=None, use=None):
     f = os.path.join(OUT, K["key"], n + ".stl")
-    bpy.ops.wm.stl_import(filepath=f if n in K["parts"] else os.path.join(PARTS, n + ".stl"))
+    bpy.ops.wm.stl_import(filepath=f if use or n in K["parts"] else os.path.join(HANDS, "hand-left.stl" if n == "GL" else "hand-right.stl") if n in ("GL", "GR") else os.path.join(PARTS, n + ".stl"))
     o = bpy.context.object; o.name = n; m = np.array(m, float).copy(); m[:3, 3] += lift; o.matrix_world = Matrix(m.tolist())
-    c = "grey" if col else spool(K, n); s._dress(o, col or SPOOL[c], rough=.62 if c in MATTE else .36)
+    c = "grey" if col else spool(K, use or n); s._dress(o, col or SPOOL[c], rough=.62 if c in MATTE else .36)
     if s.mode == "photo" and n[0] != "F" and s.name != "line-up":          # soft edges cost memory: only where they show
         b = o.modifiers.new("b", "BEVEL"); b.width = .35; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = np.radians(28)
         o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0 if c in MATTE else .25
     return o
 
 
+def add(s, K, Q, lift=lambda n, host: (0, 0, 0)):
+    """The glued-in trims, the plugged-in pieces and what the hands hold."""
+    for n, e in K.get("extras", {}).items():
+        stl(s, K, n, Q[e["host"]], lift(n, e["host"]), use=e["color"])
+    for h in K.get("held", []):
+        stl(s, K, h["file"], Q[h["host"]] @ np.array(h["m"]), use=h["color"])
+
+
 def lamp(s, K, at=(0, 0, 0), turn=0.0, lit=8.0, cord=True):
     Q, _ = figure({k: np.array(v) if isinstance(v, list) else v for k, v in K["pose"].items()}); Q["CR"] = Q["HR"]
     c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); W = np.array([[c, -d, 0, 0], [d, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.0]])
-    Q = {n: W @ m for n, m in Q.items()}; have = set(bpy.data.objects); obj = [stl(s, K, n, m) for n, m in Q.items() if n != "BP"]
+    Q = {n: W @ m for n, m in Q.items()}; have = set(bpy.data.objects); obj = [stl(s, K, n, m) for n, m in Q.items() if n != "BP"]; add(s, K, Q)
     low = min((o.matrix_world @ v.co).z for o in obj if o.name[:3] in ("A00", "A01", "A05", "A06") for v in o.data.vertices)
     H, B = Q["HD"], Q["BP"]
     for n in ("BOX", "LID"):
@@ -89,14 +100,30 @@ def studio(s, beams, dark=None, k=1.0):
 
 def single(name, key, view, dark, size=(1300, 1700), scale=480, cz=212):
     K = load(key); r = np.array([-view[1], view[0], 0]) / np.hypot(*view[:2])      # the picture's right hand: the figure leans, so follow it
-    s = Shot(name, view, tuple(np.array([0, 0, cz]) + r * (42 if view[1] > 0 else -42) * (1 if not dark else .8)), scale, size, "photo"); H = lamp(s, K); studio(s, [H], SPOOL[K["colors"]["accent" if key in ("halcyon", "anubis", "solflor", "nautilus") else "main"]] if dark else None); s.save(SAMPLES)
+    s = Shot(name, view, tuple(np.array([0, 0, cz]) + r * (42 if view[1] > 0 else -42) * (1 if not dark else .8)), scale, size, "line" if os.environ.get("QUICK") else "photo"); H = lamp(s, K); s.mode == "photo" and studio(s, [H], SPOOL[K["colors"]["accent" if key in ("halcyon", "anubis", "solflor", "nautilus", "kitsune") else "main"]] if dark else None); s.save(SAMPLES)
 
 
-def lineup(name="line-up", size=(2400, 1115), dark=(.05, .07, .12)):
-    s = Shot(name, (0.12, -1, .16), (0, 0, 196), 1480, size, "photo"); B = []
-    for i, k in enumerate(("ronin", "nautilus", "anubis", "drake", "solflor", "halcyon")):
-        B.append(lamp(s, load(k), ((i - 2.5) * 232, 26 * abs(i - 2.5), 0), turn=(i - 2.5) * 5, cord=False))
-    studio(s, B, dark, 2.2); s.save(SAMPLES)
+def lineup(name="line-up", keys=("ronin", "drake", "nautilus", "cathedral", "kitsune", "anubis", "solflor", "halcyon"), size=(2600, 960), scale=2110, step=246, dark=(.05, .07, .12), cz=196, k_=2.2):
+    s = Shot(name, (0.10, -1, .16), (45 if len(keys) > 2 else 0, 0, cz), scale, size, "line" if os.environ.get("QUICK") else "photo"); B = []; mid = (len(keys) - 1) / 2
+    for i, k in enumerate(keys):
+        B.append(lamp(s, load(k), ((i - mid) * step, 26 * abs(i - mid) * (step < 260), 0), turn=(i - mid) * 5, cord=False))
+    s.mode == "photo" and studio(s, B, dark, k_); s.save(SAMPLES)
+
+
+def rack():
+    """Every accessory standing in a row, and the two hands."""
+    import glob
+    s = Shot("accessories", (.12, -1, .12), (0, 0, 158), 1010, (2200, 860), "line" if os.environ.get("QUICK") else "photo")
+    order = (("cathedral", "hammer"), ("cathedral", "aegis"), ("kitsune", "foxlight"), ("ronin", "katana"), ("drake", "frostglaive"), ("halcyon", "flag"), ("nautilus", "trident"), ("solflor", "sprout"), ("anubis", "ankh")); x = -462
+    for k, g in order:
+        K = load(k); H = [h for h in K["held"] if h["file"].startswith("held-" + g + "-")]; o = [stl(s, K, h["file"], np.eye(4), use=h["color"]) for h in H]
+        lo = min(v.co.z for q in o for v in q.data.vertices); x0 = min(v.co.x for q in o for v in q.data.vertices); x1 = max(v.co.x for q in o for v in q.data.vertices)
+        for q in o:
+            q.location = (x - x0, 0, -lo)
+        x += x1 - x0 + 34
+    for n, dx in (("GR", 14), ("GL", 58)):
+        o = stl(s, load("cathedral"), n, np.eye(4)); o.location = (x + dx, 0, 38.5)
+    s.mode == "photo" and studio(s, [], (.05, .07, .12), 2.0); s.save(SAMPLES)
 
 
 def kitparts(key):
@@ -105,22 +132,27 @@ def kitparts(key):
     L = {"CR": (0, -70, 26), "A22": (0, -46, 8), "A13": (0, -48, -8), "A20": (0, 46, 0), "A14": (0, 0, 0)}
     side = {"A16": (64, 0, 26), "A10": (64, 0, 4), "A23": (64, 0, -20), "A03": (50, 0, -4), "A18": (46, -10, -22), "A07": (46, -48, -28), "A12": (46, 0, -48), "A05": (46, 6, -92), "A00": (46, -48, -92)}
     right = {"A17": "A16", "A11": "A10", "A24": "A23", "A08": "A03", "A19": "A18", "A09": "A07", "A15": "A12", "A06": "A05", "A01": "A00"}
+    lifts = {}
     for n, m in Q.items():
         if n in K["parts"]:
             l = L.get(n) or side.get(n) or np.array(side[right[n]]) * [-1, 1, 1]
-            stl(s, K, n, m, l)
-        elif n != "BP" and n != "F11":
+            stl(s, K, n, m, l); lifts[n] = np.array(l, float)
+        elif n != "BP":
             stl(s, K, n, m, col=(.62, .62, .62))
+    out = lambda n, host: lifts.get(host, np.zeros(3)) + (np.array([0, 34, 0]) if host == "A20" and n != "A20-accent" else np.zeros(3) if host in ("CR", "A20") else np.array([0, -16, 0]) if host in ("A22", "A13", "A00", "A01") else lifts.get(host, np.zeros(3)) * [.42, 0, 0])
+    add(s, dict(K, held=[]), Q, out)
     s.save()
 
 
 SHOTS = {}
 for k_ in KITS:
     SHOTS["kit-" + k_] = lambda k=k_: single("kit-" + k, k, (.62, -1, .26), False)
-    SHOTS["kit-%s-back" % k_] = lambda k=k_: single("kit-%s-back" % k, k, (.8, 1, .3), False)
+    SHOTS["kit-%s-back" % k_] = lambda k=k_: single("kit-%s-back" % k, k, (.8, 1, .3), False, scale=570 if k in ("cathedral", "solflor") else 480)
     SHOTS["stage-" + k_] = lambda k=k_: single("stage-" + k, k, (.55, -1, .14), True, scale=510)
     SHOTS["parts-" + k_] = lambda k=k_: kitparts(k)
 SHOTS["line-up"] = lineup
+SHOTS["duo"] = lambda: lineup("duo", ("cathedral", "kitsune"), (2000, 1300), 660, 300, (.09, .05, .04), 170, 1.5)
+SHOTS["accessories"] = rack
 
 if __name__ == "__main__":
     want = only()

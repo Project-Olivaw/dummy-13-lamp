@@ -14,7 +14,7 @@ def vine(c, r, z0, z1, turns, th=2.2, start=0.0, n=11):
 
 
 def make(b):
-    k = Kit("solflor", "SOLFLOR", "sunflower guardian", dict(main="orange", accent="yellow", third="brown", heat="black"),
+    k = Kit("solflor", "SOLFLOR", "sunflower guardian", dict(main="orange", accent="yellow", third="brown", heat="black", gold="yellow", shaft="brown", gear="orange"),
             dict(CR="accent", A07="accent", A13="accent", A05="third", A00="third", A14="third", A10="third", A20="third", A02="third"),
             dict(upR=euler(rx=-40, ry=44), elR=40, upL=euler(rx=-8, ry=-44), elL=46, hipL=euler(rx=-22, ry=-11), hipR=euler(rx=-30, ry=12), knL=40, knR=50))
     n = 14
@@ -47,4 +47,5 @@ def make(b):
         k.add("A05", horn(p, [6.5, 5.6, 4.2, 2], 6))
     for p in ([(10, -22, FLOOR + 8), (8, -36, FLOOR + 7), (5, -46, FLOOR + 4), (8, -57, FLOOR + 2)], [(20, -22, FLOOR + 9), (21, -38, FLOOR + 8), (17, -52, FLOOR + 5), (20, -64, FLOOR + 2)], [(30, -22, FLOOR + 8), (34, -36, FLOOR + 7), (41, -44, FLOOR + 4), (42, -55, FLOOR + 2)]):
         k.add("A00", horn(p, [7, 6, 4.4, 2], 6))
+    k.hold("R", "sprout", up=(-.06, .04, 1), floor=True)
     return k

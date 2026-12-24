@@ -7,7 +7,7 @@ def scale(at, w, h, n=FRONT, t=2.6, up=Z):
 
 
 def make(b):
-    k = Kit("drake", "DRAKE", "fantasy dragon knight", dict(main="ice blue", accent="white", third="white", heat="white"),
+    k = Kit("drake", "DRAKE", "fantasy dragon knight", dict(main="ice blue", accent="white", third="white", heat="white", gold="white", shaft="white", gear="ice blue"),
             dict(CR="accent", A07="accent", A16="accent", A00="accent", A14="accent", A10="frame", A20="frame", A02="frame"),
             dict(upR=euler(rx=-35, ry=38), elR=70, upL=euler(rx=8, ry=-40), elL=70, hipL=euler(rx=-44, ry=-16), hipR=euler(rx=-28, ry=16), knL=68, knR=62))
     k.add("CR", horn([head(33, 26, -29), (22, -20, 219), (33, -4, 236), (43, 18, 249), (47, 42, 254), (43, 62, 266)], [7.4, 7, 6, 4.8, 3.4, 1.5], 6), both=True)
@@ -47,4 +47,5 @@ def make(b):
     k.add("A05", horn([(20, 12, FLOOR + 7), (20, 24, FLOOR + 7), (20, 38, FLOOR + 2.5)], [8, 6.5, 2.4], 6), horn([(31, 0, FLOOR + 6), (42, 5, FLOOR + 6), (50, 14, FLOOR + 2.4)], [7, 5.2, 2.2], 6))
     for x, tx, ty in ((9, 4, -53), (20, 20, -60), (31, 42, -53)):
         k.add("A00", horn([(x, -22, FLOOR + 7), ((x + tx) / 2, -36, FLOOR + 9), (tx * .8 + x * .2, ty + 9, FLOOR + 7), (tx, ty, FLOOR + 2)], [6.6, 6.2, 4.6, 1.8], 6))
+    k.hold("R", "frostglaive", up=(-.06, .04, 1), floor=True)
     return k

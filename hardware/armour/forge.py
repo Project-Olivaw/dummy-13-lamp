@@ -122,6 +122,47 @@ def head(r, deg, y=-30.0):
     a = np.radians(deg); return np.array([r * np.sin(a), y, HEAD_Z + r * np.cos(a)])
 
 
+def octagon(af):
+    """Eight sides, flats on the axes, af mm across the flats."""
+    return ngon(af / 2 / np.cos(np.pi / 8), 8, 22.5)
+
+
+def bar(poly, at, n, up, h):
+    return plate(poly, at, n, up, t=h, sink=0, bevel=0)
+
+
+def blade(path, widths, t=3.2, face=FRONT, flat=.45):
+    """A blade with two bevelled edges, flat in the middle on both faces: prints lying down."""
+    p = [np.asarray(q, float) for q in path]; out = []
+    for i, (q, w) in enumerate(zip(p, widths)):
+        d = unit(p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]); n = unit(face - d * (np.asarray(face) @ d)); u = np.cross(d, n)
+        out.append([q + u * w / 2 * a + n * b for a, b in ((1, .3), (1, -.3), (-1, .3), (-1, -.3), (flat, t / 2), (flat, -t / 2), (-flat, t / 2), (-flat, -t / 2))])
+    return loft(out)
+
+
+SHAFT, GRIP = 7.7, 8.0                      # mm across the flats: every accessory, and the hole in every hand
+
+
+def hand():
+    """Our own left hand, closed round a shaft. Origin: the wrist ball's centre; fingers down, back of the hand to +X, thumb in front."""
+    C = np.array([0, 0, -24.0]); prism = lambda poly, y0, y1: hull([(C[0] + x, y, C[2] + z) for x, z in poly for y in (y0, y1)])
+    fork = hull([(x, y, z) for x, z in ((-10.4, 2.2), (-10.4, -8), (-7, -13), (7, -13), (10.4, -8), (10.4, 2.2), (9.4, 3.4), (-9.4, 3.4)) for y in (-6.3, 6.3)])
+    fork = fork - Man.sphere(7.25, 64) - rod((0, 0, 2.6), UP, 6.2, 8, 32, 12)
+    palm = prism([(-6, 9), (9, 11), (11.5, 6), (11.5, -4), (6, -8), (-6, -8), (-9, 0)], -14.4, 6.3) + hull([(x, y, z) for x, z in ((-8, -10), (9, -10), (-6, -17), (11, -17)) for y in (-10, 6.3)])
+    s = palm
+    for i, (r, d) in enumerate(((1.0, 0), (1.04, .5), (1.02, .3), (.94, -.6))):
+        y = -14.9 + i * 5.4; s += prism([(x * r, z * r + d * -.6) for x, z in ((11.8, 2), (12.6, -3), (9, -10.4), (2, -11.4), (-6, -10), (-10.4, -5), (-10.6, 1), (-8, 4), (4, 6))], y, y + 4.7)
+    s += hull([(x, y, C[2] + z) for x, y, z in ((-9, -16.8, 8), (-9, -9, 8), (-5, -16.8, 10), (-12.4, -16.6, 3), (-12.4, -10, 3), (-12.6, -15.6, -5), (-12.6, -11, -5), (-8, -16.8, -6), (-8, -10, -6))])           # thumb
+    s += hull([(x, y, z) for x, a in ((10.5, 1), (13.2, .72)) for y, z in ((-12.5 * a - 1, -13), (5.5 * a, -13), (5.5 * a, -20), (-4, -26 * (1 if a == 1 else .95)), (-12.5 * a - 1, -22))])                      # plate on the back
+    s += fork
+    s -= Man.sphere(7.25, 64) + rod((0, 0, 2.6), UP, 6.2, 8, 32, 12)
+    s -= Man.cube((1.4, 40, 9)).translate((-.7, -20, -11.6))                # a slit, so the fork can open over the ball
+    s -= bar(octagon(GRIP), C + [0, 30, 0], FRONT, Z, 60)
+    for a in (1, -1):                                   # two thin ribs that a new shaft shaves to its own size
+        s += hull([(a * 4.1, y, C[2] + z) for y in (-12, 4) for z in (-.8, .8)] + [(a * 3.82, y, C[2]) for y in (-11, 3)])
+    return s
+
+
 def mirror(s):
     return s.mirror((1, 0, 0))
 
@@ -138,8 +179,9 @@ def apply(s, m):
 
 E = lambda **k: euler(**k)
 # The poses every kit must allow. Arms hang at least 20 degrees out; feet stay within 25 degrees of their shin.
+REST = dict(REST, hand="both")
 ARMS = dict(REST, upL=E(ry=-20), upR=E(ry=20))
-ROM = [ARMS, LAMP,
+ROM = [ARMS, dict(LAMP, hand="both"),
        dict(ARMS, elL=95, elR=95, knL=95, knR=95, anL=E(rx=95), anR=E(rx=95)), dict(ARMS, elL=45, elR=45, knL=45, knR=45, anL=E(rx=45), anR=E(rx=45)),
        dict(ARMS, hipL=E(rx=-80), hipR=E(rx=-80), knL=80, knR=80, abdomen=E(rx=8)), dict(ARMS, hipL=E(rx=-40), hipR=E(rx=25), knR=25, anL=E(rx=-40), anR=E(rx=50)),
        dict(ARMS, hipL=E(ry=-22), hipR=E(ry=22), anL=E(ry=-22), anR=E(ry=22)),
@@ -201,7 +243,8 @@ class Base:
     def __init__(self, parts):
         self.poses = [figure(p)[0] for p in ROM]
         self.rest = figure(REST)[0]
-        self.raw = {n: to_man(trimesh.load(os.path.join(parts, n + ".stl"))) for n in self.rest}
+        self.raw = {n: to_man(trimesh.load(os.path.join(parts, n + ".stl"))) for n in self.rest if n[0] != "G"}
+        self.raw["GL"] = hand(); self.raw["GR"] = mirror(hand())
         self.raw["BOX"] = union(to_man(trimesh.load(os.path.join(CAD, f))) for f in ("joint-box-body.stl", "joint-box-lid.stl"))
         for q in self.poses:
             q["BOX"] = q["BP"]
@@ -222,14 +265,26 @@ class Base:
 class Kit:
     """name, colours, pose, and shapes added to parts. Parts are named as in lamp_fig.py."""
     def __init__(self, key, title, theme, colors, by_part=None, pose=None):
-        self.key, self.title, self.theme, self.colors, self.by_part, self.pose = key, title, theme, colors, by_part or {}, level(dict(LAMP, **(pose or {})))
-        self.adds, self.cuts = {}, {}
+        self.key, self.title, self.theme, self.colors, self.by_part, self.pose = key, title, theme, colors, by_part or {}, level(dict(LAMP, hand="both", **(pose or {})))
+        self.adds, self.cuts, self.trims, self.loose, self.gear, self.skip = {}, {}, {}, {}, [], (); self.air = 0.0
 
     def add(self, part, *shapes, both=False):
         self.adds.setdefault(part, []).extend(list(shapes) + ([mirror(s) for s in shapes] if both else []))
 
     def cut(self, part, *shapes, both=False):
         self.cuts.setdefault(part, []).extend(list(shapes) + ([mirror(s) for s in shapes] if both else []))
+
+    def trim(self, part, color, *shapes, both=False):
+        """What lies inside these shapes becomes a piece of its own, in another colour, glued into the pocket it leaves."""
+        self.trims.setdefault((part, color), []).extend(list(shapes) + ([mirror(s) for s in shapes] if both else []))
+
+    def attach(self, name, part, color, shape):
+        """A separate piece that plugs into `part`."""
+        self.loose[name] = (part, color, shape)
+
+    def hold(self, side, what, up=UP, floor=False, turn=0, slide=0):
+        """An accessory from gear.py in a hand. floor: slid down through the fist until it stands on the table."""
+        self.gear.append(dict(side=side, what=what, up=list(map(float, unit(up))), floor=floor, turn=turn, slide=slide))
 
     def hug(self, base, part, grow, lo=(-999,) * 3, hi=(999,) * 3, by=None):
         """A layer that follows the part's own shape, `grow` mm proud, kept inside a box or inside the solid `by`."""
@@ -270,6 +325,8 @@ class Kit:
             seen, tools, box = {}, [], np.array(s.bounding_box())
                                       # every neighbour in every pose, each placing used once
             for i in range(len(ROM)):
+                if i in self.skip:
+                    continue
                 for n in base.raw:
                     if n == p or p == "CR" and n in ("HR", "HD"):
                         continue
@@ -278,6 +335,8 @@ class Kit:
                         continue
                     seen[n].append(m)
                     tools += [apply(q, m) for q, c in [(base.fat[n], base.corner[n])] + ([done[n][1:3]] if n in done else []) if near(box, c, m)]
+                    if self.air and n in done and near(box, done[n][2], m):         # real air between two of our own shapes
+                        tools += [apply(done[n][1], m).translate(v) for v in ((self.air, 0, 0), (-self.air, 0, 0), (0, self.air, 0), (0, -self.air, 0))]
             lo, hi = np.array(s.bounding_box()[:3]) - .7, np.array(s.bounding_box()[3:]) + .7
             room = Man.cube(tuple(hi - lo)).translate(tuple(lo))                # only what is near the shape
             for g in tools:                                 # one at a time: all at once needed more than 30 GB of memory
@@ -299,7 +358,22 @@ class Kit:
             rows.append((p, extra / 1000, 100 * s.volume() / v0 if v0 else 0, lost / 1000))
             if p in self.adds:
                 log("  %s  +%.1f cm3, %3.0f %% of the drawing kept, loose bits dropped %.2f cm3" % (p, extra / 1000, rows[-1][2], lost / 1000))
-        self.solid = {p: w for p, (w, _, _, _) in done.items()}
+        self.solid = {p: w for p, (w, _, _, _) in done.items()}; self.extra = {}
+        for (p, color), shapes_ in self.trims.items():
+            for q in ((p, PAIR[p]) if p in PAIR else (p,)):
+                t = [mirror(s) if q != p else s for s in shapes_]; own = done[q][3] - base.at_rest[q]
+                inlay = sorted((own ^ union(t)).decompose(), key=lambda b: -b.volume()); inlay = [b for b in inlay if b.volume() > 120]          # slivers stay part of the host
+                if not inlay:
+                    log("  no trim left on " + q); continue
+                self.extra["%s-%s" % (q, color)] = (q, color, union(inlay))
+                cutter = union(inlay); left = self.solid[q] - cutter
+                for v in np.vstack([np.eye(3), -np.eye(3)]) * .12:             # 0.12 mm of room for glue on every side
+                    left = (left - cutter.translate(tuple(v))).simplify(0.01); left.num_tri()
+                self.solid[q] = base.at_rest[q] + left
+                bits = sorted(self.solid[q].decompose(), key=lambda b: -b.volume()); self.solid[q] = bits[0]
+                if sum(b.volume() for b in bits[1:]) > 5:
+                    log("  %s: the trim cut %.2f cm3 loose" % (q, sum(b.volume() for b in bits[1:]) / 1000))
+        self.extra.update(self.loose)
         return self.solid
 
 

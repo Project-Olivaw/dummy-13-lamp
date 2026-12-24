@@ -2,7 +2,7 @@
 
 Part names: F00..F26 are the pieces of the frame plate, A00..A24 of the armour plate (numbered by
 lamp_parts.py), BP the stock backpack's place (the joint box uses it), HN the head's neck socket,
-HD the lamp housing, HR the ring. mm. X = the figure's left, -Y = front, Z = up, hips at the origin.
+HD the lamp housing, HR the ring, GL and GR our own gripping hands (hardware/hands). mm. X = the figure's left, -Y = front, Z = up, hips at the origin.
 The offsets below were read from sections of the parts; the attitudes are ours.
 """
 import numpy as np
@@ -60,6 +60,7 @@ def arm(side,sh,up,elbow,swivel=0,wrist=np.eye(3),hand=True):
     w=k2-Z*37.7; Hd={'F11':place(cols(X,-Z,Y),(-1.5,-16,-3.75),w)} if hand else {}
     H=about(k1,rot(X,-elbow/2)); k2w=(H@np.append(k2,1))[:3]; Sh=about(k2w,rot(X,-elbow/2))@H
     G=M(np.asarray(up),e); G2=G@M(rot(Z,swivel))
+    out['wrist']=G2@Sh@about(w,np.asarray(wrist))@M(np.eye(3),w); out['fore']=G2@Sh
     for d,g in ((U,G),(T,G2),(K,G2@H),(S,G2@Sh)):
         for n,m in d.items(): out[n]=g@m
     for n,m in Hd.items(): out[n]=G2@Sh@about(w,np.asarray(wrist))@m
@@ -82,7 +83,9 @@ def figure(p):
     Hm=place(cols(Z,X,Y),(-26.3,0,-.3),(0,0,11.6)); out['HD']=M(RH,b4)@Hm; out['HR']=out['HD']@M(np.eye(3),(0,0,-30.3))
     pts['neck']=b4; pts['bp2w']=GC
     for s,k in ((1,'L'),(-1,'R')):
-        sc=b2+RC@(Z*35+X*15*s); a=arm(s,p[f'sh{k}'],p[f'up{k}'],p[f'el{k}'],p.get(f'sw{k}',0),p.get(f'wr{k}',np.eye(3)),hand=p.get('hand','R')==k)
+        sc=b2+RC@(Z*35+X*15*s); a=arm(s,p[f'sh{k}'],p[f'up{k}'],p[f'el{k}'],p.get(f'sw{k}',0),p.get(f'wr{k}',np.eye(3)),hand=k=='R' and p.get('hand','R')=='R')
+        pts['wrist'+k]=M(np.eye(3),sc)@a.pop('wrist'); pts['fore'+k]=(M(np.eye(3),sc)@a.pop('fore'))[:3,:3]
+        if k=='L' or p.get('hand')=='both': out['G'+k]=pts['wrist'+k]      # our own gripping hand: the frame plate holds one hand only
         for n,m in a.items(): out[n]=M(np.eye(3),sc)@m
         l,ab=leg(s,p[f'hip{k}'],p[f'kn{k}'],p.get(f'an{k}',np.eye(3)),p.get(f'ls{k}',0)); 
         for n,m in l.items(): out[n]=M(np.eye(3),X*20*s)@m

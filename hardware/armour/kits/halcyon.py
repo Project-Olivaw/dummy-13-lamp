@@ -7,9 +7,9 @@ def nozzle(at, d, r):
 
 
 def make(b):
-    k = Kit("halcyon", "HALCYON", "orbital science fiction", dict(main="white", accent="orange", third="ice blue", heat="white"),
+    k = Kit("halcyon", "HALCYON", "orbital science fiction", dict(main="white", accent="orange", third="ice blue", heat="white", gold="white", shaft="white", gear="orange"),
             dict(A07="accent", A13="accent", A03="accent", A02="accent", A10="accent", A14="frame"),
-            dict(upR=euler(rx=-70, ry=10), elR=28, upL=euler(rx=16, ry=-26), elL=48, hipL=euler(rx=-28, ry=-13), hipR=euler(rx=-22, ry=13), knL=44, knR=46))
+            dict(upR=euler(rx=-70, ry=10), elR=28, upL=euler(rx=14, ry=-30), elL=72, hipL=euler(rx=-28, ry=-13), hipR=euler(rx=-22, ry=13), knL=44, knR=46))
     # head: a faceted visor in front of the ring, ear pods, an aerial, a crest
     n = 9; A = np.linspace(-92, 92, n)
     for a0, a1 in zip(A, A[1:]):
@@ -46,4 +46,5 @@ def make(b):
         k.add("A00", hull([(*(c + (np.array(p) - c) * (1 + g / 20)), FLOOR + z) for p in o for z in (z0, z1 + .01)]))
     k.add("A05", hull([(8, 24, FLOOR + 13), (34, 24, FLOOR + 13), (38, 8, FLOOR + 13), (38, -8, FLOOR + 13), (30, 14, -150), (12, 14, -150), (32, 6, -152)]))
     k.add("A00", hull([(7, -22, FLOOR + 14), (36, -22, FLOOR + 14), (11, -45, FLOOR + 14), (31, -45, FLOOR + 14), (12, -24, FLOOR + 24), (30, -24, FLOOR + 24), (15, -36, FLOOR + 21), (27, -36, FLOOR + 21)]))
+    k.hold("L", "flag", up=(.06, .04, 1), floor=True)
     return k

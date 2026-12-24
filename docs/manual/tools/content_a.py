@@ -4,7 +4,7 @@ CATALOG = {k: (label, "part-" + k) for k, label in {
     "waist": "waist armour", "waist-clip": "crotch clip", "waist-f": "waist frame", "hipbar": "hip bar", "neck-f": "neck", "neck": "neck armour",
     "swivel": "hip or arm swivel", "thigh-f": "thigh frame", "thigh": "thigh armour", "shin-f": "shin frame", "shin": "shin armour",
     "double": "knee or elbow clamp", "knee": "knee cap", "foot": "foot", "toe": "toe", "ankle": "ankle", "hipcap": "hip cap",
-    "uarm-f": "upper-arm frame", "uarm": "upper-arm armour", "farm-f": "forearm frame", "farm": "forearm armour", "hand": "hand",
+    "uarm-f": "upper-arm frame", "uarm": "upper-arm armour", "farm-f": "forearm frame", "farm": "forearm armour", "hand": "hand, pointing", "hand-l": "our gripping hand",
     "link": "shoulder link", "shcap": "shoulder cap", "housing": "lamp head", "ring": "ring", "headneck": "head neck socket", "box": "joint box",
     "lid": "joint box lid", "bulb": "GU10 LED, 7 W", "socket": "GU10 socket", "sleeve": "insulating sleeve",
     "cord": "laptop cord, end cut off", "tube": "adhesive-lined shrink tube", "tie": "nylon cable tie",
@@ -84,8 +84,8 @@ BLOCKS = [
     ("parts", [(1, "chest-f"), (1, "chest-in"), (1, "chest"), (1, "belly-f"), (1, "belly"), (1, "hipbar"), (1, "waist-f"), (1, "waist-clip"),
                (1, "waist"), (1, "neck-f"), (1, "neck"), (4, "swivel"), (2, "thigh-f"), (2, "thigh"), (2, "shin-f"), (2, "shin"),
                (4, "double"), (2, "knee"), (2, "hipcap"), (2, "foot"), (2, "toe"), (2, "ankle"), (2, "uarm-f"), (2, "uarm"),
-               (2, "farm-f"), (2, "farm"), (2, "link"), (2, "shcap"), (1, "hand")]),
-    ("warn", "**The frame plate holds only one hand**, the pointing one. Count yours. If there is one, print a second hand from the official files at 250 %. "
+               (2, "farm-f"), (2, "farm"), (2, "link"), (2, "shcap"), (1, "hand"), (1, "hand-l")]),
+    ("warn", "**The frame plate holds only one hand**, the pointing one. Count yours. For the empty wrist, print ours: hardware/hands/hand-left-to-print.stl, a closed fist that can also hold things (chapter H). "
              "The plates also hold a head and a head clamp: the lamp does not use them. The sword and pistol on the other plates are optional and not covered here."),
     ("h", "Parts of the lamp"),
     ("parts", [(1, "housing"), (1, "ring"), (1, "headneck"), (1, "box"), (1, "lid"), (1, "socket"), (1, "bulb"),
@@ -117,6 +117,6 @@ BLOCKS = [
     ("h", "C  Arms, two"),
     ("step", "C1", "Upper arm", "make 2", [(1, "swivel"), (1, "uarm-f"), (1, "uarm")], "c1", "The same idea as the thigh: the disc sideways in, the armour up from below.", 7.5),
     ("step", "C2", "Forearm", "make 2", [(1, "farm-f"), (1, "farm")], "c2", "Slide the armour down over the frame. The tall guard goes to the back of the elbow.", 7.5),
-    ("step", "C3", "Elbow and hand", "make 2", [(1, "double"), (1, "hand")], "c3", "Press the clamp on both pins from the back. Press the hand on the wrist ball.", 8.5),
+    ("step", "C3", "Elbow and hand", "make 2", [(1, "double"), (1, "hand")], "c3", "Press the clamp on both pins from the back. Press the hand on the wrist ball: the pointing one on the right, ours on the left.", 8.5),
     ("step", "C4", "Arms on", "both sides", [(2, "link"), (2, "shcap")], "c4", "Press a shoulder link on the chest ball, then the arm on the link, then the cap from the outside.", 8),
 ]

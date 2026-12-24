@@ -5,9 +5,9 @@ import sys
 from PIL import Image
 
 raw, out = map(pathlib.Path, sys.argv[1:3])
-WIDTH = {"line-up": 1800, "stage": 760, "kit": 760, "parts": 760}
+WIDTH = {"line-up": 1900, "duo": 1500, "accessories": 1700, "stage": 760, "kit": 760, "parts": 760}
 for f in sorted(raw.glob("*.png")):
-    kind = "line-up" if f.stem == "line-up" else f.stem.split("-")[0]
+    kind = f.stem if f.stem in WIDTH else f.stem.split("-")[0]
     if kind not in WIDTH:
         continue
     im = Image.open(f).convert("RGBA")

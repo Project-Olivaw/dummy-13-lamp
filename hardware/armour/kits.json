@@ -1,4 +1,438 @@
 {
+ "cathedral": {
+  "plain": {
+   "yellow": [
+    "neck armour"
+   ],
+   "red": [
+    "inner chest block",
+    "waist armour"
+   ],
+   "white": [
+    "upper-arm armour",
+    "abdomen armour"
+   ]
+  },
+  "heat": "black",
+  "title": "CATHEDRAL",
+  "theme": "gothic war-priest",
+  "colors": {
+   "main": "red",
+   "accent": "yellow",
+   "third": "white",
+   "frame": "white",
+   "heat": "black",
+   "gold": "yellow",
+   "shaft": "black",
+   "gear": "red",
+   "field": "white"
+  },
+  "pieces": 19,
+  "crown_g": 21,
+  "plates": [
+   {
+    "spool": "yellow PLA",
+    "file": "plate-1.stl",
+    "grams": 39,
+    "time": "2h 8m",
+    "parts": [
+     "CR",
+     "held-aegis-rim",
+     "A17-gold"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "yellow PLA",
+    "file": "plate-2.stl",
+    "grams": 50,
+    "time": "2h 36m",
+    "parts": [
+     "A16-gold",
+     "held-aegis-rose",
+     "A12-gold",
+     "A15-gold",
+     "A23-gold",
+     "A24-gold",
+     "held-hammer-foot",
+     "A00-gold",
+     "A01-gold",
+     "A07",
+     "A09",
+     "held-hammer-collar",
+     "A02",
+     "held-hammer-spike",
+     "held-hammer-joint",
+     "A22-gold",
+     "A22-gold",
+     "A22-gold",
+     "A22-gold",
+     "A22-gold",
+     "held-hammer-pane0",
+     "held-hammer-pane1"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "plate-1.stl",
+    "grams": 207,
+    "time": "9h 36m",
+    "parts": [
+     "A22",
+     "A16",
+     "A17",
+     "A05",
+     "A06",
+     "A20",
+     "A01"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "plate-2.stl",
+    "grams": 188,
+    "time": "8h 9m",
+    "parts": [
+     "A00",
+     "A03",
+     "A08",
+     "A12",
+     "A15",
+     "held-hammer-head",
+     "A18",
+     "A19",
+     "A23",
+     "A24",
+     "A04",
+     "A13-main"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-1.stl",
+    "grams": 104,
+    "time": "4h 16m",
+    "parts": [
+     "held-aegis-shield",
+     "F20",
+     "A14",
+     "GL",
+     "GR",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-2.stl",
+    "grams": 76,
+    "time": "3h 40m",
+    "parts": [
+     "A13",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "A10",
+     "A11",
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 13,
+    "time": "22m",
+    "parts": [
+     "held-hammer-shaft-low",
+     "held-hammer-shaft-high",
+     "held-aegis-shaft"
+    ],
+    "warnings": []
+   }
+  ],
+  "held": [
+   "aegis",
+   "hammer"
+  ],
+  "trims": 10,
+  "mass": 791,
+  "staff": 17.1,
+  "bend": {
+   "hammer": 11.1,
+   "aegis": 9.9
+  },
+  "tip": 12.9,
+  "tip_plain": 7.1,
+  "to": "front",
+  "overlap_mm3": 5.6
+ },
+ "kitsune": {
+  "plain": {
+   "orange": [
+    "neck armour",
+    "abdomen armour"
+   ],
+   "black": [
+    "inner chest block"
+   ],
+   "white": [
+    "upper-arm armour"
+   ]
+  },
+  "heat": "black",
+  "title": "KITSUNE",
+  "theme": "nine-tailed cyber fox",
+  "colors": {
+   "main": "black",
+   "accent": "orange",
+   "third": "white",
+   "frame": "white",
+   "heat": "black",
+   "gold": "yellow",
+   "shaft": "black",
+   "gear": "orange"
+  },
+  "pieces": 20,
+  "crown_g": 27,
+  "plates": [
+   {
+    "spool": "orange PLA",
+    "file": "plate-1.stl",
+    "grams": 47,
+    "time": "2h 33m",
+    "parts": [
+     "CR",
+     "tail-R3",
+     "tail-L3"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange PLA",
+    "file": "plate-2.stl",
+    "grams": 51,
+    "time": "2h 19m",
+    "parts": [
+     "tail-L1",
+     "tail-R1",
+     "tail-L4",
+     "tail-R4",
+     "A01",
+     "A00",
+     "tail-L2",
+     "tail-R2",
+     "A14",
+     "A23-accent"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange PLA",
+    "file": "plate-3.stl",
+    "grams": 28,
+    "time": "1h 36m",
+    "parts": [
+     "A24-accent",
+     "held-foxlight-foot",
+     "A16-accent",
+     "A17-accent",
+     "A02",
+     "A03-accent",
+     "A08-accent",
+     "A22-accent",
+     "A22-accent",
+     "A20-accent",
+     "A07",
+     "A09",
+     "held-foxlight-ring",
+     "A16-accent",
+     "A17-accent",
+     "A13-accent",
+     "A12-accent",
+     "A15-accent"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 178,
+    "time": "9h 11m",
+    "parts": [
+     "A22",
+     "A20",
+     "A03",
+     "A08",
+     "A05",
+     "A06",
+     "A23",
+     "A24",
+     "A17",
+     "A16"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 100,
+    "time": "4h 24m",
+    "parts": [
+     "CR-main",
+     "CR-main",
+     "A12",
+     "A15",
+     "A04",
+     "A18",
+     "A19",
+     "A13",
+     "held-foxlight-shaft-low",
+     "held-foxlight-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-1.stl",
+    "grams": 67,
+    "time": "3h 4m",
+    "parts": [
+     "F20",
+     "tip-L3",
+     "tip-R3",
+     "tip-L2",
+     "tip-R2",
+     "GL",
+     "GR",
+     "tip-L1",
+     "tip-R1",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-2.stl",
+    "grams": 85,
+    "time": "3h 45m",
+    "parts": [
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "CR-third",
+     "CR-third",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "tip-L4",
+     "tip-R4",
+     "A10",
+     "A11",
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22",
+     "A00-third",
+     "A01-third",
+     "A00-third",
+     "A01-third",
+     "A00-third",
+     "A01-third",
+     "A18-third",
+     "A19-third"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "yellow PLA",
+    "file": "plate-1.stl",
+    "grams": 5,
+    "time": "18m",
+    "parts": [
+     "held-foxlight-flame",
+     "held-foxlight-joint"
+    ],
+    "warnings": []
+   }
+  ],
+  "held": [
+   "foxlight"
+  ],
+  "trims": 33,
+  "mass": 578,
+  "staff": 8.4,
+  "bend": {
+   "foxlight": 17.7
+  },
+  "tip": 8.5,
+  "tip_plain": 1.9,
+  "to": "front",
+  "overlap_mm3": 4.3
+ },
  "ronin": {
   "plain": {
    "ice blue": [
@@ -19,62 +453,150 @@
    "main": "red",
    "accent": "ice blue",
    "third": "white",
-   "heat": "red"
+   "heat": "red",
+   "gold": "white",
+   "shaft": "black",
+   "gear": "ice blue"
   },
   "pieces": 21,
   "crown_g": 31,
   "plates": [
    {
-    "spool": "ice blue",
-    "file": "plate-accent-1.stl",
-    "grams": 66,
-    "time": "3h 33m",
+    "spool": "ice blue PLA",
+    "file": "plate-1.stl",
+    "grams": 72,
+    "time": "3h 51m",
     "parts": [
      "CR",
      "A00",
      "A01",
+     "A02",
      "A13",
      "A07",
-     "A09"
+     "A09",
+     "held-katana-blade"
     ],
     "warnings": []
    },
    {
-    "spool": "red",
-    "file": "plate-main-1.stl",
-    "grams": 152,
-    "time": "7h 35m",
+    "spool": "red PETG",
+    "file": "plate-1.stl",
+    "grams": 175,
+    "time": "7h 47m",
     "parts": [
+     "HD",
+     "BOX",
      "A22",
+     "LID",
      "A05",
      "A06",
      "A16",
      "A17",
      "A23",
-     "A24",
-     "A12",
-     "A15",
-     "A03",
-     "A08"
+     "A24"
     ],
     "warnings": []
    },
    {
-    "spool": "black",
-    "file": "plate-frame-1.stl",
-    "grams": 42,
-    "time": "1h 58m",
+    "spool": "red PETG",
+    "file": "plate-2.stl",
+    "grams": 66,
+    "time": "3h 12m",
     "parts": [
+     "A12",
+     "A15",
+     "A03",
+     "A08",
+     "A04",
+     "HN"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 132,
+    "time": "5h 48m",
+    "parts": [
+     "F20",
+     "A20",
+     "A14",
+     "GL",
+     "GR",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
      "A18",
      "A19",
-     "A10",
-     "A11"
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "A10"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 61,
+    "time": "2h 41m",
+    "parts": [
+     "A11",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22",
+     "held-katana-shaft"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 8,
+    "time": "19m",
+    "parts": [
+     "HR"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-1.stl",
+    "grams": 2,
+    "time": "7m",
+    "parts": [
+     "held-katana-guard",
+     "held-katana-cap"
     ],
     "warnings": []
    }
   ],
-  "tip": 8.4,
-  "tip_plain": 4.6,
+  "held": [
+   "katana"
+  ],
+  "trims": 0,
+  "mass": 452,
+  "staff": null,
+  "bend": {
+   "katana": 19.1
+  },
+  "tip": 7.7,
+  "tip_plain": 4.3,
   "to": "front",
   "overlap_mm3": 1.9
  },
@@ -99,51 +621,142 @@
    "main": "ice blue",
    "accent": "white",
    "third": "white",
-   "heat": "white"
+   "heat": "white",
+   "gold": "white",
+   "shaft": "white",
+   "gear": "ice blue"
   },
   "pieces": 19,
   "crown_g": 31,
   "plates": [
    {
-    "spool": "white",
-    "file": "plate-accent-1.stl",
-    "grams": 100,
-    "time": "5h 11m",
+    "spool": "white PLA",
+    "file": "plate-1.stl",
+    "grams": 123,
+    "time": "5h 57m",
     "parts": [
      "CR",
      "A16",
      "A17",
      "A00",
      "A01",
+     "A14",
+     "held-frostglaive-joint",
      "A07",
-     "A09"
+     "A09",
+     "held-frostglaive-shaft-low",
+     "held-frostglaive-shaft-high"
     ],
     "warnings": []
    },
    {
-    "spool": "ice blue",
-    "file": "plate-main-1.stl",
-    "grams": 177,
-    "time": "9h 12m",
+    "spool": "ice blue PLA",
+    "file": "plate-1.stl",
+    "grams": 178,
+    "time": "9h 4m",
     "parts": [
      "A22",
      "A05",
      "A06",
-     "A13",
      "A03",
      "A08",
      "A23",
      "A24",
+     "A04",
      "A12",
-     "A15",
      "A18",
-     "A19"
+     "A19",
+     "A15",
+     "held-frostglaive-foot"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "ice blue PLA",
+    "file": "plate-2.stl",
+    "grams": 17,
+    "time": "1h 5m",
+    "parts": [
+     "A13",
+     "held-frostglaive-blade"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 117,
+    "time": "5h 12m",
+    "parts": [
+     "F20",
+     "A20",
+     "GL",
+     "GR",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "A02",
+     "A10",
+     "A11"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 30,
+    "time": "1h 14m",
+    "parts": [
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
     ],
     "warnings": []
    }
   ],
-  "tip": 10.7,
-  "tip_plain": 5.7,
+  "held": [
+   "frostglaive"
+  ],
+  "trims": 0,
+  "mass": 463,
+  "staff": 16.8,
+  "bend": {
+   "frostglaive": 3.7
+  },
+  "tip": 9.3,
+  "tip_plain": 5.4,
   "to": "front",
   "overlap_mm3": 0.6
  },
@@ -168,60 +781,143 @@
    "main": "white",
    "accent": "orange",
    "third": "ice blue",
-   "heat": "white"
+   "heat": "white",
+   "gold": "white",
+   "shaft": "white",
+   "gear": "orange"
   },
   "pieces": 19,
   "crown_g": 25,
   "plates": [
    {
-    "spool": "white",
-    "file": "plate-main-1.stl",
-    "grams": 148,
-    "time": "7h 14m",
+    "spool": "white PLA",
+    "file": "plate-1.stl",
+    "grams": 135,
+    "time": "6h 42m",
     "parts": [
      "CR",
      "A22",
+     "A20",
      "A05",
      "A06",
+     "A17"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "plate-2.stl",
+    "grams": 143,
+    "time": "6h 37m",
+    "parts": [
+     "A16",
+     "A12",
+     "A15",
      "A00",
      "A01",
-     "A18"
-    ],
-    "warnings": []
-   },
-   {
-    "spool": "white",
-    "file": "plate-main-2.stl",
-    "grams": 89,
-    "time": "4h 32m",
-    "parts": [
+     "A18",
      "A19",
-     "A17",
-     "A16",
      "A23",
      "A24",
-     "A12",
-     "A15"
+     "A04",
+     "held-flag-joint",
+     "held-flag-tip",
+     "held-flag-shaft-low",
+     "held-flag-shaft-high"
     ],
     "warnings": []
    },
    {
-    "spool": "orange",
-    "file": "plate-accent-1.stl",
-    "grams": 25,
-    "time": "1h 14m",
+    "spool": "orange PLA",
+    "file": "plate-1.stl",
+    "grams": 49,
+    "time": "2h 26m",
     "parts": [
      "A03",
      "A08",
+     "held-flag-foot",
+     "A02",
+     "A10",
+     "A11",
      "A13",
      "A09",
-     "A07"
+     "A07",
+     "held-flag-flag"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 113,
+    "time": "4h 50m",
+    "parts": [
+     "F20",
+     "A14",
+     "GL",
+     "GR",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "F14"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 23,
+    "time": "57m",
+    "parts": [
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
     ],
     "warnings": []
    }
   ],
-  "tip": 9.8,
-  "tip_plain": 6.3,
+  "held": [
+   "flag"
+  ],
+  "trims": 0,
+  "mass": 515,
+  "staff": 9.4,
+  "bend": {
+   "flag": 7.7
+  },
+  "tip": 9.5,
+  "tip_plain": 5.7,
   "to": "front",
   "overlap_mm3": 0.2
  },
@@ -242,16 +938,19 @@
    "main": "brown",
    "accent": "yellow",
    "third": "yellow",
-   "heat": "black"
+   "heat": "black",
+   "gold": "yellow",
+   "shaft": "brown",
+   "gear": "yellow"
   },
   "pieces": 22,
   "crown_g": 31,
   "plates": [
    {
-    "spool": "yellow",
-    "file": "plate-accent-1.stl",
-    "grams": 107,
-    "time": "5h 44m",
+    "spool": "yellow PLA",
+    "file": "plate-1.stl",
+    "grams": 120,
+    "time": "6h 27m",
     "parts": [
      "CR",
      "A00",
@@ -260,17 +959,20 @@
      "A17",
      "A23",
      "A24",
+     "held-trident-foot",
      "A07",
      "A09",
-     "A13"
+     "A13",
+     "held-trident-joint",
+     "held-trident-trident"
     ],
     "warnings": []
    },
    {
-    "spool": "brown",
-    "file": "plate-main-1.stl",
-    "grams": 178,
-    "time": "8h 58m",
+    "spool": "brown PLA",
+    "file": "plate-1.stl",
+    "grams": 195,
+    "time": "9h 42m",
     "parts": [
      "A22",
      "A05",
@@ -279,26 +981,99 @@
      "A15",
      "A18",
      "A19",
+     "A04",
      "A03",
-     "A08"
+     "A08",
+     "A02",
+     "held-trident-shaft-low"
     ],
     "warnings": []
    },
    {
-    "spool": "black",
-    "file": "plate-frame-1.stl",
-    "grams": 27,
-    "time": "1h 22m",
+    "spool": "brown PLA",
+    "file": "plate-2.stl",
+    "grams": 5,
+    "time": "9m",
     "parts": [
+     "held-trident-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 106,
+    "time": "4h 43m",
+    "parts": [
+     "F20",
      "A20",
+     "A14",
+     "GL",
+     "GR",
      "A11",
-     "A10"
+     "A10",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 57,
+    "time": "2h 25m",
+    "parts": [
+     "F04",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
     ],
     "warnings": []
    }
   ],
-  "tip": 11.1,
-  "tip_plain": 6.4,
+  "held": [
+   "trident"
+  ],
+  "trims": 0,
+  "mass": 518,
+  "staff": 16.4,
+  "bend": {
+   "trident": 6.7
+  },
+  "tip": 9.9,
+  "tip_plain": 6.0,
   "to": "front",
   "overlap_mm3": 3.6
  },
@@ -320,31 +1095,34 @@
    "main": "orange",
    "accent": "yellow",
    "third": "brown",
-   "heat": "black"
+   "heat": "black",
+   "gold": "yellow",
+   "shaft": "brown",
+   "gear": "orange"
   },
   "pieces": 21,
   "crown_g": 32,
   "plates": [
    {
-    "spool": "brown",
-    "file": "plate-third-1.stl",
-    "grams": 54,
-    "time": "2h 45m",
+    "spool": "yellow PLA",
+    "file": "plate-1.stl",
+    "grams": 78,
+    "time": "4h 21m",
     "parts": [
-     "A05",
-     "A06",
-     "A10",
-     "A11",
-     "A00",
-     "A01"
+     "A07",
+     "A09",
+     "CR",
+     "held-sprout-bud",
+     "A13",
+     "held-sprout-joint"
     ],
     "warnings": []
    },
    {
-    "spool": "orange",
-    "file": "plate-main-1.stl",
-    "grams": 173,
-    "time": "9h 26m",
+    "spool": "orange PLA",
+    "file": "plate-1.stl",
+    "grams": 192,
+    "time": "10h 26m",
     "parts": [
      "A22",
      "A03",
@@ -356,26 +1134,104 @@
      "A23",
      "A24",
      "A12",
-     "A15"
+     "A15",
+     "A04",
+     "held-sprout-foot",
+     "held-sprout-crook"
     ],
     "warnings": []
    },
    {
-    "spool": "yellow",
-    "file": "plate-accent-1.stl",
-    "grams": 73,
-    "time": "4h 6m",
+    "spool": "brown PLA",
+    "file": "plate-1.stl",
+    "grams": 90,
+    "time": "4h 11m",
     "parts": [
-     "A07",
-     "A09",
-     "CR",
-     "A13"
+     "A05",
+     "A06",
+     "A20",
+     "A14",
+     "A10",
+     "A11",
+     "A02",
+     "A00",
+     "A01",
+     "held-sprout-shaft-low",
+     "held-sprout-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 101,
+    "time": "4h 20m",
+    "parts": [
+     "F20",
+     "GL",
+     "GR",
+     "F21",
+     "F24",
+     "F06",
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "F14"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 23,
+    "time": "57m",
+    "parts": [
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22"
     ],
     "warnings": []
    }
   ],
-  "tip": 12.0,
-  "tip_plain": 5.1,
+  "held": [
+   "sprout"
+  ],
+  "trims": 0,
+  "mass": 463,
+  "staff": 16.4,
+  "bend": {
+   "sprout": 13.0
+  },
+  "tip": 10.5,
+  "tip_plain": 4.3,
   "to": "front",
   "overlap_mm3": 5.6
  },
@@ -397,16 +1253,19 @@
    "main": "black",
    "accent": "yellow",
    "third": "ice blue",
-   "heat": "black"
+   "heat": "black",
+   "gold": "ice blue",
+   "shaft": "black",
+   "gear": "yellow"
   },
   "pieces": 21,
   "crown_g": 39,
   "plates": [
    {
-    "spool": "yellow",
-    "file": "plate-accent-1.stl",
-    "grams": 162,
-    "time": "8h 45m",
+    "spool": "yellow PLA",
+    "file": "plate-1.stl",
+    "grams": 168,
+    "time": "9h 0m",
     "parts": [
      "CR",
      "A22",
@@ -414,18 +1273,22 @@
      "A01",
      "A16",
      "A17",
-     "A23",
      "A24",
-     "A13"
+     "A23",
+     "held-ankh-foot",
+     "A13",
+     "held-ankh-ankh"
     ],
     "warnings": []
    },
    {
-    "spool": "black",
-    "file": "plate-main-1.stl",
-    "grams": 123,
-    "time": "6h 10m",
+    "spool": "black PLA",
+    "file": "plate-1.stl",
+    "grams": 181,
+    "time": "8h 52m",
     "parts": [
+     "F20",
+     "A20",
      "A03",
      "A08",
      "A05",
@@ -433,26 +1296,91 @@
      "A19",
      "A18",
      "A12",
-     "A15"
+     "A15",
+     "GL",
+     "GR",
+     "A04",
+     "F21",
+     "F24",
+     "F06"
     ],
     "warnings": []
    },
    {
-    "spool": "ice blue",
-    "file": "plate-third-1.stl",
-    "grams": 14,
-    "time": "43m",
+    "spool": "black PLA",
+    "file": "plate-2.stl",
+    "grams": 99,
+    "time": "4h 0m",
     "parts": [
+     "F16",
+     "F02",
+     "F10",
+     "F18",
+     "F15",
+     "F00",
+     "F01",
+     "F08",
+     "F12",
+     "F25",
+     "F04",
+     "F09",
+     "F13",
+     "F19",
+     "F23",
+     "F14",
+     "F17",
+     "F03",
+     "F05",
+     "F26",
+     "F22",
+     "held-ankh-shaft-low",
+     "held-ankh-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "ice blue PLA",
+    "file": "plate-1.stl",
+    "grams": 32,
+    "time": "1h 32m",
+    "parts": [
+     "A14",
      "A10",
      "A11",
+     "A02",
      "A07",
-     "A09"
+     "A09",
+     "held-ankh-joint",
+     "held-ankh-sun"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PETG",
+    "file": "plate-1.stl",
+    "grams": 88,
+    "time": "3h 13m",
+    "parts": [
+     "HR",
+     "HD",
+     "BOX",
+     "LID",
+     "HN"
     ],
     "warnings": []
    }
   ],
-  "tip": 9.1,
-  "tip_plain": 5.3,
+  "held": [
+   "ankh"
+  ],
+  "trims": 0,
+  "mass": 488,
+  "staff": 9.3,
+  "bend": {
+   "ankh": 6.8
+  },
+  "tip": 9.3,
+  "tip_plain": 5.1,
   "to": "front",
   "overlap_mm3": 0.3
  }

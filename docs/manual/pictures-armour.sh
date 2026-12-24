@@ -10,8 +10,8 @@ WORK="$(mktemp -d)"
 export LAMP_PARTS LAMP_RAW="$WORK/raw" ARMOUR_OUT="${ARMOUR_OUT:-$PWD/../../hardware/armour/out}" SAMPLES="${SAMPLES:-56}"
 mkdir -p "$LAMP_RAW" img
 if [[ $# -eq 0 ]]; then
-  set -- line-up
-  for k in ronin drake halcyon nautilus solflor anubis; do set -- "$@" "kit-$k" "kit-$k-back" "stage-$k" "parts-$k"; done
+  set -- duo line-up accessories
+  for k in cathedral kitsune ronin drake halcyon nautilus solflor anubis; do set -- "$@" "kit-$k" "kit-$k-back" "stage-$k" "parts-$k"; done
 fi
 for n in "$@"; do
   "$BLENDER" -b --python-exit-code 1 -P tools/lamp_armour.py -- "$n" >"$WORK/log" 2>&1 || { grep -E "Error|File \"" "$WORK/log" >&2; exit 1; }

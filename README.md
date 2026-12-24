@@ -5,11 +5,11 @@
 
 # Dummy 13 Lamp
 
-**Status: one lamp is built and lights, on the second route: the bought lamp cord with its own switch. The main route, laptop cord and rocker box, has not been built. The lamp's meter readings and its temperature are not recorded yet. The six armour kits are designed, not printed.**
+**Status: one lamp is built and lights, on the second route: the bought lamp cord with its own switch. The main route, laptop cord and rocker box, has not been built. The lamp's meter readings and its temperature are not recorded yet. The eight armour kits, the hands and the accessories are designed, not printed.**
 
 A desk lamp: a poseable Dummy 13 figure, printed at 250 %, with a GU10 LED spotlight for a head. This repository is the
 build guide for somebody who prints well and has never wired anything to the wall, plus parts of our own: a small box
-on the figure's back for the two joints at the lamp, a small box in the cord for the switch, and six armour kits.
+on the figure's back for the two joints at the lamp, a small box in the cord for the switch, eight armour kits, two hands and nine accessories.
 
 ![The lamp, as modelled](docs/manual/img/hero.png)
 
@@ -20,21 +20,28 @@ on the figure's back for the two joints at the lamp, a small box in the cord for
 - **[Sources](docs/sources.md)** for every rating and rule, and what could not be opened
 - **[Tutorial video](video/README.md)**, as code: the clips are still to be filmed
 
-## Six optional armour kits
+## Eight optional armour kits
 
-![The six kits, as modelled](docs/manual/img/line-up.png)
+![CATHEDRAL and KITSUNE, as modelled](docs/manual/img/duo.png)
 
-Same frame, same head, same wiring: change the clip-on armour and slip a crown over the head's ring. Each has wider, longer feet, and by our calculation
-each can lean further than the plain figure before it falls. **Designed and sliced, none printed yet.**
+Change the clip-on armour, slip a crown over the head's ring, and put something in its hands. The wiring stays as it is. Each kit has wider, longer feet, and by
+our calculation each can lean further than the plain figure before it falls. **Designed and sliced, none printed yet.**
 
 | | | |
 | :---: | :---: | :---: |
+| <img src="docs/manual/img/stage-cathedral.png" width="260"> | <img src="docs/manual/img/stage-kitsune.png" width="260"> | <img src="docs/manual/img/stage-solflor.png" width="260"> |
+| **CATHEDRAL**, gothic war-priest<br>red, yellow, white, black | **KITSUNE**, nine-tailed cyber fox<br>black, orange, white, yellow | **SOLFLOR**, autumn sunflower<br>orange, yellow, brown |
 | <img src="docs/manual/img/stage-ronin.png" width="260"> | <img src="docs/manual/img/stage-drake.png" width="260"> | <img src="docs/manual/img/stage-halcyon.png" width="260"> |
 | **RONIN**, cyberpunk samurai<br>red, ice blue, black | **DRAKE**, frost dragon<br>ice blue, white | **HALCYON**, orbital walker<br>white, orange |
-| <img src="docs/manual/img/stage-nautilus.png" width="260"> | <img src="docs/manual/img/stage-solflor.png" width="260"> | <img src="docs/manual/img/stage-anubis.png" width="260"> |
-| **NAUTILUS**, deep-sea diver<br>brown, yellow, black | **SOLFLOR**, autumn sunflower<br>orange, yellow, brown | **ANUBIS**, guardian of the lamp<br>black, yellow, ice blue |
+| <img src="docs/manual/img/stage-nautilus.png" width="260"> | <img src="docs/manual/img/stage-anubis.png" width="260"> | |
+| **NAUTILUS**, deep-sea diver<br>brown, yellow, black | **ANUBIS**, guardian of the lamp<br>black, yellow, ice blue | |
 
-Grams, hours and how to make the plates: [hardware/armour](hardware/armour/README.md). Fitting them: chapter H of the [build guide](docs/manual/README.md).
+**Hands and nine accessories**, all on one shaft size, so any of them fits any hand: [hardware/hands](hardware/hands/README.md).
+
+![The accessories, as modelled](docs/manual/img/accessories.png)
+
+**One colour at a time:** the scripts sort each lamp into one folder per colour, ready for OrcaSlicer. Grams, hours and commands:
+[hardware/armour](hardware/armour/README.md). Fitting: chapter H of the [build guide](docs/manual/README.md).
 
 ## The wiring in four lines
 
@@ -64,7 +71,7 @@ and ask an electrician.
 | GU10 LED bulbs, 7 W | |
 | PETG, soldering iron, solder (must be rosin-core) | |
 | 5:1 adhesive-lined shrink tube kit (must be marked 600 V) | |
-| | to print: joint box, switch box, and a **second hand** (the plate has only one) |
+| | to print: joint box, switch box, and a **second hand** (the plate has only one): [ours](hardware/hands/README.md) |
 
 ## Still unknown
 

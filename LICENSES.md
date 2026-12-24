@@ -13,14 +13,14 @@ Read on the model pages on 23 December 2026.
 
 ## Ours
 
-- Text, pictures, PDF, video, both boxes, and the armour kits' shapes and crowns: **CC BY-NC-SA 4.0**, (c) 2026 Juan Manuel Young Hoyos. The lamp's
+- Text, pictures, PDF, video, both boxes, the armour kits' shapes and crowns, the hands and the accessories: **CC BY-NC-SA 4.0**, (c) 2026 Juan Manuel Young Hoyos. The lamp's
   licence asks that work built on it keeps the same licence, and most pictures are built on it.
 - Code: MIT, see [LICENSE](LICENSE).
 
 ## What is not in this repository, and why
 
 - **No 3MF or STL file of the figure or the lamp.** Download them from their authors. The scripts read your own copy.
-- **No ready-to-print armour kit**, because each piece contains an original armour part. `hardware/armour/build.py` makes them from your copy, in a folder git ignores. The six crowns are wholly ours and are here.
+- **No ready-to-print armour kit**, because each piece contains an original armour part. `hardware/armour/build.py` and `plates.py` make them from your copy, in `out/` and `print/`, which git ignores. The eight crowns, the hands and the accessories are wholly ours and are here.
 - **The sword and the pistol** on the plates Black-parts-lamp and Black-parts-lamp-pt-2: we did not find their pages or
   licences, so there are no files and no pictures of them.
 - **No photo or guide picture** from any model page.

@@ -131,10 +131,10 @@
   "tag": "make 2",
   "need": [
    "1 x knee or elbow clamp",
-   "1 x hand"
+   "1 x hand, pointing"
   ],
   "img": "c3",
-  "text": "Press the clamp on both pins from the back. Press the hand on the wrist ball."
+  "text": "Press the clamp on both pins from the back. Press the hand on the wrist ball: the pointing one on the right, ours on the left."
  },
  {
   "id": "C4",

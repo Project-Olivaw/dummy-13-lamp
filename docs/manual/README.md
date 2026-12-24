@@ -8,7 +8,7 @@ PDF version: [dummy-13-lamp-build-guide.pdf](dummy-13-lamp-build-guide.pdf)
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head, a printed box for the two joints at the lamp, and a printed box in the cord for a red rocker switch. Written for a maker who prints well and has never wired anything to the wall. 57 printed pieces from the plates used here, 4 of ours, and one laptop power cord with its end cut off. One lamp has been built and lights, with the bought lamp cord; the laptop cord and rocker box have not been built. Its meter readings, its temperature after an hour and its long-term behaviour are not recorded yet. Every picture is a drawing, not a photograph. Six optional armour kits change its look: they are designed, and none has been printed yet.
+A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head, a printed box for the two joints at the lamp, and a printed box in the cord for a red rocker switch. Written for a maker who prints well and has never wired anything to the wall. 57 printed pieces from the plates used here, 5 of ours (two boxes with lids and a left hand), and one laptop power cord with its end cut off. One lamp has been built and lights, with the bought lamp cord; the laptop cord and rocker box have not been built. Its meter readings, its temperature after an hour and its long-term behaviour are not recorded yet. Every picture is a drawing, not a photograph. Eight optional armour kits and nine accessories for its hands change its look: they are designed, and none has been printed yet.
 
 ## Read this first
 
@@ -122,12 +122,12 @@ All of these are on the plates 250-male-frame, 250-basic-male-armor and Red-part
 | :---: | :---: | :---: | :---: |
 | **2 x** forearm frame | **2 x** forearm armour | **2 x** shoulder link | **2 x** shoulder cap |
 
-| <img src="img/part-hand.png" width="150"> |
-| :---: |
-| **1 x** hand |
+| <img src="img/part-hand.png" width="150"> | <img src="img/part-hand-l.png" width="150"> |
+| :---: | :---: |
+| **1 x** hand, pointing | **1 x** our gripping hand |
 
 
-> **Warning.** **The frame plate holds only one hand**, the pointing one. Count yours. If there is one, print a second hand from the official files at 250 %. The plates also hold a head and a head clamp: the lamp does not use them. The sword and pistol on the other plates are optional and not covered here.
+> **Warning.** **The frame plate holds only one hand**, the pointing one. Count yours. For the empty wrist, print ours: hardware/hands/hand-left-to-print.stl, a closed fist that can also hold things (chapter H). The plates also hold a head and a head clamp: the lamp does not use them. The sword and pistol on the other plates are optional and not covered here.
 
 ## Parts of the lamp
 
@@ -250,11 +250,11 @@ Slide the armour down over the frame. The tall guard goes to the back of the elb
 
 ### C3  Elbow and hand  (make 2)
 
-**You need:** 1 x knee or elbow clamp, 1 x hand
+**You need:** 1 x knee or elbow clamp, 1 x hand, pointing
 
 <p align="center"><img src="img/c3.png" width="640"></p>
 
-Press the clamp on both pins from the back. Press the hand on the wrist ball.
+Press the clamp on both pins from the back. Press the hand on the wrist ball: the pointing one on the right, ours on the left.
 
 ### C4  Arms on  (both sides)
 
@@ -607,143 +607,199 @@ Light on, pointing down as it will be used. After 10, 30 and 60 minutes: rocker 
 
 ## H  Armour kits, optional
 
-Six looks for the same lamp. The frame, the head, the wiring and both boxes stay as they are: you change clip-on armour, and you slip a crown over the head's ring. **All six are designed and sliced; none has been printed yet.** Print one crown and one foot first.
+Eight looks for the same lamp. The skeleton, the head, the wiring and both boxes keep their shape: you change clip-on armour, and you slip a crown over the head's ring. **All eight are designed and sliced; none has been printed yet.** Print one crown, one hand and one foot first.
+
+<p align="center"><img src="img/duo.png" width="80%"></p>
+
+**CATHEDRAL and KITSUNE** are the newest and the boldest: white frame, and trims in a second colour that you print apart and glue into their pockets.
 
 <p align="center"><img src="img/line-up.png" width="100%"></p>
 
-Up to six lamps can be made from one six-pack of sockets, or one lamp can change its look.
+## Which kit
 
-| Kit | Spools and grams, supports included | Crown | Tips forward past |
+| Kit | The whole lamp, supports included | Crown | Tips past |
 | --- | --- | --- | --- |
-| **RONIN**, cyberpunk samurai | ice blue 66 g, red 152 g, black 42 g | 31 g | 8 degrees; 5 without the kit |
-| **DRAKE**, fantasy dragon knight | white 100 g, ice blue 177 g | 31 g | 11 degrees; 6 without the kit |
-| **HALCYON**, orbital science fiction | white 237 g, orange 25 g | 25 g | 10 degrees; 6 without the kit |
-| **NAUTILUS**, deep-sea steampunk | yellow 107 g, brown 178 g, black 27 g | 31 g | 11 degrees; 6 without the kit |
-| **SOLFLOR**, sunflower guardian | brown 54 g, orange 173 g, yellow 73 g | 32 g | 12 degrees; 5 without the kit |
-| **ANUBIS**, mythic Egypt, far future | yellow 162 g, black 123 g, ice blue 14 g | 39 g | 9 degrees; 5 without the kit |
+| **CATHEDRAL**, gothic war-priest | yellow PLA 89 g, red PETG 395 g, white PLA 180 g, black PETG 88 g, black PLA 13 g | 21 g | 13 degrees; 7 plain; 17 with the staff down |
+| **KITSUNE**, nine-tailed cyber fox | orange PLA 126 g, black PLA 278 g, black PETG 88 g, white PLA 152 g, yellow PLA 5 g | 27 g | 8 degrees; 2 plain |
+| **RONIN**, cyberpunk samurai | ice blue PLA 72 g, red PETG 241 g, black PLA 193 g, black PETG 8 g, white PLA 2 g | 31 g | 8 degrees; 4 plain |
+| **DRAKE**, fantasy dragon knight | white PLA 123 g, ice blue PLA 195 g, black PLA 147 g, white PETG 88 g | 31 g | 9 degrees; 5 plain; 17 with the staff down |
+| **HALCYON**, orbital science fiction | white PLA 278 g, orange PLA 49 g, black PLA 136 g, white PETG 88 g | 25 g | 10 degrees; 6 plain |
+| **NAUTILUS**, deep-sea steampunk | yellow PLA 120 g, brown PLA 200 g, black PLA 163 g, black PETG 88 g | 31 g | 10 degrees; 6 plain; 16 with the staff down |
+| **SOLFLOR**, sunflower guardian | yellow PLA 78 g, orange PLA 192 g, brown PLA 90 g, black PETG 88 g, black PLA 124 g | 32 g | 10 degrees; 4 plain; 16 with the staff down |
+| **ANUBIS**, mythic Egypt, far future | yellow PLA 168 g, black PLA 280 g, ice blue PLA 32 g, black PETG 88 g | 39 g | 9 degrees; 5 plain |
 
-**Tips forward past** is how far the table may lean before the lamp falls, in the pose of its picture. It is a calculation: parts 60 % full, 45 g for bulb and socket, no pull from the cord [measure]. Every kit has longer, wider feet. **Print the feet solid** (100 % infill): weight at the floor is the cheapest balance there is.
+**Tips past** is how far the table may lean before the lamp falls, in the pose of its picture, with what it holds. **Plain** is the same pose without the kit. It is a calculation: parts 60 % full, 45 g for bulb and socket, no pull from the cord [measure]. **Print the feet solid** (100 % infill): weight at the floor is the cheapest balance there is.
 
-## Printing and fitting a kit
+## Printing: one folder per colour
 
-0.4 mm nozzle, 0.2 mm layers, 3 walls, 12 % infill, **tree supports on**, 3 mm brim. To print the feet solid, set 100 % infill for the foot and toe pieces only. DRAKE's wings and the crowns stay light: do not raise their infill. The plates are laid out for a 220 x 220 mm bed. Grams and times are OrcaSlicer's, with plain settings, not your profile.
+For a printer with one colour at a time. The scripts in hardware/armour sort each lamp into print/KIT/colour-plastic. In every colour folder, **plate-1.stl**, plate-2.stl and so on are full beds, laid out for 220 x 220 mm. **single-parts** has the same pieces one by one, with readable names and already turned: drag them into OrcaSlicer and press Arrange. Load one spool, print one folder, change the spool.
 
-The plates are made from **your own copy** of the figure: each piece is an original armour part with our shape fused on, so its clip is the one you already know. The commands are in hardware/armour. Only the crowns are wholly ours, and they are in the repository, ready to print.
+| Setting | Value |
+| --- | --- |
+| Layers, nozzle | 0.2 mm, 0.4 mm |
+| Walls, infill | 3 walls, 12 %. Feet and toes 100 %. Leave wings, tails and crowns light |
+| Supports, brim | tree supports on, 3 mm brim |
+| Folders named PETG | PETG only: near the bulb, or round the wiring. Red armour is PETG too, because the red spool is |
+
+The folders are made from **your own copy** of the figure, on your computer. They are not in the repository, because most pieces contain an original part. The crowns, the hands and the accessories are wholly ours, and they are there, ready to print. Grams and times are OrcaSlicer's, with plain settings, not your profile.
+
+## Fitting a kit
 
 **Plug out first.** Then change one part at a time, so the figure never falls apart in your hands: pull the old piece off, press the new one on, the same way round. Feet and shins first, chest last. The chest needs the head and the joint box off the figure, with the wiring still closed: lay both on the table beside it, and do not hang them by the sleeve. Last, slide the crown over the ring from the front until its lip touches. It should hold when you shake the head gently, light downwards. If it is loose, one drop of glue; if it is tight, scrape its six small ribs.
 
-**What still moves.** Each shape was cut back wherever it touched a neighbour in 29 poses: knees and elbows to 95 degrees, sitting, arms forward to 85 and sideways to 55, head down to 61 and 28 to each side. Arms no longer hang flat against the hips: keep them 20 degrees out.
+**Trims.** Glue them in before you clip the armour on. Try each one dry: it has 0.12 mm of room. **Tails:** glue each white tip to its orange tail, flat on the table, then press the tails into the hub. Longest at the top. If the waist piece lifts, one drop of glue on its clip. The cord hangs between the two top tails.
 
-**Paint, if you like.** The spools give the main colours. Small raised parts take paint well: rivets, claws, the sun disc, the vents. Keep paint off the clips, the joints, the ring and the head.
+**What still moves.** Each shape was cut back wherever it touched a neighbour in 29 poses: knees and elbows to 95 degrees, sitting, arms forward to 85 and sideways to 55, head down to 61 and 28 to each side. Arms no longer hang flat against the hips: keep them 20 degrees out. CATHEDRAL's shoulders stop the arms at about 38 degrees sideways. The tails and the held things were checked in the pose of the picture only.
 
 > **Warning.** **Heat decides the plastic.** Head, ring, neck socket and both boxes are PETG, always. Yellow, orange, brown and ice blue are PLA here, which softens near 55 to 60 C, so they are only for the body and the crown. The crown touches the ring, not the bulb, and leaves 4 mm of air round the head. Do the one-hour check of G3 again **with the crown on**. Above 45 C where crown and ring meet (our own limit), take it off and print it in PETG: red, black or white. Never cover the light or the back of the head.
 
+## Hands and accessories
+
+The figure's frame plate has only one hand, so these are our own: a left and a right fist that snap on the wrist balls. They hold **one shaft size, eight sides, 7.7 mm**: every accessory fits every hand, in eight directions.
+
+<p align="center"><img src="img/accessories.png" width="100%"></p>
+
+Push the bare shaft through the fist, then press on the head and the foot. Long shafts are two halves inside a collar, so they fit the bed. One drop of glue in each joint, never in the fist. **A staff with a foot is a third leg:** slide it down through the fist until it stands on the table. Files: hardware/hands. Designed, not printed yet: try one hand and one shaft first.
+
+## CATHEDRAL
+
+A gothic war-priest: a rose window round the light, vaulted shoulders with gold rims, six organ pipes, greaves like bells. The hammer stands on the table as a third foot. 19 armour pieces, 10 sets of trims and plug-in pieces. **Every spool it needs was on the shelf on 24 December 2026.**
+
+<p align="center"><img src="img/stage-cathedral.png" width="40%"></p>
+
+| <img src="img/kit-cathedral.png" width="260"> | <img src="img/kit-cathedral-back.png" width="260"> | <img src="img/parts-cathedral.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+| Folder | Plates | Plastic | Time per plate |
+| --- | --- | --- | --- |
+| yellow-PLA | 2 | 89 g | 2h 8m, 2h 36m |
+| red-PETG | 2 | 395 g | 9h 36m, 8h 9m |
+| white-PLA | 2 | 180 g | 4h 16m, 3h 40m |
+| black-PETG | 1 | 88 g | 3h 13m |
+| black-PLA | 1 | 13 g | 22m |
+
+## KITSUNE
+
+A nine-tailed fox in ninja plate. Eight printed tails weigh against the head, and the lamp's own cord is the ninth. White, zigzag tail tips lock into the orange. 20 armour pieces, 33 sets of trims and plug-in pieces. **Every spool it needs was on the shelf on 24 December 2026.**
+
+<p align="center"><img src="img/stage-kitsune.png" width="40%"></p>
+
+| <img src="img/kit-kitsune.png" width="260"> | <img src="img/kit-kitsune-back.png" width="260"> | <img src="img/parts-kitsune.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+| Folder | Plates | Plastic | Time per plate |
+| --- | --- | --- | --- |
+| orange-PLA | 3 | 126 g | 2h 33m, 2h 19m, 1h 36m |
+| black-PLA | 2 | 278 g | 9h 11m, 4h 24m |
+| black-PETG | 1 | 88 g | 3h 13m |
+| white-PLA | 2 | 152 g | 3h 4m, 3h 45m |
+| yellow-PLA | 1 | 5 g | 18m |
+
 ## RONIN
 
-Two crescent blades over the light, falling plates on shoulders and hips, split-toe boots. 21 changed pieces.
+Two crescent blades over the light, falling plates on shoulders and hips, split-toe boots, and a katana. 21 armour pieces.
 
-<p align="center"><img src="img/stage-ronin.png" width="42%"></p>
+<p align="center"><img src="img/stage-ronin.png" width="40%"></p>
 
 | <img src="img/kit-ronin.png" width="260"> | <img src="img/kit-ronin-back.png" width="260"> | <img src="img/parts-ronin.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour in ice blue; inner chest block in red; abdomen armour, waist armour in black; frame in black. Lamp head and both boxes in red **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-accent-1 | ice blue | 66 g | 3h 33m |
-| plate-main-1 | red | 152 g | 7h 35m |
-| plate-frame-1 | black | 42 g | 1h 58m |
+| ice-blue-PLA | 1 | 72 g | 3h 51m |
+| red-PETG | 2 | 241 g | 7h 47m, 3h 12m |
+| black-PLA | 2 | 193 g | 5h 48m, 2h 41m |
+| black-PETG | 1 | 8 g | 19m |
+| white-PLA | 1 | 2 g | 7m |
 
 ## DRAKE
 
-A frost dragon: swept horns, scales, folded wings beside the joint box, three claws in front and one behind. 19 changed pieces.
+A frost dragon: swept horns, scales, folded wings beside the joint box, claws, and a glaive of ice. 19 armour pieces.
 
-<p align="center"><img src="img/stage-drake.png" width="42%"></p>
+<p align="center"><img src="img/stage-drake.png" width="40%"></p>
 
 | <img src="img/kit-drake.png" width="260"> | <img src="img/kit-drake-back.png" width="260"> | <img src="img/parts-drake.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour, upper-arm armour, waist armour in black; inner chest block in ice blue; abdomen armour in white; frame in black. Lamp head and both boxes in white **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-accent-1 | white | 100 g | 5h 11m |
-| plate-main-1 | ice blue | 177 g | 9h 12m |
+| white-PLA | 1 | 123 g | 5h 57m |
+| ice-blue-PLA | 2 | 195 g | 9h 4m, 1h 5m |
+| black-PLA | 2 | 147 g | 5h 12m, 1h 14m |
+| white-PETG | 1 | 88 g | 3h 13m |
 
 ## HALCYON
 
-An orbital walker: a sun visor over the light, twin thrusters, moon boots with stacked soles. 19 changed pieces.
+An orbital walker: a sun visor over the light, twin thrusters, moon boots, and a flag that flies without wind. 19 armour pieces.
 
-<p align="center"><img src="img/stage-halcyon.png" width="42%"></p>
+<p align="center"><img src="img/stage-halcyon.png" width="40%"></p>
 
 | <img src="img/kit-halcyon.png" width="260"> | <img src="img/kit-halcyon-back.png" width="260"> | <img src="img/parts-halcyon.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour, upper-arm armour in orange; inner chest block, waist armour in white; abdomen armour in black; frame in black. Lamp head and both boxes in white **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-main-1 | white | 148 g | 7h 14m |
-| plate-main-2 | white | 89 g | 4h 32m |
-| plate-accent-1 | orange | 25 g | 1h 14m |
+| white-PLA | 2 | 278 g | 6h 42m, 6h 37m |
+| orange-PLA | 1 | 49 g | 2h 26m |
+| black-PLA | 2 | 136 g | 4h 50m, 57m |
+| white-PETG | 1 | 88 g | 3h 13m |
 
 ## NAUTILUS
 
-A deep-sea diver: a bolted porthole round the light, side windows, air tanks, strapped legs, lead-boot shapes. 22 changed pieces.
+A deep-sea diver: a bolted porthole round the light, side windows, air tanks, lead-boot shapes, and a trident. 22 armour pieces.
 
-<p align="center"><img src="img/stage-nautilus.png" width="42%"></p>
+<p align="center"><img src="img/stage-nautilus.png" width="40%"></p>
 
 | <img src="img/kit-nautilus.png" width="260"> | <img src="img/kit-nautilus-back.png" width="260"> | <img src="img/parts-nautilus.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour, inner chest block in brown; abdomen armour in black; frame in black. Lamp head and both boxes in black **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-accent-1 | yellow | 107 g | 5h 44m |
-| plate-main-1 | brown | 178 g | 8h 58m |
-| plate-frame-1 | black | 27 g | 1h 22m |
+| yellow-PLA | 1 | 120 g | 6h 27m |
+| brown-PLA | 2 | 200 g | 9h 42m, 9m |
+| black-PLA | 2 | 163 g | 4h 43m, 2h 25m |
+| black-PETG | 1 | 88 g | 3h 13m |
 
 ## SOLFLOR
 
-An autumn sunflower: 28 petals round the light, leaf armour, vines, and feet that grow into roots. 21 changed pieces.
+An autumn sunflower: 28 petals round the light, leaf armour, feet that grow into roots, and a crook with a bud. 21 armour pieces.
 
-<p align="center"><img src="img/stage-solflor.png" width="42%"></p>
+<p align="center"><img src="img/stage-solflor.png" width="40%"></p>
 
 | <img src="img/kit-solflor.png" width="260"> | <img src="img/kit-solflor-back.png" width="260"> | <img src="img/parts-solflor.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour, abdomen armour, waist armour in brown; inner chest block in orange; frame in black. Lamp head and both boxes in black **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-third-1 | brown | 54 g | 2h 45m |
-| plate-main-1 | orange | 173 g | 9h 26m |
-| plate-accent-1 | yellow | 73 g | 4h 6m |
+| yellow-PLA | 1 | 78 g | 4h 21m |
+| orange-PLA | 1 | 192 g | 10h 26m |
+| brown-PLA | 1 | 90 g | 4h 11m |
+| black-PETG | 1 | 88 g | 3h 13m |
+| black-PLA | 2 | 124 g | 4h 20m, 57m |
 
 ## ANUBIS
 
-A guardian from Egypt: tall ears, a striped headdress, a broad collar, a kilt, stepped soles. 21 changed pieces.
+A guardian from Egypt: tall ears, a striped headdress, a broad collar, a kilt, and an ankh on a staff. 21 armour pieces.
 
-<p align="center"><img src="img/stage-anubis.png" width="42%"></p>
+<p align="center"><img src="img/stage-anubis.png" width="40%"></p>
 
 | <img src="img/kit-anubis.png" width="260"> | <img src="img/kit-anubis-back.png" width="260"> | <img src="img/parts-anubis.png" width="260"> |
 | :---: | :---: | :---: |
 | **front** | **back** | **what changes** |
 
-**As they are, from the figure's own files:** neck armour, abdomen armour in ice blue; inner chest block, waist armour in black; frame in black. Lamp head and both boxes in black **PETG**.
-
-| Plate | Spool | Plastic | Time |
+| Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| plate-accent-1 | yellow | 162 g | 8h 45m |
-| plate-main-1 | black | 123 g | 6h 10m |
-| plate-third-1 | ice blue | 14 g | 43m |
+| yellow-PLA | 1 | 168 g | 9h 0m |
+| black-PLA | 2 | 280 g | 8h 52m, 4h 0m |
+| ice-blue-PLA | 1 | 32 g | 1h 32m |
+| black-PETG | 1 | 88 g | 3h 13m |
 
 ## Sources
 

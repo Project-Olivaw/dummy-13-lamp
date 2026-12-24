@@ -1,7 +1,8 @@
-"""Print plates for the kits: plates.py <output folder of build.py> [kit ...]
+"""Print folders for the kits: plates.py <single parts folder> <output folder of build.py> [kit ...]
 
-Turns every changed part to the side that needs the least support, lays the parts out by colour on a 220 x 220 mm bed
-(plate-<colour>-<n>.stl), and slices each plate with OrcaSlicer, tree supports on, for grams and hours (plates.json).
+Turns every piece of a lamp to the side that needs the least support and sorts them for a one-colour printer:
+print/<KIT>/<colour-plastic>/single-parts/*.stl, and plate-<n>.stl laid out for a 220 x 220 mm bed. Each plate is sliced
+with OrcaSlicer, tree supports on, for grams and hours (plates.json). print/ holds other people's geometry: it is not in git.
 """
 import json
 import os
@@ -37,8 +38,12 @@ def turns():
 
 def lay(m):
     """The turn with the least face area hanging over air, counted against the area on the bed."""
-    best = None
-    for t in turns():
+    best = None; own = []                                       # the part's own large flat faces, laid on the bed
+    n, a = np.round(m.face_normals, 2), m.area_faces; u, k = np.unique(n, axis=0, return_inverse=True); w = np.bincount(k.ravel(), a)
+    for i in np.argsort(-w)[:8]:
+        if w[i] > 25:
+            own.append(trimesh.geometry.align_vectors(m.face_normals[np.argmax(np.where(k.ravel() == i, a, 0))], (0, 0, -1)))
+    for t in own + turns():
         n = m.face_normals @ t[:3, :3].T; z = (m.triangles_center @ t[:3, :3].T)[:, 2]; low = (m.vertices @ t[:3, :3].T)[:, 2].min()
         bed = m.area_faces[(n[:, 2] < -.99) & (z < low + .15)].sum(); hang = m.area_faces[(n[:, 2] < -.72) & (z > low + .3)].sum(); tall = np.ptp((m.vertices @ t[:3, :3].T)[:, 2])
         c = hang - .9 * min(bed, 900) + tall * 2 + (4000 if bed < 40 else 0)
@@ -82,29 +87,78 @@ def slice_one(stl, work, process="process.json"):
     return dict(sliced=True, grams=round(float(a.group(1))), time=re.sub(r" ?\d+s$", "", t.group(1).strip()) if t else "", warnings=warn)
 
 
-def main(out, want):
-    out = pathlib.Path(out); work = pathlib.Path(tempfile.mkdtemp(prefix="armour-slice-")); jobs = []
+NAMES = {"A22": "chest", "A20": "waist-back", "A13": "waist-front", "A14": "abdomen", "A02": "neck-armour", "A04": "chest-inner", "HD": "head-housing", "HR": "head-ring", "HN": "head-neck-socket", "CR": "crown",
+         "BOX": "joint-box", "LID": "joint-box-lid", "SB": "switch-box", "SL": "switch-box-lid", "GL": "hand-left", "GR": "hand-right",
+         "F26": "hip-bar", "F08": "waist-frame", "F12": "abdomen-frame", "F20": "chest-frame", "F22": "neck-frame"}
+PAIRS = {"shoulder": "A16 A17", "upper-arm": "A10 A11", "forearm": "A23 A24", "hip-cap": "A03 A08", "thigh": "A18 A19", "knee": "A07 A09", "shin": "A12 A15", "foot": "A05 A06", "toe": "A00 A01",
+         "shoulder-frame": "F04 F25", "upper-arm-swivel": "F02 F10", "upper-arm-frame": "F09 F13", "elbow": "F21 F24", "forearm-frame": "F03 F05", "hip-frame": "F18 F15", "thigh-frame": "F19 F23", "knee-frame": "F06 F16",
+         "shin-frame": "F14 F17", "ankle": "F00 F01"}
+NAMES.update({c: "%s-%s" % (n, s) for n, p in PAIRS.items() for c, s in zip(p.split(), ("left", "right"))})
+HOT = ("HD", "HR", "HN", "BOX", "LID")                       # near the bulb or round the joints: PETG, always
+CAD = HERE.parent / "cad"; HANDS = HERE.parent / "hands"
+
+
+def spool(K, n, use=None):
+    """The folder a part belongs in: colour and plastic. Red is PETG on the owner's shelf; the other body colours are PLA."""
+    c = K["colors"]
+    if n in HOT:
+        return ("white" if K["key"] in ("drake", "halcyon") else "black") + "-PETG" if n == "HR" else c["heat"] + "-PETG"
+    use = use or K["by_part"].get(n, "frame" if n[0] in "FG" else "main"); col = c.get(use, "black")
+    return col.replace(" ", "-") + ("-PETG" if col == "red" else "-PLA")
+
+
+def everything(K, d, parts):
+    """Every piece of one lamp: (code, readable name, spool, file, is it ours to change)."""
+    out = [("CR", "crown", spool(K, "CR"), d / "CR.stl")]
+    for n in NAMES:
+        if n in ("CR", "SB", "SL"):
+            continue
+        f = d / (n + ".stl") if n in K["parts"] else CAD / "joint-box-body.stl" if n == "BOX" else CAD / "joint-box-lid.stl" if n == "LID" else HANDS / (NAMES[n] + ".stl") if n[0] == "G" else parts / (n + ".stl")
+        out.append((n, NAMES[n], spool(K, n), f))
+    for n, e in K["extras"].items():
+        out.append((n, NAMES[e["host"]] + "-trim" if "-" in n and n.split("-")[0] == e["host"] else n, spool(K, n, e["color"]), d / (n + ".stl")))
+    for h in K["held"]:
+        out.append((h["file"], h["file"][5:], spool(K, h["file"], h["color"]), d / (h["file"] + ".stl")))
+    return out
+
+
+def main(parts, out, want):
+    out, parts = pathlib.Path(out), pathlib.Path(parts); work = pathlib.Path(tempfile.mkdtemp(prefix="armour-slice-")); root = HERE.parents[1] / "print"
     for n, p in (("machine", MACHINE), ("process", PROCESS), ("bare", dict(PROCESS, enable_support="0")), ("filament", FILAMENT)):
         (work / (n + ".json")).write_text(json.dumps(p))
     for key in want:
-        d = out / key; K = json.loads((d / "kit.json").read_text()); by = {}
-        for f in d.glob("plate-*.stl"):
-            f.unlink()
-        for n in K["parts"]:
-            m = lay(trimesh.load(d / (n + ".stl"))); assert max(m.extents[:2]) < BED and m.extents[2] < HEIGHT, (key, n, m.extents)
-            by.setdefault(K["by_part"].get(n, "main"), []).append((n, m))
-        for c, parts in by.items():
-            for i, p in enumerate(pack(parts), 1):
-                f = d / f"plate-{c}-{i}.stl"; trimesh.util.concatenate([m for _, m in p]).export(f); jobs.append((key, c, f, [n for n, _ in p]))
-        f = work / f"{key}-CR.stl"; m = lay(trimesh.load(d / "CR.stl")); m.export(f); os.makedirs(HERE / "crowns", exist_ok=True); m.export(HERE / "crowns" / f"{key}-crown.stl")
-        jobs.append((key, "crown alone", f, ["CR"]))          # weighed without supports; wholly ours, so it is in the repository
-    res = {}
-    with ThreadPoolExecutor(1) as ex:
-        for (key, c, f, names), r in zip(jobs, ex.map(lambda j: slice_one(pathlib.Path(shutil.copy(j[2], work / f"job-{j[0]}-{j[2].name}")), work, "bare.json" if j[1] == "crown alone" else "process.json"), jobs)):
-            r.update(warnings=[] if c == "crown alone" else r.get("warnings")); res.setdefault(key, []).append(dict(r, colour=c, file=f.name, parts=names)); print(key, c, f.name, r, len(names), "parts", flush=True)
-    for key, r in res.items():
-        (out / key / "plates.json").write_text(json.dumps(r, indent=1))
+        d = out / key; K = json.loads((d / "kit.json").read_text()); by, jobs, res = {}, [], []
+        dest = root / K["title"]
+        if dest.exists():                                    # only ever holds what this script wrote
+            shutil.rmtree(dest)
+        todo = []
+        for code, name, sp, f in everything(K, d, parts):
+            whole = trimesh.load(f); bits = whole.split(only_watertight=False) if name.endswith("-trim") else [whole]      # a trim can be several loose pieces
+            todo += [(code, name if len(bits) == 1 else "%s-%d" % (name, i), sp, b) for i, b in enumerate(bits, 1)]
+        for code, name, sp, m in todo:
+            m = lay(m); assert max(m.extents[:2]) < BED and m.extents[2] < HEIGHT, (key, name, m.extents)
+            g = dest / sp / "single-parts"; g.mkdir(parents=True, exist_ok=True); assert not (g / (name + ".stl")).exists(), name
+            m.export(g / (name + ".stl")); by.setdefault(sp, []).append((code, name, m))
+            if code == "CR":
+                os.makedirs(HERE / "crowns", exist_ok=True); m.export(HERE / "crowns" / f"{key}-crown.stl")          # wholly ours, so it is in the repository
+                c = work / f"{key}-CR.stl"; m.export(c); jobs.append(("crown alone", c, ["CR"], "bare.json"))
+        for sp, items in by.items():
+            label = {n: c for c, n, _ in items}
+            for i, p in enumerate(pack([(n, m) for _, n, m in items]), 1):
+                f = dest / sp / f"plate-{i}.stl"; trimesh.util.concatenate([m for _, m in p]).export(f); jobs.append((sp, f, [label[n] for n, _ in p], "process.json"))
+        copies = [pathlib.Path(shutil.copy(j[1], work / f"{key}-{j[0].replace(' ', '-')}-{j[1].stem}-job.stl")) for j in jobs]
+        with ThreadPoolExecutor(2) as ex:
+            for (sp, f, names, _), r in zip(jobs, ex.map(lambda q: slice_one(q[0], work, q[1][3]), zip(copies, jobs))):
+                r["warnings"] = [] if sp == "crown alone" else r.get("warnings", [])
+                res.append(dict(r, spool=sp, file=f.name, parts=names)); print(key, sp, f.name, {k: v for k, v in r.items()}, len(names), "parts", flush=True)
+        (d / "plates.json").write_text(json.dumps(res, indent=1))
+        rows = {}
+        for r in res:
+            if r["spool"] != "crown alone":
+                rows.setdefault(r["spool"], []).append("  %s: %s g, %s, %d parts" % (r["file"], r.get("grams"), r.get("time"), len(r["parts"])))
+        (dest / "READ-ME.txt").write_text("%s, %s\n\nOne folder per spool. Open a plate-N.stl in OrcaSlicer, or drag in single parts and press Arrange.\nEverything is already turned for printing. 0.2 mm layers, 3 walls, 12 %% infill, tree supports, 3 mm brim.\nFeet and toes: 100 %% infill. PETG folders are PETG only: those parts sit near the bulb or hold the wiring.\nPrivate use: most pieces contain other people's designs (see LICENSES.md).\n\n%s\n"
+                                          % (K["title"], K["theme"], "\n\n".join(s + "\n" + "\n".join(v) for s, v in sorted(rows.items()))))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:] or ["ronin", "drake", "halcyon", "nautilus", "solflor", "anubis"])
+    main(sys.argv[1], sys.argv[2], sys.argv[3:] or ["cathedral", "kitsune", "ronin", "drake", "halcyon", "nautilus", "solflor", "anubis"])

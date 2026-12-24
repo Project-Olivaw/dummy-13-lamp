@@ -3,9 +3,9 @@ from forge import *
 
 
 def make(b):
-    k = Kit("anubis", "ANUBIS", "mythic Egypt, far future", dict(main="black", accent="yellow", third="ice blue", heat="black"),
+    k = Kit("anubis", "ANUBIS", "mythic Egypt, far future", dict(main="black", accent="yellow", third="ice blue", heat="black", gold="ice blue", shaft="black", gear="yellow"),
             dict(CR="accent", A22="accent", A16="accent", A13="accent", A23="accent", A00="accent", A07="third", A14="third", A10="third", A02="third"),
-            dict(upR=euler(rx=-60, ry=16), elR=36, upL=euler(rx=8, ry=-24), elL=24, hipL=euler(rx=-34, ry=-11), hipR=euler(rx=-8, ry=11), knL=40, knR=30))
+            dict(upR=euler(rx=-60, ry=16), elR=36, upL=euler(rx=10, ry=-28), elL=72, hipL=euler(rx=-34, ry=-11), hipR=euler(rx=-8, ry=11), knL=40, knR=30))
     # head: ears with a hollow front, bezel, cobra, falling headdress with stripes
     for s in (1,):
         A = [(13, -24, 203), (17, -22, 224), (20, -19, 246), (21, -16, 266), (20, -14, 280)]; W = [17, 18.5, 15, 8.5, 2.6]; D = [8.4, 7.6, 6.2, 4.4, 2.6]
@@ -52,4 +52,5 @@ def make(b):
     for x in (9, 17.6, 26.4, 35):
         y = -52 if 10 < x < 30 else -47
         k.add("A00", hull([(x - 4.2, -24, FLOOR), (x + 4.2, -24, FLOOR), (x - 4, y + 5, FLOOR), (x + 4, y + 5, FLOOR), (x, y - 3, FLOOR + 1), (x - 3, -24, FLOOR + 15), (x + 3, -24, FLOOR + 15), (x - 2.6, y + 6, FLOOR + 10), (x + 2.6, y + 6, FLOOR + 10)]))
+    k.hold("L", "ankh", up=(.06, .04, 1), floor=True)
     return k

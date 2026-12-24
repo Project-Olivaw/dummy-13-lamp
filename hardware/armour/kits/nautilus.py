@@ -3,7 +3,7 @@ from forge import *
 
 
 def make(b):
-    k = Kit("nautilus", "NAUTILUS", "deep-sea steampunk", dict(main="brown", accent="yellow", third="yellow", heat="black"),
+    k = Kit("nautilus", "NAUTILUS", "deep-sea steampunk", dict(main="brown", accent="yellow", third="yellow", heat="black", gold="yellow", shaft="brown", gear="yellow"),
             dict(CR="accent", A16="accent", A07="accent", A13="accent", A23="accent", A14="frame", A10="frame", A00="accent", A20="frame"),
             dict(upR=euler(rx=-28, ry=34), elR=62, upL=euler(rx=14, ry=-34), elL=62, hipL=euler(rx=-26, ry=-13), hipR=euler(rx=-26, ry=13), knL=48, knR=48))
     # head: flange, ten bolts, hinge, clamps, side windows, top window, carrying handle
@@ -50,4 +50,5 @@ def make(b):
     t = np.radians(np.linspace(180, 360, 9)); toe = [(21.5 + 17.5 * np.cos(q), -30 + 25 * np.sin(q)) for q in t]
     k.add("A00", hull([(x, y, FLOOR + z) for x, y in toe + [(4, -18), (39, -18)] for z in (0, 8)]), hull([(21.5 + (x - 21.5) * .88, -30 + (y + 30) * .88, FLOOR + 7) for x, y in toe] + [(7, -20, FLOOR + 8), (36, -20, FLOOR + 8)] + [(21.5 + (x - 21.5) * .6, -30 + (y + 30) * .5, FLOOR + 19) for x, y in toe]))
     k.add("A00", *[rivet((21.5 + 17.5 * np.cos(q), -30 + 25 * np.sin(q), FLOOR + 4.2), (np.cos(q) * 1.3, np.sin(q), 0), 1.8) for q in np.radians((205, 235, 270, 305, 335))])
+    k.hold("R", "trident", up=(-.06, .04, 1), floor=True)
     return k

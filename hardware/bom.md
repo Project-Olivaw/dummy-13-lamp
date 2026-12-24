@@ -7,7 +7,7 @@ Prices and links were seen on 23 December 2026, in Colombian pesos (COP). They a
 
 | Part | From | Check |
 | --- | --- | --- |
-| Figure, armour and lamp parts at 250 % | five plate files, reported printed | the files hold **one hand only**; PETG by their settings |
+| Figure, armour and lamp parts at 250 % | five plate files, reported printed | the files hold **one hand only**: print `hardware/hands/hand-left-to-print.stl` for the other; PETG by their settings |
 | GU10 ceramic socket, silicone leads 150 mm | DiCUNO 6-pack, 250 V 300 W | lead thickness (listed 0.75 mm2) and what the supplied wire connector is |
 | GU10 LED bulb, 7 W, 500 lm, 5000 K, dimmable | DEWENWILS 10-pack | 120 V, and any "not for enclosed fixtures" note on the box |
 | Laptop power cord PC003, three-pin plug to C5, 1.5 m, 2.5 A 250 V | [Homecenter 3108432, 11,900](https://www.homecenter.com.co/homecenter-co/product/3108432/cable-plano-de-poder-2-pc003/3108432/) | **main cord.** Copper; 18 AWG / 0.75 mm2 or thicker; three wires in three colours; flat 8 x 3 mm as listed. The listing states neither copper nor wire size |

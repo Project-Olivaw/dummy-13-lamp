@@ -29,8 +29,8 @@ def shot(name, old=(), new=(), view=V, scale=150, size=(1500, 1050), labels=(), 
     s.save()
 
 
-def thumb(name, part, scale=90, view=V):
-    s = Shot(name, view, pos(part), scale, (700, 600))
+def thumb(name, part, scale=90, view=V, down=0):
+    s = Shot(name, view, pos(part) - [0, 0, down], scale, (700, 600))
     s.part(part, P[part])
     s.save()
 
@@ -40,7 +40,7 @@ THUMBS = {"chest": ("A22", 78), "chest-in": ("A04", 70), "chest-f": ("F20", 85, 
           "neck": ("A02", 32), "swivel": ("F18", 46), "thigh-f": ("F19", 82), "thigh": ("A18", 84), "shin-f": ("F14", 105), "shin": ("A12", 88),
           "double": ("F06", 54), "knee": ("A07", 36), "foot": ("A05", 62), "toe": ("A00", 36), "ankle": ("F00", 40), "hipcap": ("A03", 50, (-1, -1, .6)),
           "uarm-f": ("F09", 62), "uarm": ("A10", 48), "farm-f": ("F03", 70), "farm": ("A23", 74), "hand": ("F11", 66, (-1, -1.35, .5)),
-          "link": ("F04", 46), "shcap": ("A16", 40, (-1, -1, .8))}
+          "hand-l": ("GL", 66, (-1, -1.1, .5), 16), "link": ("F04", 46), "shcap": ("A16", 40, (-1, -1, .8))}
 SHOTS = {"part-" + k: (lambda k=k, a=a: thumb("part-" + k, *a)) for k, a in THUMBS.items()}
 off = lambda n, *d: pos(n) + np.array(d, float)
 SHOTS.update({

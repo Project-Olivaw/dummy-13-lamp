@@ -3,7 +3,7 @@ from forge import *
 
 
 def make(b):
-    k = Kit("ronin", "RONIN", "cyberpunk samurai", dict(main="red", accent="ice blue", third="white", heat="red"),
+    k = Kit("ronin", "RONIN", "cyberpunk samurai", dict(main="red", accent="ice blue", third="white", heat="red", gold="white", shaft="black", gear="ice blue"),
             dict(CR="accent", A07="accent", A13="accent", A00="accent", A02="accent", A14="frame", A10="frame", A18="frame", A20="frame"),
             dict(upR=euler(rx=-52, ry=22), elR=50, upL=euler(rx=12, ry=-30), elL=55, hipL=euler(rx=-34, ry=-15), hipR=euler(rx=-18, ry=13), knL=52, knR=44))
     # head: brow, two crescent blades, side guards and three layers of neck guard, all on the ring
@@ -47,4 +47,5 @@ def make(b):
     for x0, x1, y in ((5.5, 15.5, -54), (17.5, 37, -50)):
         w = x1 - x0
         k.add("A00", hull([(x0, -20, FLOOR), (x1, -20, FLOOR), (x0 + 1, y + 5, FLOOR), (x1 - 1, y + 5, FLOOR), (x0 + w * .3, y, FLOOR), (x1 - w * .3, y, FLOOR), (x0 + 1, -24, FLOOR + 14), (x1 - 2, -24, FLOOR + 14), (x0 + 2, y + 9, FLOOR + 9), (x1 - 2, y + 9, FLOOR + 9)]))
+    k.hold("R", "katana", up=(-.3, -.25, .92), slide=0)
     return k

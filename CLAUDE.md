@@ -14,9 +14,12 @@ temperature is recorded yet, and the armour kits are designed, not printed.** Ke
 - `hardware/cad/joint_box.py` and `switch_box.py` are our boxes. A tie bar's tunnel runs ACROSS the cord, or the tie cannot grip it. `docs/manual/pictures.sh` draws all pictures from the owner's plate files (`LAMP_PLATES`); `pictures-armour.sh` draws the kits, one at a time;
   `docs/manual/build.sh docs` makes the PDF. Do not use `build.sh` without `docs` here.
 - **Armour kits** (`hardware/armour/`): our shapes, drawn in `kits/*.py`, fused to the owner's armour parts by `build.py`, cut back wherever they touch
-  a neighbour in the poses of `forge.ROM`. `out/` holds other people's geometry: never commit it. Only `crowns/*.stl` is wholly ours. The crown slips over
+  a neighbour in the poses of `forge.ROM`. `out/` and `print/` hold other people's geometry: never commit them. Only `crowns/*.stl` and `hardware/hands/` are wholly ours. The crown slips over
   the PETG ring; PLA colours stay off the head, ring, neck socket and boxes. Kit colours are the owner's spools (`hardware/bom.md`).
-- **Memory: the owner's Mac has 16 GB and has crashed on this build.** One kit, one slice, one render at a time. Never subtract or join many near-identical solids
+- **Two colours without a multicolour printer:** `Kit.trim` splits part of our shape off as a glued-in piece. `print/<KIT>/<colour-plastic>/` holds plates and single parts per spool
+  (owner's wish, 24 December 2026: one colour at a time, straight into OrcaSlicer). The plates hold one hand, so every picture uses our own `hand()`; accessories share one 7.7 mm shaft.
+- **Style, from the owner:** the first six kits looked too alike. A new kit needs its own silhouette, not only new trim.
+- **Memory: the owner's Mac has 16 GB and has crashed on this build.** One kit, one slice, one render at a time, through `hardware/armour/guard.py`. Never subtract or join many near-identical solids
   in one manifold call: one at a time. Blender on the GPU uses memory that `ps` does not show: `LAMP_DEVICE=CPU` when it is short.
 - Part names F.. (frame) and A.. (armour) are numbered by `docs/manual/tools/lamp_parts.py`; where each one goes is in `lamp_fig.py`.
 - Files whose first line says "Olivaw makerkit file" are changed in `olivaw-makerkit`, not here.
