@@ -28,7 +28,7 @@ HOLE_SLEEVE = 7.5                     # one sleeve with both socket leads, top
 TIE = (4.2, 1.5)                      # groove for the cable ties that hold the lid: width, depth
 LID, LIP, GAP = 3.0, 3.0, 0.3
 TIES_Z = (-30.0, 30.0)
-BAR_Z = (-26.0, 33.5)
+BAR_Z = (-25.5, 32.0)
 XC = -13.5                            # both wire slots, from the front face
 
 
@@ -36,11 +36,12 @@ def box(x, y, z, at):
     return cq.Workplane("XY").box(x, y, z).translate(at)
 
 
-def bridge(z, w=9.0):
-    """A bar standing off the front wall: a cable tie goes round it and round the cord."""
+def bridge(z, w=7.0):
+    """A saddle under the cord. Its tunnel runs ACROSS the cord, so a tie goes round cord and bar."""
     x0 = -WALL
-    b = box(6.0, w + 6, 5.0, (x0 - 3.0, 0, z))
-    return b.cut(box(3.2, w, 6.0, (x0 - 1.6, 0, z)))
+    b = box(6.5, w, 9.0, (x0 - 2.75, 0, z)).cut(box(3.2, w + 2, 4.4, (x0 - 1.6, 0, z)))
+    foot = cq.Workplane("XZ").polyline([(x0 + 0.5, z - 4.5), (x0 - 6.0, z - 4.5), (x0 + 0.5, z - 8.0)]).close().extrude(w / 2, both=True)
+    return b.union(foot)                                      # the slope under it prints without support
 
 
 def slot(size, z):
