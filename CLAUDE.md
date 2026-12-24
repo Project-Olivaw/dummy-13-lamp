@@ -19,7 +19,7 @@ temperature is recorded yet, and the armour kits are designed, not printed.** Ke
 - **Two colours without a multicolour printer:** `Kit.trim` splits part of our shape off as a glued-in piece. `print/<KIT>/<colour-plastic>/` holds plates and single parts per spool
   (owner's wish, 24 December 2026: one colour at a time, straight into OrcaSlicer). The plates hold one hand, so every picture uses our own `hand()`; accessories share one 7.7 mm shaft.
 - **Fit, from the owner's first print:** chest and legs needed hard sanding, arms and ball joints fitted. `forge.EASE` gives only those original parts more room; do not touch the arms,
-  the frame or the scale. The frame keeps 0.28 mm layers, contour 0 and hole 0.025: that is what fitted. `hardware/armour/orca.py` holds the OrcaSlicer presets; `ORCA_BASE` is a .3mf from the owner's OrcaSlicer.
+  the frame or the scale. The frame keeps 0.28 mm layers, contour 0 and hole 0.025: that is what fitted. `hardware/armour/orca.py` holds the OrcaSlicer presets; `ORCA_BASE` is a .3mf from the owner's OrcaSlicer. `plates.py` splits any bed over `MAX_HOURS` (7), the owner's wish. Robots use the makerkit's print kit instead (`olivaw-makerkit/docs/print.md`).
 - **Style, from the owner:** the first six kits looked too alike. A new kit needs its own silhouette, not only new trim.
 - **Memory: the owner's Mac has 16 GB and has crashed on this build.** One kit, one slice, one render at a time, through `hardware/armour/guard.py`. Never subtract or join many near-identical solids
   in one manifold call: one at a time. Blender on the GPU uses memory that `ps` does not show: `LAMP_DEVICE=CPU` when it is short.

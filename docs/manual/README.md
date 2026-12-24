@@ -622,7 +622,7 @@ Eight looks for the same lamp. The skeleton, the head, the wiring and both boxes
 | **CATHEDRAL**, gothic war-priest | yellow PLA 86 g, red PETG 469 g, white PLA 181 g, black PETG 91 g, black PLA 13 g | 21 g | 13 degrees; 7 plain; 17 with the staff down |
 | **KITSUNE**, nine-tailed cyber fox | orange PLA 136 g, black PLA 296 g, black PETG 91 g, white PLA 153 g, yellow PLA 5 g | 27 g | 8 degrees; 2 plain |
 | **RONIN**, cyberpunk samurai | ice blue PLA 83 g, red PETG 265 g, black PLA 192 g, black PETG 8 g, white PLA 2 g | 31 g | 8 degrees; 4 plain |
-| **DRAKE**, fantasy dragon knight | white PLA 141 g, ice blue PLA 203 g, black PLA 149 g, white PETG 91 g | 31 g | 9 degrees; 5 plain; 17 with the staff down |
+| **DRAKE**, fantasy dragon knight | white PLA 141 g, ice blue PLA 202 g, black PLA 149 g, white PETG 91 g | 31 g | 9 degrees; 5 plain; 17 with the staff down |
 | **HALCYON**, orbital science fiction | white PLA 326 g, orange PLA 47 g, black PLA 137 g, white PETG 91 g | 25 g | 10 degrees; 6 plain |
 | **NAUTILUS**, deep-sea steampunk | yellow PLA 138 g, brown PLA 242 g, black PLA 166 g, black PETG 91 g | 31 g | 10 degrees; 6 plain; 16 with the staff down |
 | **SOLFLOR**, sunflower guardian | yellow PLA 82 g, orange PLA 192 g, brown PLA 124 g, black PETG 91 g, black PLA 127 g | 32 g | 10 degrees; 4 plain; 16 with the staff down |
@@ -634,7 +634,7 @@ Eight looks for the same lamp. The skeleton, the head, the wiring and both boxes
 
 For a printer with one colour at a time. The scripts in hardware/armour sort each lamp into print/KIT/colour-plastic. In every colour folder, the numbered **.3mf** files are full beds with the settings inside: open one in OrcaSlicer, slice, print. **single-parts** has the same pieces one by one, already turned. Load one spool, print one folder, change the spool.
 
-**Print in this order:** the bed called frame, then the small bed called try-the-fit: the inner chest and one thigh. Clip them on the frame. Only when they go on by hand, print the long beds.
+**Print in this order:** the bed called frame, then the small bed called try-the-fit: the inner chest and one thigh. Clip them on the frame. Only when they go on by hand, print the rest. A bed that would take longer than 7 hours is split in two or more, so a failed print costs less.
 
 | Setting | Armour, hands, accessories | Frame |
 | --- | --- | --- |
@@ -685,7 +685,7 @@ A gothic war-priest: a rose window round the light, vaulted shoulders with gold 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
 | yellow-PLA | 2 | 86 g | 2h 24m, 2h 48m |
-| red-PETG | 3 | 469 g | 1h 53m, 16h 10m, 10h 18m |
+| red-PETG | 7 | 469 g | 1h 53m, 6h 4m, 3h 51m, 3h 50m, 3h 46m, 4h 38m, 4h 49m |
 | white-PLA | 3 | 181 g | 3h 11m, 55m, 3h 52m |
 | black-PETG | 1 | 91 g | 5h 36m |
 | black-PLA | 1 | 13 g | 26m |
@@ -703,7 +703,7 @@ A nine-tailed fox in ninja plate. Eight printed tails weigh against the head, an
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
 | orange-PLA | 3 | 136 g | 3h 1m, 2h 41m, 1h 49m |
-| black-PLA | 3 | 296 g | 1h 19m, 11h 8m, 3h 37m |
+| black-PLA | 4 | 296 g | 1h 19m, 3h 54m, 5h 23m, 5h 30m |
 | black-PETG | 1 | 91 g | 5h 36m |
 | white-PLA | 3 | 153 g | 3h 11m, 55m, 2h 20m |
 | yellow-PLA | 1 | 5 g | 24m |
@@ -721,7 +721,7 @@ Two crescent blades over the light, falling plates on shoulders and hips, split-
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
 | ice-blue-PLA | 1 | 83 g | 5h 0m |
-| red-PETG | 3 | 265 g | 37m, 10h 32m, 6h 34m |
+| red-PETG | 4 | 265 g | 37m, 5h 14m, 5h 39m, 6h 22m |
 | black-PLA | 4 | 192 g | 3h 11m, 55m, 55m, 3h 40m |
 | black-PETG | 1 | 8 g | 28m |
 | white-PLA | 1 | 2 g | 8m |
@@ -738,8 +738,8 @@ A frost dragon: swept horns, scales, folded wings beside the joint box, claws, a
 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| white-PLA | 2 | 141 g | 7h 19m, 10m |
-| ice-blue-PLA | 3 | 203 g | 1h 15m, 9h 38m, 59m |
+| white-PLA | 2 | 141 g | 4h 50m, 2h 45m |
+| ice-blue-PLA | 3 | 202 g | 1h 15m, 5h 35m, 4h 35m |
 | black-PLA | 3 | 149 g | 3h 11m, 55m, 2h 7m |
 | white-PETG | 1 | 91 g | 5h 36m |
 
@@ -755,7 +755,7 @@ An orbital walker: a sun visor over the light, twin thrusters, moon boots, and a
 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| white-PLA | 3 | 326 g | 1h 30m, 8h 16m, 6h 8m |
+| white-PLA | 4 | 326 g | 1h 30m, 4h 31m, 5h 48m, 4h 4m |
 | orange-PLA | 1 | 47 g | 2h 48m |
 | black-PLA | 3 | 137 g | 3h 11m, 55m, 1h 27m |
 | white-PETG | 1 | 91 g | 5h 36m |
@@ -772,8 +772,8 @@ A deep-sea diver: a bolted porthole round the light, side windows, air tanks, le
 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| yellow-PLA | 1 | 138 g | 7h 43m |
-| brown-PLA | 2 | 242 g | 2h 1m, 10h 52m |
+| yellow-PLA | 2 | 138 g | 4h 28m, 3h 20m |
+| brown-PLA | 3 | 242 g | 2h 1m, 5h 33m, 5h 24m |
 | black-PLA | 3 | 166 g | 3h 11m, 55m, 3h 15m |
 | black-PETG | 1 | 91 g | 5h 36m |
 
@@ -789,8 +789,8 @@ An autumn sunflower: 28 petals round the light, leaf armour, feet that grow into
 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| yellow-PLA | 1 | 82 g | 5h 37m |
-| orange-PLA | 2 | 192 g | 1h 41m, 10h 54m |
+| yellow-PLA | 1 | 82 g | 5h 39m |
+| orange-PLA | 3 | 192 g | 1h 41m, 4h 58m, 5h 59m |
 | brown-PLA | 1 | 124 g | 5h 35m |
 | black-PETG | 1 | 91 g | 5h 36m |
 | black-PLA | 3 | 127 g | 3h 11m, 55m, 55m |
@@ -807,8 +807,8 @@ A guardian from Egypt: tall ears, a striped headdress, a broad collar, a kilt, a
 
 | Folder | Plates | Plastic | Time per plate |
 | --- | --- | --- | --- |
-| yellow-PLA | 1 | 167 g | 10h 13m |
-| black-PLA | 4 | 315 g | 3h 11m, 55m, 1h 34m, 8h 37m |
+| yellow-PLA | 2 | 167 g | 5h 43m, 4h 32m |
+| black-PLA | 5 | 315 g | 3h 11m, 55m, 1h 34m, 4h 7m, 4h 34m |
 | ice-blue-PLA | 1 | 33 g | 2h 4m |
 | black-PETG | 1 | 91 g | 5h 36m |
 

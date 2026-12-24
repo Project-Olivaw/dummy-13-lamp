@@ -23,6 +23,7 @@ from scipy.spatial import cKDTree
 
 ORCA = "/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer"
 HERE = pathlib.Path(__file__).resolve().parent
+MAX_HOURS = 7.0                              # a shorter bed loses less when it fails
 BED, HEIGHT, GAP, VER = 206.0, 235.0, 12.0, "2.5.4.0"
 MACHINE = {"type": "machine", "name": "plain KE", "from": "user", "printer_technology": "FFF", "gcode_flavor": "klipper", "printable_area": ["0x0", "220x0", "220x220", "0x220"],
            "printable_height": "240", "machine_max_acceleration_x": ["8000"], "machine_max_acceleration_y": ["8000"], "machine_max_acceleration_extruding": ["8000"], "machine_max_acceleration_travel": ["8000"], "machine_max_speed_x": ["500"], "machine_max_speed_y": ["500"], "nozzle_diameter": ["0.4"], "printer_settings_id": "plain KE", "version": VER}
@@ -151,12 +152,27 @@ def preset(sp, frame):
 TRY = ("A04", "A18")                                        # the inner chest and one thigh: the pieces that needed sanding on the first lamp
 
 
-def beds(items, gap=GAP):
-    """The frame alone, then a small bed to try the fit, then everything else: (file name, frame?, [(name, mesh)])."""
+def hours(t):
+    return sum(float(v) * {"d": 24, "h": 1, "m": 1 / 60, "s": 0}[u] for v, u in re.findall(r"(\d+)([dhms])", t))
+
+
+def split(p, n):
+    """n groups of about the same plastic, biggest piece first."""
+    g = [[] for _ in range(n)]
+    for q in sorted(p, key=lambda q: -abs(q[1].volume)):
+        min(g, key=lambda b: sum(abs(m.volume) for _, m in b)).append(q)
+    return [b for b in g if b]
+
+
+def beds(items, gap=GAP, cuts={}):
+    """The frame alone, then a small bed to try the fit, then everything else: (file name, frame?, [(name, mesh)]). cuts: armour bed -> into how many."""
     kind = lambda c: "frame" if c[0] == "F" else "try-the-fit" if c in TRY else "armour"; out = []
     for k in ("frame", "try-the-fit", "armour"):
         some = [(n, m) for c, n, m in items if kind(c) == k]
-        out += [(k, p) for p in pack(some, GAP if k == "frame" else gap)] if some else []
+        if some and k == "armour" and cuts:
+            out += [(k, p) for b in split(some, cuts["armour"]) for p in pack(b, gap)]
+        elif some:
+            out += [(k, p) for p in pack(some, GAP if k == "frame" else gap)]
     return [("%d-%s" % (i, k), k == "frame", p) for i, (k, p) in enumerate(out, 1)]
 
 
@@ -183,10 +199,10 @@ def main(parts, out, want):
                 if code == "CR":
                     os.makedirs(HERE / "crowns", exist_ok=True); m.export(HERE / "crowns" / f"{key}-crown.stl")          # wholly ours, so it is in the repository
                     c = work / f"{key}-CR.stl"; m.export(c); jobs.append(("crown alone", c, ["CR"], None))
-        def sheet(sp, items, gap):
+        def sheet(sp, items, gap, cuts):
             jobs = []
             label = {n: c for c, n, _ in items}
-            for i, (title, frame, p) in enumerate(beds(items, gap), 1):
+            for i, (title, frame, p) in enumerate(beds(items, gap, cuts), 1):
                 mid = (np.array([220, 220]) - np.max([m.bounds[1][:2] for _, m in p], axis=0)) / 2
                 for _, m in p:
                     m.apply_translation((*mid, 0))
@@ -212,11 +228,17 @@ def main(parts, out, want):
             c = shutil.copy(f, work / f"{key}-{sp.replace(' ', '-')}-{f.stem}-job.stl"); return slice_one(pathlib.Path(c), work, "bare.json" if sp == "crown alone" else "process.json")
         def spoolful(sp):
             """One colour. Supports of neighbours sometimes meet: then once more, with more air between the pieces."""
-            for gap in (GAP, 18, 26):
+            gap, cuts = GAP, {}
+            for _ in range(7):
                 for f in (dest / sp).glob("[0-9]*.3mf"):
                     f.unlink()
-                js = sheet(sp, by[sp], gap); rs = [cut(j) for j in js]
-                if not any("conflict" in r.get("log", "") for r in rs):
+                js = sheet(sp, by[sp], gap, cuts); rs = [cut(j) for j in js]
+                long = [hours(r["time"]) for j, r in zip(js, rs) if r["sliced"] and "armour" in j[1].name]
+                if any("conflict" in r.get("log", "") for r in rs):
+                    gap += 6
+                elif base and any(h > MAX_HOURS and len(j[2]) > 1 for h, j in zip(long, [j for j in js if "armour" in j[1].name])):
+                    cuts = {"armour": max(cuts.get("armour", 1) + 1, int(np.ceil(sum(long) / (MAX_HOURS - .8))))}
+                else:
                     break
             return list(zip(js, rs))
         with ThreadPoolExecutor(2) as ex:

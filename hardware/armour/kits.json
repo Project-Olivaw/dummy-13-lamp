@@ -87,35 +87,71 @@
    {
     "spool": "red PETG",
     "file": "2-armour.3mf",
-    "grams": 273,
-    "time": "16h 10m",
+    "grams": 85,
+    "time": "6h 4m",
     "parts": [
      "A22",
-     "A16",
-     "A17",
-     "A05",
-     "A06",
-     "A20",
-     "A01"
+     "A13-main"
     ],
     "warnings": []
    },
    {
     "spool": "red PETG",
     "file": "3-armour.3mf",
-    "grams": 169,
-    "time": "10h 18m",
+    "grams": 64,
+    "time": "3h 51m",
     "parts": [
+     "A17",
      "A00",
+     "A23"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "4-armour.3mf",
+    "grams": 64,
+    "time": "3h 50m",
+    "parts": [
+     "A16",
+     "A01",
+     "A24"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "5-armour.3mf",
+    "grams": 61,
+    "time": "3h 46m",
+    "parts": [
      "A03",
-     "A08",
-     "A12",
-     "A15",
      "held-hammer-head",
-     "A19",
-     "A23",
-     "A24",
-     "A13-main"
+     "A19"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "6-armour.3mf",
+    "grams": 83,
+    "time": "4h 38m",
+    "parts": [
+     "A06",
+     "A08",
+     "A12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "7-armour.3mf",
+    "grams": 85,
+    "time": "4h 49m",
+    "parts": [
+     "A05",
+     "A20",
+     "A15"
     ],
     "warnings": []
    },
@@ -322,36 +358,45 @@
    {
     "spool": "black PLA",
     "file": "2-armour.3mf",
-    "grams": 201,
-    "time": "11h 8m",
+    "grams": 82,
+    "time": "3h 54m",
     "parts": [
-     "A22",
      "A20",
-     "A03",
-     "A08",
      "A05",
-     "A06",
      "A23",
-     "A24",
-     "A17",
-     "A16"
+     "A16",
+     "held-foxlight-shaft-high"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
     "file": "3-armour.3mf",
-    "grams": 71,
-    "time": "3h 37m",
+    "grams": 90,
+    "time": "5h 23m",
     "parts": [
+     "A22",
+     "A03",
+     "A17",
      "CR-main",
      "CR-main",
+     "A19",
+     "A13"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "4-armour.3mf",
+    "grams": 100,
+    "time": "5h 30m",
+    "parts": [
+     "A08",
+     "A06",
+     "A24",
      "A12",
      "A15",
-     "A19",
-     "A13",
-     "held-foxlight-shaft-low",
-     "held-foxlight-shaft-high"
+     "held-foxlight-shaft-low"
     ],
     "warnings": []
    },
@@ -527,16 +572,14 @@
    {
     "spool": "red PETG",
     "file": "2-armour.3mf",
-    "grams": 166,
-    "time": "10h 32m",
+    "grams": 74,
+    "time": "5h 14m",
     "parts": [
-     "HD",
-     "BOX",
      "A22",
      "LID",
-     "A05",
-     "A06",
-     "A16"
+     "A16",
+     "A15",
+     "HN"
     ],
     "warnings": []
    },
@@ -544,16 +587,27 @@
     "spool": "red PETG",
     "file": "3-armour.3mf",
     "grams": 89,
-    "time": "6h 34m",
+    "time": "5h 39m",
     "parts": [
+     "HD",
+     "A06",
      "A17",
-     "A12",
-     "A15",
      "A03",
+     "A24"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "4-armour.3mf",
+    "grams": 92,
+    "time": "6h 22m",
+    "parts": [
+     "BOX",
+     "A05",
+     "A12",
      "A08",
-     "A24",
-     "A23",
-     "HN"
+     "A23"
     ],
     "warnings": []
    },
@@ -695,17 +749,11 @@
    {
     "spool": "white PLA",
     "file": "1-armour.3mf",
-    "grams": 136,
-    "time": "7h 19m",
+    "grams": 87,
+    "time": "4h 50m",
     "parts": [
      "CR",
-     "A16",
      "A17",
-     "A00",
-     "A01",
-     "A14",
-     "held-frostglaive-joint",
-     "A07",
      "A09",
      "held-frostglaive-shaft-low"
     ],
@@ -714,9 +762,15 @@
    {
     "spool": "white PLA",
     "file": "2-armour.3mf",
-    "grams": 5,
-    "time": "10m",
+    "grams": 54,
+    "time": "2h 45m",
     "parts": [
+     "A16",
+     "A00",
+     "A01",
+     "A14",
+     "held-frostglaive-joint",
+     "A07",
      "held-frostglaive-shaft-high"
     ],
     "warnings": []
@@ -735,31 +789,31 @@
    {
     "spool": "ice blue PLA",
     "file": "2-armour.3mf",
-    "grams": 171,
-    "time": "9h 38m",
+    "grams": 88,
+    "time": "5h 35m",
     "parts": [
      "A22",
-     "A05",
-     "A06",
-     "A03",
      "A08",
-     "A23",
      "A24",
      "A12",
-     "A15",
-     "A19",
      "held-frostglaive-foot",
-     "A13"
+     "held-frostglaive-blade"
     ],
     "warnings": []
    },
    {
     "spool": "ice blue PLA",
     "file": "3-armour.3mf",
-    "grams": 9,
-    "time": "59m",
+    "grams": 91,
+    "time": "4h 35m",
     "parts": [
-     "held-frostglaive-blade"
+     "A05",
+     "A06",
+     "A03",
+     "A23",
+     "A15",
+     "A19",
+     "A13"
     ],
     "warnings": []
    },
@@ -893,36 +947,45 @@
    {
     "spool": "white PLA",
     "file": "2-armour.3mf",
-    "grams": 168,
-    "time": "8h 16m",
+    "grams": 87,
+    "time": "4h 31m",
     "parts": [
-     "CR",
      "A22",
      "A20",
-     "A05",
-     "A06",
-     "A16"
+     "A16",
+     "A01",
+     "held-flag-shaft-low"
     ],
     "warnings": []
    },
    {
     "spool": "white PLA",
     "file": "3-armour.3mf",
-    "grams": 131,
-    "time": "6h 8m",
+    "grams": 102,
+    "time": "5h 48m",
     "parts": [
-     "A12",
+     "CR",
      "A15",
-     "A00",
-     "A01",
      "A19",
-     "A17",
      "A23",
      "A24",
-     "held-flag-joint",
-     "held-flag-tip",
-     "held-flag-shaft-low",
      "held-flag-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "4-armour.3mf",
+    "grams": 110,
+    "time": "4h 4m",
+    "parts": [
+     "A05",
+     "A06",
+     "A12",
+     "A00",
+     "A17",
+     "held-flag-joint",
+     "held-flag-tip"
     ],
     "warnings": []
    },
@@ -1057,22 +1120,31 @@
    {
     "spool": "yellow PLA",
     "file": "1-armour.3mf",
-    "grams": 138,
-    "time": "7h 43m",
+    "grams": 70,
+    "time": "4h 28m",
     "parts": [
      "CR",
+     "A23",
+     "A07",
+     "A13",
+     "held-trident-trident"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "yellow PLA",
+    "file": "2-armour.3mf",
+    "grams": 68,
+    "time": "3h 20m",
+    "parts": [
      "A00",
      "A01",
      "A16",
      "A17",
-     "A23",
      "A24",
      "held-trident-foot",
-     "A07",
      "A09",
-     "A13",
-     "held-trident-joint",
-     "held-trident-trident"
+     "held-trident-joint"
     ],
     "warnings": []
    },
@@ -1090,20 +1162,29 @@
    {
     "spool": "brown PLA",
     "file": "2-armour.3mf",
-    "grams": 208,
-    "time": "10h 52m",
+    "grams": 92,
+    "time": "5h 33m",
     "parts": [
      "A22",
+     "A12",
+     "A03",
+     "held-trident-shaft-high",
+     "held-trident-shaft-low"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "brown PLA",
+    "file": "3-armour.3mf",
+    "grams": 116,
+    "time": "5h 24m",
+    "parts": [
      "A05",
      "A06",
-     "A12",
      "A15",
      "A19",
-     "A03",
      "A08",
-     "A02",
-     "held-trident-shaft-low",
-     "held-trident-shaft-high"
+     "A02"
     ],
     "warnings": []
    },
@@ -1224,7 +1305,7 @@
     "spool": "yellow PLA",
     "file": "1-armour.3mf",
     "grams": 82,
-    "time": "5h 37m",
+    "time": "5h 39m",
     "parts": [
      "A07",
      "A09",
@@ -1249,21 +1330,30 @@
    {
     "spool": "orange PLA",
     "file": "2-armour.3mf",
-    "grams": 163,
-    "time": "10h 54m",
+    "grams": 75,
+    "time": "4h 58m",
     "parts": [
      "A22",
      "A03",
-     "A08",
      "A16",
+     "A23",
+     "held-sprout-crook"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange PLA",
+    "file": "3-armour.3mf",
+    "grams": 88,
+    "time": "5h 59m",
+    "parts": [
+     "A08",
      "A17",
      "A19",
-     "A23",
      "A24",
-     "A12",
      "A15",
-     "held-sprout-foot",
-     "held-sprout-crook"
+     "A12",
+     "held-sprout-foot"
     ],
     "warnings": []
    },
@@ -1399,20 +1489,29 @@
    {
     "spool": "yellow PLA",
     "file": "1-armour.3mf",
-    "grams": 167,
-    "time": "10h 13m",
+    "grams": 93,
+    "time": "5h 43m",
     "parts": [
      "CR",
-     "A22",
-     "A00",
      "A01",
      "A16",
-     "A17",
-     "A24",
      "A23",
      "held-ankh-foot",
-     "A13",
      "held-ankh-ankh"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "yellow PLA",
+    "file": "2-armour.3mf",
+    "grams": 74,
+    "time": "4h 32m",
+    "parts": [
+     "A22",
+     "A00",
+     "A17",
+     "A24",
+     "A13"
     ],
     "warnings": []
    },
@@ -1473,21 +1572,30 @@
    {
     "spool": "black PLA",
     "file": "4-armour.3mf",
-    "grams": 177,
-    "time": "8h 37m",
+    "grams": 86,
+    "time": "4h 7m",
     "parts": [
      "A20",
-     "A03",
      "A08",
      "A05",
-     "A06",
      "A12",
+     "GL",
+     "held-ankh-shaft-high"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "5-armour.3mf",
+    "grams": 91,
+    "time": "4h 34m",
+    "parts": [
+     "A03",
+     "A06",
      "A15",
      "A19",
-     "GL",
      "GR",
-     "held-ankh-shaft-low",
-     "held-ankh-shaft-high"
+     "held-ankh-shaft-low"
     ],
     "warnings": []
    },

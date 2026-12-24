@@ -6,14 +6,14 @@ Eight optional looks for the same lamp. **Designed and sliced; none printed yet.
 
 | Kit | Theme | The whole lamp by spool: grams with supports (time per plate) | Crown alone, no supports | Tips past: with kit / plain figure |
 | --- | --- | --- | --- | --- |
-| **CATHEDRAL** | gothic war-priest | yellow PLA 86 g (2h 24m + 2h 48m), red PETG 469 g (1h 53m + 16h 10m + 10h 18m), white PLA 181 g (3h 11m + 55m + 3h 52m), black PETG 91 g (5h 36m), black PLA 13 g (26m) | 21 g | 13 / 7 degrees |
-| **KITSUNE** | nine-tailed cyber fox | orange PLA 136 g (3h 1m + 2h 41m + 1h 49m), black PLA 296 g (1h 19m + 11h 8m + 3h 37m), black PETG 91 g (5h 36m), white PLA 153 g (3h 11m + 55m + 2h 20m), yellow PLA 5 g (24m) | 27 g | 8 / 2 degrees |
-| **RONIN** | cyberpunk samurai | ice blue PLA 83 g (5h 0m), red PETG 265 g (37m + 10h 32m + 6h 34m), black PLA 192 g (3h 11m + 55m + 55m + 3h 40m), black PETG 8 g (28m), white PLA 2 g (8m) | 31 g | 8 / 4 degrees |
-| **DRAKE** | fantasy dragon knight | white PLA 141 g (7h 19m + 10m), ice blue PLA 203 g (1h 15m + 9h 38m + 59m), black PLA 149 g (3h 11m + 55m + 2h 7m), white PETG 91 g (5h 36m) | 31 g | 9 / 5 degrees |
-| **HALCYON** | orbital science fiction | white PLA 326 g (1h 30m + 8h 16m + 6h 8m), orange PLA 47 g (2h 48m), black PLA 137 g (3h 11m + 55m + 1h 27m), white PETG 91 g (5h 36m) | 25 g | 10 / 6 degrees |
-| **NAUTILUS** | deep-sea steampunk | yellow PLA 138 g (7h 43m), brown PLA 242 g (2h 1m + 10h 52m), black PLA 166 g (3h 11m + 55m + 3h 15m), black PETG 91 g (5h 36m) | 31 g | 10 / 6 degrees |
-| **SOLFLOR** | sunflower guardian | yellow PLA 82 g (5h 37m), orange PLA 192 g (1h 41m + 10h 54m), brown PLA 124 g (5h 35m), black PETG 91 g (5h 36m), black PLA 127 g (3h 11m + 55m + 55m) | 32 g | 10 / 4 degrees |
-| **ANUBIS** | mythic Egypt, far future | yellow PLA 167 g (10h 13m), black PLA 315 g (3h 11m + 55m + 1h 34m + 8h 37m), ice blue PLA 33 g (2h 4m), black PETG 91 g (5h 36m) | 39 g | 9 / 5 degrees |
+| **CATHEDRAL** | gothic war-priest | yellow PLA 86 g (2h 24m + 2h 48m), red PETG 469 g (1h 53m + 6h 4m + 3h 51m + 3h 50m + 3h 46m + 4h 38m + 4h 49m), white PLA 181 g (3h 11m + 55m + 3h 52m), black PETG 91 g (5h 36m), black PLA 13 g (26m) | 21 g | 13 / 7 degrees |
+| **KITSUNE** | nine-tailed cyber fox | orange PLA 136 g (3h 1m + 2h 41m + 1h 49m), black PLA 296 g (1h 19m + 3h 54m + 5h 23m + 5h 30m), black PETG 91 g (5h 36m), white PLA 153 g (3h 11m + 55m + 2h 20m), yellow PLA 5 g (24m) | 27 g | 8 / 2 degrees |
+| **RONIN** | cyberpunk samurai | ice blue PLA 83 g (5h 0m), red PETG 265 g (37m + 5h 14m + 5h 39m + 6h 22m), black PLA 192 g (3h 11m + 55m + 55m + 3h 40m), black PETG 8 g (28m), white PLA 2 g (8m) | 31 g | 8 / 4 degrees |
+| **DRAKE** | fantasy dragon knight | white PLA 141 g (4h 50m + 2h 45m), ice blue PLA 202 g (1h 15m + 5h 35m + 4h 35m), black PLA 149 g (3h 11m + 55m + 2h 7m), white PETG 91 g (5h 36m) | 31 g | 9 / 5 degrees |
+| **HALCYON** | orbital science fiction | white PLA 326 g (1h 30m + 4h 31m + 5h 48m + 4h 4m), orange PLA 47 g (2h 48m), black PLA 137 g (3h 11m + 55m + 1h 27m), white PETG 91 g (5h 36m) | 25 g | 10 / 6 degrees |
+| **NAUTILUS** | deep-sea steampunk | yellow PLA 138 g (4h 28m + 3h 20m), brown PLA 242 g (2h 1m + 5h 33m + 5h 24m), black PLA 166 g (3h 11m + 55m + 3h 15m), black PETG 91 g (5h 36m) | 31 g | 10 / 6 degrees |
+| **SOLFLOR** | sunflower guardian | yellow PLA 82 g (5h 39m), orange PLA 192 g (1h 41m + 4h 58m + 5h 59m), brown PLA 124 g (5h 35m), black PETG 91 g (5h 36m), black PLA 127 g (3h 11m + 55m + 55m) | 32 g | 10 / 4 degrees |
+| **ANUBIS** | mythic Egypt, far future | yellow PLA 167 g (5h 43m + 4h 32m), black PLA 315 g (3h 11m + 55m + 1h 34m + 4h 7m + 4h 34m), ice blue PLA 33 g (2h 4m), black PETG 91 g (5h 36m) | 39 g | 9 / 5 degrees |
 
 Grams and times are OrcaSlicer's with the presets below, for an Ender-3 V3 KE, for **every** piece: frame, armour, head, boxes, hands and accessories. The tipping angle is
 a calculation, not a measurement. CATHEDRAL and KITSUNE need only black, red, white, orange and yellow.
@@ -30,8 +30,8 @@ print/CATHEDRAL/
     2-frame.3mf  3-armour.3mf
     single-parts/          the same pieces one by one, named and turned
   red-PETG/
-    1-try-the-fit.3mf      the inner chest and a thigh: print and clip these before the long beds
-    2-armour.3mf  3-armour.3mf
+    1-try-the-fit.3mf      the inner chest and a thigh: print and clip these before the rest
+    2-armour.3mf ... 7-armour.3mf
     single-parts/
       chest.stl
       shoulder-left.stl
@@ -40,6 +40,7 @@ print/CATHEDRAL/
   white-PETG/              frame-instead-of-PLA-N.3mf: the same white frame, for white PETG. Print one of the two
 ```
 
+No bed takes longer than 7 hours (`MAX_HOURS` in `plates.py`) unless it holds a single long piece: a failed print then costs less.
 Folders named PETG are PETG only: those pieces sit near the bulb or round the wiring. Red armour is PETG because the owner's red spool is. Feet and toes: 100 % infill.
 
 ## Presets, and why the first lamp needed sanding
