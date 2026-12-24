@@ -1,7 +1,7 @@
 # Dummy 13 Lamp
 
-A desk lamp guide for a reader who has never wired mains. **Designed, nothing wired or tested yet.** Keep that sentence
-true: when the lamp exists, replace `[measure]` marks with measurements, one at a time.
+A desk lamp guide for a reader who has never wired mains. **One lamp is built and lights (owner, 23 December 2026); no meter reading or
+temperature is recorded yet, and the armour kits are designed, not printed.** Keep that true: replace `[measure]` marks with measurements, one at a time.
 
 - **Electrical text is the product.** Every rating or rule has a source in `docs/sources.md`. Never invent one. Never write "safe" as a
   promise. The order "meter first, wall second" and "plug out in every wiring step" do not change.
@@ -11,8 +11,13 @@ true: when the lamp exists, replace `[measure]` marks with measurements, one at 
 - NEMA 5-15 plug, blades towards you, earth pin down: live is **left**. The outlet is the mirror image. Check every drawing against this.
 - **Licences** (`LICENSES.md`): never commit a 3MF or STL of the figure or lamp, nor a picture from the model pages. The sword and pistol
   have no known licence: no renders. Pictures and text are CC BY-NC-SA 4.0.
-- `hardware/cad/joint_box.py` and `switch_box.py` are our only parts. A tie bar's tunnel runs ACROSS the cord, or the tie cannot grip it. `docs/manual/pictures.sh` draws all pictures from the owner's plate files (`LAMP_PLATES`);
+- `hardware/cad/joint_box.py` and `switch_box.py` are our boxes. A tie bar's tunnel runs ACROSS the cord, or the tie cannot grip it. `docs/manual/pictures.sh` draws all pictures from the owner's plate files (`LAMP_PLATES`); `pictures-armour.sh` draws the kits, one at a time;
   `docs/manual/build.sh docs` makes the PDF. Do not use `build.sh` without `docs` here.
+- **Armour kits** (`hardware/armour/`): our shapes, drawn in `kits/*.py`, fused to the owner's armour parts by `build.py`, cut back wherever they touch
+  a neighbour in the poses of `forge.ROM`. `out/` holds other people's geometry: never commit it. Only `crowns/*.stl` is wholly ours. The crown slips over
+  the PETG ring; PLA colours stay off the head, ring, neck socket and boxes. Kit colours are the owner's spools (`hardware/bom.md`).
+- **Memory: the owner's Mac has 16 GB and has crashed on this build.** One kit, one slice, one render at a time. Never subtract or join many near-identical solids
+  in one manifold call: one at a time. Blender on the GPU uses memory that `ps` does not show: `LAMP_DEVICE=CPU` when it is short.
 - Part names F.. (frame) and A.. (armour) are numbered by `docs/manual/tools/lamp_parts.py`; where each one goes is in `lamp_fig.py`.
 - Files whose first line says "Olivaw makerkit file" are changed in `olivaw-makerkit`, not here.
 - `cd video && pnpm verify` green before done. No emojis. English. They/them. Commits without AI attribution.

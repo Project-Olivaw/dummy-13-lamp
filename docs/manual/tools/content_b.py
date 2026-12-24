@@ -81,6 +81,10 @@ BLOCKS = [
           "Trim the wire tips flush before you solder, and be quick: too long, and the cord's insulation shrinks back."),
     ("step", "F4", "Check each bare joint", "unplugged", [], "t-meter",
      "**Look:** solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. **Pull:** firmly, by hand. Nothing moves. **Meter, rocker ON:** left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered.", 5.5),
+    ("warn", "**A round blob is a bad joint, even when the lamp lights.** A good joint is slim: you can still see the turns of wire under the solder, and it is hardly thicker than the insulation beside it. "
+             "A blob with points can pierce the tube, and the tube may be too small to pass over it and still grip the wire behind it. It comes from putting the solder on the iron and carrying it to the wire. "
+             "To mend it: plug out, cut the wires just behind the blob, strip, wrap and solder again. Hold the iron under the wires for two or three seconds, feed the solder to the **wires** from above, and stop as soon as it has run in. "
+             "Is the lead now too short for the pose? Then use a new socket: you have six."),
     ("step", "F5", "Shrink two tubes, cap the earth", "unplugged", [(6, "tube")], "f5",
      "Let the joint cool. Centre the inner tube: at least **10 mm past the metal on each side**. Hot air from the middle to the ends, until a ring of glue shows. Let it cool, then the outer tube the same way. Earth: cut it flush, slide on a tube that passes the end by 10 mm, shrink, and pinch the tip shut with pliers while hot. Then a second one over it.", 6.5),
     ("warn", "**Shrink away from the head, the box and the cord's jacket.** Tubes of this kind need about 100 to 125 C; many hair dryers do not reach that evenly, and a lighter burns the tube and the wire. "

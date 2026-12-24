@@ -1,0 +1,310 @@
+"""Shapes for the armour kits, and the step that fuses them to the figure's own clip-on armour.
+
+Everything is drawn on the straight, standing figure (lamp_fig.REST): mm, +X the figure's left, -Y front, Z up,
+hips at the origin, floor at z = -173.6, middle of the light at z = 172.9. A limb is drawn once, on the left.
+A shape only ever ADDS to the outside of an original part. It is then cut back wherever it would touch
+a neighbour in any of the poses in ROM, so clips and joints stay as they were.
+"""
+import os
+import sys
+
+import manifold3d as m3
+import numpy as np
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "docs", "manual", "tools"))
+from lamp_fig import LAMP, REST, euler, figure  # noqa: E402
+
+CAD = os.path.join(HERE, "..", "cad")
+Man = m3.Manifold
+FLOOR, HEAD_Z = -173.6, 172.9
+X, Y, Z = np.eye(3)
+FRONT, BACK, OUT, UP, DOWN = -Y, Y, X, Z, -Z
+PAIR = {"A00": "A01", "A03": "A08", "A05": "A06", "A07": "A09", "A10": "A11", "A12": "A15", "A16": "A17", "A18": "A19", "A23": "A24"}
+# the frame part inside each armour part, and the way it travels when the armour goes on (seen from the armour)
+INSERT = {"A22": ("F20", -Z), "A16": ("F02 F04", -X), "A10": ("F09", Z), "A23": ("F03", -Z), "A18": ("F19", Z), "A12": ("F14", -Z), "A07": ("F06", Y),
+          "A05": ("F00", Z), "A00": ("A05", Y), "A20": ("F08 F26", -Y), "A13": ("F08 F26", Y), "A14": ("F12", -Z), "A03": ("F26 F18", -X)}
+# CR, the crown, is the one part that is wholly ours: a sleeve that slips over the original ring from the front
+BAND_IN, BAND_OUT = 31.95, 34.2
+ORDER = ["CR", "A22", "A05", "A00", "A16", "A20", "A13", "A03", "A18", "A12", "A07", "A10", "A23", "A14"]      # who keeps the space
+
+
+# ------------------------------------------------------------------------------------------------ shapes
+def unit(v):
+    v = np.asarray(v, float); return v / np.linalg.norm(v)
+
+
+def hull(p):
+    return Man.hull_points(np.asarray(p, float))
+
+
+def union(s):
+    return Man.batch_boolean(list(s), m3.OpType.Add)
+
+
+def frame(at, n, up):
+    n = unit(n); up = np.asarray(up, float); v = unit(up - n * (up @ n)); return np.asarray(at, float), np.cross(v, n), v, n
+
+
+def moved(s, at, u, v, n):
+    return s.transform(np.column_stack([u, v, n, at]))
+
+
+def plate(poly, at, n=FRONT, up=Z, t=2.4, sink=2.0, bevel=0.8):
+    """A flat plate of any outline, its edges chamfered. poly: (u, v), v along `up`, u to the figure's left when n is the front."""
+    q = np.asarray(poly, float); w = np.roll(q, -1, 0)
+    cs = m3.CrossSection([q if (q[:, 0] * w[:, 1] - w[:, 0] * q[:, 1]).sum() > 0 else q[::-1]])
+    s = Man.extrude(cs, t + sink - bevel).translate((0, 0, -sink))
+    if bevel:
+        for k in (1, 2, 3):
+            s += Man.extrude(cs.offset(-bevel * k / 3, m3.JoinType.Miter), bevel * k / 3 + .01).translate((0, 0, t - bevel - .01))
+    return moved(s, *frame(at, n, up))
+
+
+def ngon(r, n=6, turn=0.0, sx=1.0):
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False) + np.radians(turn); return np.column_stack([sx * r * np.cos(a), r * np.sin(a)])
+
+
+def loft(sections):
+    """Solid through convex sections, each a list of points: hulls of neighbours, joined."""
+    return union(hull(np.vstack([a, b])) for a, b in zip(sections, sections[1:]))
+
+
+def horn(path, radii, sides=6, flat=1.0, up=Z, turn=0.0):
+    """A faceted horn along a path. radii: one per point. flat < 1 squeezes it across `up`."""
+    p = [np.asarray(q, float) for q in path]; out = []
+    for i, (q, r) in enumerate(zip(p, radii)):
+        d = unit(p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]); a = np.asarray(up, float)
+        a = a if abs(unit(a) @ d) < .97 else (Y if abs(d[1]) < .9 else X)
+        v = unit(a - d * (a @ d)); u = np.cross(v, d); g = ngon(r, sides, turn)
+        out.append([q + u * x + v * y * flat for x, y in g])
+    return loft(out)
+
+
+def ribbon(path, widths, t=2.6, face=FRONT, ridge=0.0):
+    """A leaf, lame or blade: a strip along a path, `widths` wide, t thick, facing `face`; `ridge` raises its middle line."""
+    p = [np.asarray(q, float) for q in path]; out = []
+    for i, (q, w) in enumerate(zip(p, widths)):
+        d = unit(p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]); f = np.asarray(face[i] if np.ndim(face) == 2 else face, float)
+        n = unit(f - d * (f @ d)); u = np.cross(d, n); h = w / 2
+        out.append([q + u * h, q - u * h, q + u * h - n * t, q - u * h - n * t] + ([q + n * ridge] if ridge else []))
+    return loft(out)
+
+
+def ball(at, r, n=12):
+    return Man.sphere(r, n).translate(tuple(np.asarray(at, float)))
+
+
+def rod(at, n, r, h, sides=24, r2=None, sink=0.0):
+    a, u, v, w = frame(np.asarray(at, float) - unit(n) * sink, n, Z if abs(unit(n)[2]) < .9 else Y)
+    return moved(Man.cylinder(h + sink, r, r if r2 is None else r2, sides), a, u, v, w)
+
+
+def tubering(at, n, ro, ri, h, sides=32):
+    return rod(at, n, ro, h, sides) - rod(np.asarray(at, float) - unit(n), n, ri, h + 2, sides)
+
+
+def rivet(at, n, r=1.7, h=1.3):
+    return rod(at, n, r, h, 10, r * .6, sink=2.0)
+
+
+def block(lo, hi, bevel=1.2):
+    lo, hi = np.minimum(lo, hi).astype(float), np.maximum(lo, hi).astype(float); p = []
+    for i in range(3):
+        a, b = lo + bevel, hi - bevel; a[i] -= bevel; b[i] += bevel
+        p += [(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]
+    return hull(p)
+
+
+def head(r, deg, y=-30.0):
+    """A point around the light: deg from the top, positive to the figure's left."""
+    a = np.radians(deg); return np.array([r * np.sin(a), y, HEAD_Z + r * np.cos(a)])
+
+
+def mirror(s):
+    return s.mirror((1, 0, 0))
+
+
+# ------------------------------------------------------------------------------------------------ the figure
+def to_man(mesh):
+    s = Man(m3.Mesh(np.asarray(mesh.vertices, np.float32), np.asarray(mesh.faces, np.uint32)))
+    assert s.status() == m3.Error.NoError, s.status(); return s
+
+
+def apply(s, m):
+    return s.transform(np.asarray(m, float)[:3, :4])
+
+
+E = lambda **k: euler(**k)
+# The poses every kit must allow. Arms hang at least 20 degrees out; feet stay within 25 degrees of their shin.
+ARMS = dict(REST, upL=E(ry=-20), upR=E(ry=20))
+ROM = [ARMS, LAMP,
+       dict(ARMS, elL=95, elR=95, knL=95, knR=95, anL=E(rx=95), anR=E(rx=95)), dict(ARMS, elL=45, elR=45, knL=45, knR=45, anL=E(rx=45), anR=E(rx=45)),
+       dict(ARMS, hipL=E(rx=-80), hipR=E(rx=-80), knL=80, knR=80, abdomen=E(rx=8)), dict(ARMS, hipL=E(rx=-40), hipR=E(rx=25), knR=25, anL=E(rx=-40), anR=E(rx=50)),
+       dict(ARMS, hipL=E(ry=-22), hipR=E(ry=22), anL=E(ry=-22), anR=E(ry=22)),
+       dict(REST, upL=E(rx=-85), upR=E(rx=-85)), dict(ARMS, upL=E(rx=-45, ry=-10), upR=E(rx=25, ry=20)), dict(ARMS, upL=E(rx=25, ry=-20), upR=E(rx=-45, ry=10)),
+       dict(ARMS, shL=E(ry=-15), shR=E(ry=15), upL=E(ry=-55), upR=E(ry=55)), dict(ARMS, upL=E(ry=-38), upR=E(ry=38)),
+       dict(ARMS, chest=E(rx=16), abdomen=E(rx=8)), dict(ARMS, chest=E(rx=-10)), dict(ARMS, chest=E(ry=10)), dict(ARMS, chest=E(ry=-10)),
+       dict(ARMS, chest=E(rz=18)), dict(ARMS, chest=E(rz=-18)),
+       dict(ARMS, neck=E(rx=12), head=E(rx=30)), dict(ARMS, neck=E(rx=16), head=E(rx=45)), dict(ARMS, head=E(rx=-18)), dict(ARMS, head=E(rz=28)), dict(ARMS, head=E(rz=-28)),
+       dict(ARMS, neck=E(rx=8), head=E(rx=22, rz=25)), dict(ARMS, neck=E(rx=8), head=E(rx=22, rz=-25)),
+       dict(ARMS, anL=E(rx=18), anR=E(rx=-18)), dict(ARMS, anL=E(rx=-18), anR=E(rx=18)), dict(ARMS, anL=E(ry=10), anR=E(ry=10)), dict(ARMS, anL=E(ry=-10), anR=E(ry=-10))]
+
+
+def level(p):
+    """Bends one knee until both ankles are at the same height, so both soles lie flat on the floor."""
+    ks = np.linspace(0, 110, 111)
+    for one in ("knL", "knR"):                      # whichever leg can reach
+        g = np.array([(lambda q: q["ankleL"][2] - q["ankleR"][2])(figure(dict(p, **{one: k}))[1]) for k in ks]); i = np.where(np.diff(np.sign(g)))[0]
+        if len(i):
+            j = min(i, key=lambda n: abs(ks[n] - p[one])); return dict(p, **{one: float(ks[j] - g[j] * (ks[j + 1] - ks[j]) / (g[j + 1] - g[j]))})
+    raise ValueError("no knee angle levels the feet")
+
+
+def overlap(a, b, tol=0.0):
+    (x0, y0, z0, x1, y1, z1), (a0, b0, c0, a1, b1, c1) = a.bounding_box(), b.bounding_box()
+    return x0 < a1 + tol and a0 < x1 + tol and y0 < b1 + tol and b0 < y1 + tol and z0 < c1 + tol and c0 < z1 + tol
+
+
+def corners(s):
+    b = s.bounding_box(); return np.array([(x, y, z, 1) for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]).T
+
+
+def near(box, c, m):
+    """Whether the corners c, moved by m, can reach the box: cheap, before any solid is moved."""
+    q = (m @ c)[:3]; return bool((q.min(1) < box[3:]).all() and (q.max(1) > box[:3]).all())
+
+
+def grown(s, g=0.5):
+    b = np.array(s.bounding_box()); c, e = (b[:3] + b[3:]) / 2, b[3:] - b[:3]
+    return s.translate(tuple(-c)).scale(tuple(1 + 2 * g / e)).translate(tuple(c))
+
+
+def fattened(s, g=0.3):
+    """The part with g mm of air on every side, inside its hollows too: pushed both ways along x, then y, then z. For the original parts only: on ours it cost gigabytes."""
+    for v in np.eye(3) * g:
+        s = (s.translate(tuple(v)) + s.translate(tuple(-v))).simplify(0.06); s.num_tri()
+    return s
+
+
+def band():
+    """The crown's sleeve: a lip in front so it cannot slide back, six ribs that grip the ring."""
+    s = tubering((0, -24.6, HEAD_Z), FRONT, BAND_OUT, BAND_IN, 10.6, 72) + tubering((0, -35.1, HEAD_Z), FRONT, BAND_OUT, 29.6, 1.4, 72)
+    for a in range(30, 390, 60):
+        s += hull([head(r, a + d, y) for d, r in ((-1.6, 32.4), (1.6, 32.4), (0, 31.4)) for y in (-26, -35.2)])
+    return s
+
+
+class Base:
+    """The owner's parts, read from outside the repository, and where each one is in every pose of ROM."""
+    def __init__(self, parts):
+        self.poses = [figure(p)[0] for p in ROM]
+        self.rest = figure(REST)[0]
+        self.raw = {n: to_man(trimesh.load(os.path.join(parts, n + ".stl"))) for n in self.rest}
+        self.raw["BOX"] = union(to_man(trimesh.load(os.path.join(CAD, f))) for f in ("joint-box-body.stl", "joint-box-lid.stl"))
+        for q in self.poses:
+            q["BOX"] = q["BP"]
+        self.rest["BOX"] = self.rest["BP"]
+        self.raw["CR"] = apply(band(), np.linalg.inv(self.rest["HR"]))
+        for q in self.poses + [self.rest]:
+            q["CR"] = q["HR"]
+        self.at_rest = {n: apply(s, self.rest[n]) for n, s in self.raw.items()}
+        self.slim = {n: s.simplify(0.06) for n, s in self.at_rest.items()}      # for the many comparisons; prints use the full part
+        self.fat = {n: fattened(s) for n, s in self.slim.items()}
+        self.corner = {n: corners(s) for n, s in self.fat.items()}
+        self.rel = [{n: q[n] @ np.linalg.inv(self.rest[n]) for n in q} for q in self.poses]
+
+    def seen_from(self, i, part, other):
+        return np.linalg.inv(self.rel[i][part]) @ self.rel[i][other]
+
+
+class Kit:
+    """name, colours, pose, and shapes added to parts. Parts are named as in lamp_fig.py."""
+    def __init__(self, key, title, theme, colors, by_part=None, pose=None):
+        self.key, self.title, self.theme, self.colors, self.by_part, self.pose = key, title, theme, colors, by_part or {}, level(dict(LAMP, **(pose or {})))
+        self.adds, self.cuts = {}, {}
+
+    def add(self, part, *shapes, both=False):
+        self.adds.setdefault(part, []).extend(list(shapes) + ([mirror(s) for s in shapes] if both else []))
+
+    def cut(self, part, *shapes, both=False):
+        self.cuts.setdefault(part, []).extend(list(shapes) + ([mirror(s) for s in shapes] if both else []))
+
+    def hug(self, base, part, grow, lo=(-999,) * 3, hi=(999,) * 3, by=None):
+        """A layer that follows the part's own shape, `grow` mm proud, kept inside a box or inside the solid `by`."""
+        h = grown(base.at_rest[part].hull(), grow)
+        b = np.array(h.bounding_box()); lo, hi = np.maximum(lo, b[:3] - 1), np.minimum(hi, b[3:] + 1)
+        h ^= hull([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+        return h ^ by if by is not None else h
+
+    def build(self, base, log=print):
+        shapes = {}
+        for p, a in self.adds.items():
+            s = union(a)
+            if p in self.cuts:
+                s -= union(self.cuts[p])
+            if p in PAIR:
+                shapes[p], shapes[PAIR[p]] = s, mirror(s)
+            else:
+                shapes[p] = s
+        order = [q for p in ORDER for q in ((p, PAIR[p]) if p in PAIR else (p,)) if q in shapes]
+        right = {v: k for k, v in PAIR.items()}; done, rows = {}, []
+        for p in order:
+            s, l = shapes[p], right.get(p, p); v0 = s.volume()
+            if p == "CR":                                   # the bulb's beam, and the housing sliding in from behind
+                s -= rod((0, -34.9, HEAD_Z), FRONT, 24, 70, 64, 24 + 70 * np.tan(np.radians(24)))
+                s -= rod((0, -35.2, HEAD_Z), BACK, BAND_IN, 90, 72)       # the original ring
+                s -= rod((0, -24.5, HEAD_Z), BACK, 34, 90, 64)            # 4 mm of air all round the warm housing
+                s -= hull([(x, y, z) for x in (-9, 9) for y in (-24, 12) for z in (120, 150)])      # the neck
+            else:
+                f, d = INSERT[l]
+                for n in f.split():
+                    n = n if p == l else FRAME_R.get(n, n)
+                    d2 = d * ([-1, 1, 1] if p != l else [1, 1, 1]); g = base.fat[n]
+                    b = np.array(s.bounding_box()); room = Man.cube(tuple(b[3:] - b[:3] + 1.4)).translate(tuple(b[:3] - .7))
+                    for k in range(0, 60, 3):
+                        c = g.translate(tuple(d2 * k)) ^ room
+                        if c.num_tri():
+                            s = (s - c).simplify(0.02); s.num_tri()
+            seen, tools, box = {}, [], np.array(s.bounding_box())
+                                      # every neighbour in every pose, each placing used once
+            for i in range(len(ROM)):
+                for n in base.raw:
+                    if n == p or p == "CR" and n in ("HR", "HD"):
+                        continue
+                    m = base.seen_from(i, p, n)
+                    if any(np.allclose(m, o, atol=1e-4) for o in seen.setdefault(n, [])):
+                        continue
+                    seen[n].append(m)
+                    tools += [apply(q, m) for q, c in [(base.fat[n], base.corner[n])] + ([done[n][1:3]] if n in done else []) if near(box, c, m)]
+            lo, hi = np.array(s.bounding_box()[:3]) - .7, np.array(s.bounding_box()[3:]) + .7
+            room = Man.cube(tuple(hi - lo)).translate(tuple(lo))                # only what is near the shape
+            for g in tools:                                 # one at a time: all at once needed more than 30 GB of memory
+                g = g ^ room
+                if g.num_tri():
+                    s = (s - g).simplify(0.02); s.num_tri()
+            s = s.simplify(0.02)
+            foot = {"A00": "A05", "A01": "A06"}.get(p)
+            for v in ((0, -.4, 0), (0, .4, 0), (0, 0, .4), (.4, 0, 0), (-.4, 0, 0)) if foot in done else ():       # the toe must still click on
+                s = (s - done[foot][3].translate(v)).simplify(0.02); s.num_tri()
+            if p[:3] in ("A05", "A06", "A00", "A01"):
+                s ^= hull([(x, y, z) for x in (-300, 300) for y in (-300, 300) for z in (FLOOR, 0)])
+            whole = base.at_rest[p] + s
+            bits = sorted(whole.decompose(), key=lambda b: -b.volume()); whole = bits[0]
+            lost = sum(b.volume() for b in bits[1:])
+            fat = union(grown(b, 0.4) for b in s.simplify(0.05).decompose()) if not s.is_empty() else base.fat[p]
+            done[p] = (whole, fat, corners(fat), s)
+            extra = whole.volume() - base.at_rest[p].volume()
+            rows.append((p, extra / 1000, 100 * s.volume() / v0 if v0 else 0, lost / 1000))
+            if p in self.adds:
+                log("  %s  +%.1f cm3, %3.0f %% of the drawing kept, loose bits dropped %.2f cm3" % (p, extra / 1000, rows[-1][2], lost / 1000))
+        self.solid = {p: w for p, (w, _, _, _) in done.items()}
+        return self.solid
+
+
+FRAME_R = {"F02": "F10", "F04": "F25", "F09": "F13", "F03": "F05", "F19": "F23", "F14": "F17", "F06": "F16", "F00": "F01", "A05": "A06", "F18": "F15"}
+
+
+def to_mesh(s):
+    m = s.to_mesh(); return trimesh.Trimesh(np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts), process=False)

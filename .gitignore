@@ -19,3 +19,6 @@ docs/manual/latex/main.pdf
 .vscode/
 *.swp
 .env
+
+# Armour kits ready to print hold the original armour: see LICENSES.md
+hardware/armour/out/

@@ -5,11 +5,11 @@
 
 # Dummy 13 Lamp
 
-**Status: designed. Nothing has been wired, powered or tested yet.**
+**Status: one lamp is built and lights. Its meter readings and its temperature are not recorded yet. The six armour kits are designed, not printed.**
 
 A desk lamp: a poseable Dummy 13 figure, printed at 250 %, with a GU10 LED spotlight for a head. This repository is the
-build guide for somebody who prints well and has never wired anything to the wall, plus two parts of our own: a small box
-on the figure's back for the two joints at the lamp, and a small box in the cord for the switch.
+build guide for somebody who prints well and has never wired anything to the wall, plus parts of our own: a small box
+on the figure's back for the two joints at the lamp, a small box in the cord for the switch, and six armour kits.
 
 ![The lamp, as modelled](docs/manual/img/hero.png)
 
@@ -19,6 +19,22 @@ on the figure's back for the two joints at the lamp, and a small box in the cord
 - **[What to buy](hardware/bom.md)**, with links and what to check on arrival
 - **[Sources](docs/sources.md)** for every rating and rule, and what could not be opened
 - **[Tutorial video](video/README.md)**, as code: the clips are still to be filmed
+
+## Six optional armour kits
+
+![The six kits, as modelled](docs/manual/img/line-up.png)
+
+Same frame, same head, same wiring: change the clip-on armour and slip a crown over the head's ring. Each has wider, longer feet, and by our calculation
+each can lean further than the plain figure before it falls. **Designed and sliced, none printed yet.**
+
+| | | |
+| :---: | :---: | :---: |
+| <img src="docs/manual/img/stage-ronin.png" width="260"> | <img src="docs/manual/img/stage-drake.png" width="260"> | <img src="docs/manual/img/stage-halcyon.png" width="260"> |
+| **RONIN**, cyberpunk samurai<br>red, ice blue, black | **DRAKE**, frost dragon<br>ice blue, white | **HALCYON**, orbital walker<br>white, orange |
+| <img src="docs/manual/img/stage-nautilus.png" width="260"> | <img src="docs/manual/img/stage-solflor.png" width="260"> | <img src="docs/manual/img/stage-anubis.png" width="260"> |
+| **NAUTILUS**, deep-sea diver<br>brown, yellow, black | **SOLFLOR**, autumn sunflower<br>orange, yellow, brown | **ANUBIS**, guardian of the lamp<br>black, yellow, ice blue |
+
+Grams, hours and how to make the plates: [hardware/armour](hardware/armour/README.md). Fitting them: chapter H of the [build guide](docs/manual/README.md).
 
 ## The wiring in four lines
 
@@ -44,7 +60,7 @@ and ask an electrician.
 | figure, armour and lamp prints | 15 cm of 6 mm insulating sleeve |
 | laptop power cord PC003, and a lamp cord with a switch | 8 nylon cable ties |
 | 5 rockers KCD11-101 | hot-air gun, if not owned |
-| GU10 ceramic sockets with leads | multimeter that beeps, if not owned |
+| GU10 ceramic sockets with leads |  |
 | GU10 LED bulbs, 7 W | |
 | PETG, soldering iron, solder (must be rosin-core) | |
 | 5:1 adhesive-lined shrink tube kit (must be marked 600 V) | |
@@ -53,7 +69,7 @@ and ask an electrician.
 ## Still unknown
 
 - **How hot the head gets.** The bulb sits in a nearly closed PETG cup. The guide has a one-hour check with stop limits.
-- Whether the two boxes fit: they have never been printed. Print the peg test and the switch-fit gauge first.
+- Whether the two boxes fit: no print of them has been reported. Print the peg test and the switch-fit gauge first.
 - The rocker's real rim, cut-out and tabs: the listing gives only its front and depth.
 - Whether the shrink tube kit is rated 600 V, and what is inside the cord that arrives: copper, wire size, round or flat.
 

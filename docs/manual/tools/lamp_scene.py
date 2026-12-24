@@ -161,10 +161,13 @@ class Shot:
         if self.mode == "photo":
             self.s.render.engine = "CYCLES"; self.s.cycles.samples = samples; self.s.cycles.use_denoising = True
             try:
+                if os.environ.get("LAMP_DEVICE") == "CPU":
+                    self.s.render.threads_mode, self.s.render.threads, self.s.cycles.denoising_use_gpu = "FIXED", 6, False
+                    raise RuntimeError("asked for")
                 p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
                 for d in p.devices:
                     d.use = True
-                self.s.cycles.device = "GPU"
+                self.s.cycles.device = os.environ.get("LAMP_DEVICE", "GPU")          # CPU: slower, several GB less memory
             except Exception as e:
                 print("CPU render:", e)
         bpy.ops.render.render(write_still=True)

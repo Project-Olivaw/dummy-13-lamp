@@ -1,0 +1,459 @@
+{
+ "ronin": {
+  "plain": {
+   "ice blue": [
+    "neck armour"
+   ],
+   "red": [
+    "inner chest block"
+   ],
+   "black": [
+    "abdomen armour",
+    "waist armour"
+   ]
+  },
+  "heat": "red",
+  "title": "RONIN",
+  "theme": "cyberpunk samurai",
+  "colors": {
+   "main": "red",
+   "accent": "ice blue",
+   "third": "white",
+   "heat": "red"
+  },
+  "pieces": 21,
+  "crown_g": 31,
+  "plates": [
+   {
+    "spool": "ice blue",
+    "file": "plate-accent-1.stl",
+    "grams": 66,
+    "time": "3h 33m",
+    "parts": [
+     "CR",
+     "A00",
+     "A01",
+     "A13",
+     "A07",
+     "A09"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red",
+    "file": "plate-main-1.stl",
+    "grams": 152,
+    "time": "7h 35m",
+    "parts": [
+     "A22",
+     "A05",
+     "A06",
+     "A16",
+     "A17",
+     "A23",
+     "A24",
+     "A12",
+     "A15",
+     "A03",
+     "A08"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black",
+    "file": "plate-frame-1.stl",
+    "grams": 42,
+    "time": "1h 58m",
+    "parts": [
+     "A18",
+     "A19",
+     "A10",
+     "A11"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 8.4,
+  "tip_plain": 4.6,
+  "to": "front",
+  "overlap_mm3": 1.9
+ },
+ "drake": {
+  "plain": {
+   "black": [
+    "neck armour",
+    "upper-arm armour",
+    "waist armour"
+   ],
+   "ice blue": [
+    "inner chest block"
+   ],
+   "white": [
+    "abdomen armour"
+   ]
+  },
+  "heat": "white",
+  "title": "DRAKE",
+  "theme": "fantasy dragon knight",
+  "colors": {
+   "main": "ice blue",
+   "accent": "white",
+   "third": "white",
+   "heat": "white"
+  },
+  "pieces": 19,
+  "crown_g": 31,
+  "plates": [
+   {
+    "spool": "white",
+    "file": "plate-accent-1.stl",
+    "grams": 100,
+    "time": "5h 11m",
+    "parts": [
+     "CR",
+     "A16",
+     "A17",
+     "A00",
+     "A01",
+     "A07",
+     "A09"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "ice blue",
+    "file": "plate-main-1.stl",
+    "grams": 177,
+    "time": "9h 12m",
+    "parts": [
+     "A22",
+     "A05",
+     "A06",
+     "A13",
+     "A03",
+     "A08",
+     "A23",
+     "A24",
+     "A12",
+     "A15",
+     "A18",
+     "A19"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 10.7,
+  "tip_plain": 5.7,
+  "to": "front",
+  "overlap_mm3": 0.6
+ },
+ "halcyon": {
+  "plain": {
+   "orange": [
+    "neck armour",
+    "upper-arm armour"
+   ],
+   "white": [
+    "inner chest block",
+    "waist armour"
+   ],
+   "black": [
+    "abdomen armour"
+   ]
+  },
+  "heat": "white",
+  "title": "HALCYON",
+  "theme": "orbital science fiction",
+  "colors": {
+   "main": "white",
+   "accent": "orange",
+   "third": "ice blue",
+   "heat": "white"
+  },
+  "pieces": 19,
+  "crown_g": 25,
+  "plates": [
+   {
+    "spool": "white",
+    "file": "plate-main-1.stl",
+    "grams": 148,
+    "time": "7h 14m",
+    "parts": [
+     "CR",
+     "A22",
+     "A05",
+     "A06",
+     "A00",
+     "A01",
+     "A18"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white",
+    "file": "plate-main-2.stl",
+    "grams": 89,
+    "time": "4h 32m",
+    "parts": [
+     "A19",
+     "A17",
+     "A16",
+     "A23",
+     "A24",
+     "A12",
+     "A15"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange",
+    "file": "plate-accent-1.stl",
+    "grams": 25,
+    "time": "1h 14m",
+    "parts": [
+     "A03",
+     "A08",
+     "A13",
+     "A09",
+     "A07"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 9.8,
+  "tip_plain": 6.3,
+  "to": "front",
+  "overlap_mm3": 0.2
+ },
+ "nautilus": {
+  "plain": {
+   "brown": [
+    "neck armour",
+    "inner chest block"
+   ],
+   "black": [
+    "abdomen armour"
+   ]
+  },
+  "heat": "black",
+  "title": "NAUTILUS",
+  "theme": "deep-sea steampunk",
+  "colors": {
+   "main": "brown",
+   "accent": "yellow",
+   "third": "yellow",
+   "heat": "black"
+  },
+  "pieces": 22,
+  "crown_g": 31,
+  "plates": [
+   {
+    "spool": "yellow",
+    "file": "plate-accent-1.stl",
+    "grams": 107,
+    "time": "5h 44m",
+    "parts": [
+     "CR",
+     "A00",
+     "A01",
+     "A16",
+     "A17",
+     "A23",
+     "A24",
+     "A07",
+     "A09",
+     "A13"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "brown",
+    "file": "plate-main-1.stl",
+    "grams": 178,
+    "time": "8h 58m",
+    "parts": [
+     "A22",
+     "A05",
+     "A06",
+     "A12",
+     "A15",
+     "A18",
+     "A19",
+     "A03",
+     "A08"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black",
+    "file": "plate-frame-1.stl",
+    "grams": 27,
+    "time": "1h 22m",
+    "parts": [
+     "A20",
+     "A11",
+     "A10"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 11.1,
+  "tip_plain": 6.4,
+  "to": "front",
+  "overlap_mm3": 3.6
+ },
+ "solflor": {
+  "plain": {
+   "brown": [
+    "neck armour",
+    "abdomen armour",
+    "waist armour"
+   ],
+   "orange": [
+    "inner chest block"
+   ]
+  },
+  "heat": "black",
+  "title": "SOLFLOR",
+  "theme": "sunflower guardian",
+  "colors": {
+   "main": "orange",
+   "accent": "yellow",
+   "third": "brown",
+   "heat": "black"
+  },
+  "pieces": 21,
+  "crown_g": 32,
+  "plates": [
+   {
+    "spool": "brown",
+    "file": "plate-third-1.stl",
+    "grams": 54,
+    "time": "2h 45m",
+    "parts": [
+     "A05",
+     "A06",
+     "A10",
+     "A11",
+     "A00",
+     "A01"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange",
+    "file": "plate-main-1.stl",
+    "grams": 173,
+    "time": "9h 26m",
+    "parts": [
+     "A22",
+     "A03",
+     "A08",
+     "A16",
+     "A17",
+     "A18",
+     "A19",
+     "A23",
+     "A24",
+     "A12",
+     "A15"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "yellow",
+    "file": "plate-accent-1.stl",
+    "grams": 73,
+    "time": "4h 6m",
+    "parts": [
+     "A07",
+     "A09",
+     "CR",
+     "A13"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 12.0,
+  "tip_plain": 5.1,
+  "to": "front",
+  "overlap_mm3": 5.6
+ },
+ "anubis": {
+  "plain": {
+   "ice blue": [
+    "neck armour",
+    "abdomen armour"
+   ],
+   "black": [
+    "inner chest block",
+    "waist armour"
+   ]
+  },
+  "heat": "black",
+  "title": "ANUBIS",
+  "theme": "mythic Egypt, far future",
+  "colors": {
+   "main": "black",
+   "accent": "yellow",
+   "third": "ice blue",
+   "heat": "black"
+  },
+  "pieces": 21,
+  "crown_g": 39,
+  "plates": [
+   {
+    "spool": "yellow",
+    "file": "plate-accent-1.stl",
+    "grams": 162,
+    "time": "8h 45m",
+    "parts": [
+     "CR",
+     "A22",
+     "A00",
+     "A01",
+     "A16",
+     "A17",
+     "A23",
+     "A24",
+     "A13"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black",
+    "file": "plate-main-1.stl",
+    "grams": 123,
+    "time": "6h 10m",
+    "parts": [
+     "A03",
+     "A08",
+     "A05",
+     "A06",
+     "A19",
+     "A18",
+     "A12",
+     "A15"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "ice blue",
+    "file": "plate-third-1.stl",
+    "grams": 14,
+    "time": "43m",
+    "parts": [
+     "A10",
+     "A11",
+     "A07",
+     "A09"
+    ],
+    "warnings": []
+   }
+  ],
+  "tip": 9.1,
+  "tip_plain": 5.3,
+  "to": "front",
+  "overlap_mm3": 0.3
+ }
+}

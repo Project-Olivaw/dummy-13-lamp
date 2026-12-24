@@ -13,9 +13,25 @@ Prices and links were seen on 23 December 2026, in Colombian pesos (COP). They a
 | Laptop power cord PC003, three-pin plug to C5, 1.5 m, 2.5 A 250 V | [Homecenter 3108432, 11,900](https://www.homecenter.com.co/homecenter-co/product/3108432/cable-plano-de-poder-2-pc003/3108432/) | **main cord.** Copper; 18 AWG / 0.75 mm2 or thicker; three wires in three colours; flat 8 x 3 mm as listed. The listing states neither copper nor wire size |
 | 5 rockers KCD11-101, 3 A 250 V, 6 A 125 V | [Bigtronica, 550 each](https://bigtronica.com/interruptores/suiches/balancin/suiche-balancin-mini-2pos-2pin-3a-rojo-5053212000202.html) | one for the lamp, one to practise on. Listing: front 15 x 10.5 mm, depth 10 mm. Measure: rim thickness, body, tab length and distance |
 | Lamp cord with inline switch, 1.5 m, two blades, brand "A1" | [MercadoLibre, 9,900](https://www.mercadolibre.com.co/cable-con-interruptor-para-bombillo-o-lampara-110-220-negro/up/MCOU3795680135) | **second route.** Usable only if one blade is wider. Current, wire size and copper are not stated |
-| PETG, red | ELEGOO 1 kg | for the two boxes |
+| Multimeter | AstroAI, 2000 counts | must beep on continuity: touch the probes together |
 | Soldering iron and solder | owner | rosin-core electronics solder; never acid flux or plumber's solder |
 | 5:1 shrink tube kit, adhesive-lined, dual wall, black | owner | **600 V printed on the tube, bag or listing**, and its shrink temperature. Not known yet. No 600 V: do not use it here |
+
+## Filament
+
+Owned or on its way, all ELEGOO 1.75 mm, as of 23 December 2026. **Only PETG goes near the bulb:** lamp head, ring, neck socket and both boxes.
+PLA softens near 55 to 60 C and is for the body, its armour and the kits' crowns.
+
+| Material | Colours | Amount | Used for |
+| --- | --- | --- | --- |
+| PETG | black, red | 2 kg, 1 kg | lamp head, ring, neck socket, both boxes; the frame |
+| Rapid PETG | white | 4 kg, due 29 December | the same, in white |
+| PLA+ | black, white, orange | 2 kg each | frame and armour |
+| Matte PLA | sunshine yellow, ice blue | 1 kg each, ice blue due 31 December | armour and crowns |
+| PLA | brown | 1 kg, due 30 December | armour |
+| TPU 95A | black | 1 kg | not needed here |
+
+Which kit uses which spool, and how much: [the armour kits](armour/README.md).
 
 ## To buy
 
@@ -23,7 +39,6 @@ Prices and links were seen on 23 December 2026, in Colombian pesos (COP). They a
 | --- | --- | --- | --- |
 | Silicone-coated fibreglass sleeve, 6 mm inside | 15 cm, buy 50 cm | 600 V, 200 C | electrical or motor-winding shop |
 | Nylon cable ties, 2.5 mm x 200 mm | 8, buy a bag | nylon, not metal | any hardware shop |
-| Multimeter, if you have none | 1 | must beep on continuity | [Homecenter 656798, 47,900](https://www.homecenter.com.co/homecenter-co/product/656798/); its title does not say it beeps |
 | Hot-air gun, if you have none | 1 | 120 C or more; many hair dryers are not hot enough for this tube | any hardware shop, or borrow |
 | Power strip with switch | 1 | if you have one: three-hole outlets, breaker or fuse inside. For the first power-up only | you may own one |
 

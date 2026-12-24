@@ -8,11 +8,11 @@ PDF version: [dummy-13-lamp-build-guide.pdf](dummy-13-lamp-build-guide.pdf)
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head, a printed box for the two joints at the lamp, and a printed box in the cord for a red rocker switch. Written for a maker who prints well and has never wired anything to the wall. 57 printed pieces from the plates used here, 4 of ours, and one laptop power cord with its end cut off. Nothing has been wired or tested yet: every picture is a drawing, not a photograph.
+A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head, a printed box for the two joints at the lamp, and a printed box in the cord for a red rocker switch. Written for a maker who prints well and has never wired anything to the wall. 57 printed pieces from the plates used here, 4 of ours, and one laptop power cord with its end cut off. One lamp has been built and lights. Its meter readings, its temperature after an hour and its long-term behaviour are not recorded yet. Every picture is a drawing, not a photograph. Six optional armour kits change its look: they are designed, and none has been printed yet.
 
 ## Read this first
 
-> **Warning.** **Nothing in this guide has been wired, powered or tested yet.** It is a design with its sources. Wall voltage can kill and can start a fire. This guide lowers the risk; it does not remove it. If a check fails, or a step is not clear, stop and ask an electrician.
+> **Warning.** **One lamp has been built from these parts, and it lights.** Its meter readings and its temperature are not written down yet, and one lamp proves little. Wall voltage can kill and can start a fire. This guide lowers the risk; it does not remove it. If a check fails, or a step is not clear, stop and ask an electrician.
 
 The electrical part is short: one laptop power cord with its end cut off, one red rocker switch in a small box in the cord, one ceramic socket. That makes **four soldered joints**, each under two shrink tubes: two at the switch, two at the lamp. You prove every connection with a multimeter **before** the plug goes near the wall. A short circuit shows up on the meter as a beep, with no bang.
 
@@ -26,7 +26,7 @@ The electrical part is short: one laptop power cord with its end cut off, one re
 | 6. No metal is added: no screws, no metal base, no metal ties | Metal that a fault can touch would need the earth wire connected |
 | 7. Meter first, wall second | Every test in chapters E and F passes before chapter G |
 
-<p align="center"><img src="img/map.png" width="54%"></p>
+<p align="center"><img src="img/map.png" width="47%"></p>
 
 **Coloured** parts are the ones you add in that step, **pale** parts are already there, and a blue arrow shows the way a part goes on. Left and right are the figure's own. Black frame and red armour are our choice of colours.
 
@@ -464,6 +464,8 @@ LIVE cord wire to the **longer** socket lead, NEUTRAL to the **shorter** one. A 
 
 **Look:** solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. **Pull:** firmly, by hand. Nothing moves. **Meter, rocker ON:** left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered.
 
+> **Warning.** **A round blob is a bad joint, even when the lamp lights.** A good joint is slim: you can still see the turns of wire under the solder, and it is hardly thicker than the insulation beside it. A blob with points can pierce the tube, and the tube may be too small to pass over it and still grip the wire behind it. It comes from putting the solder on the iron and carrying it to the wire. To mend it: plug out, cut the wires just behind the blob, strip, wrap and solder again. Hold the iron under the wires for two or three seconds, feed the solder to the **wires** from above, and stop as soon as it has run in. Is the lead now too short for the pose? Then use a new socket: you have six.
+
 ### F5  Shrink two tubes, cap the earth  (unplugged)
 
 **You need:** 6 x adhesive-lined shrink tube
@@ -603,6 +605,146 @@ Light on, pointing down as it will be used. After 10, 30 and 60 minutes: rocker 
 
 > **Warning.** **Call an electrician** when the meter does not do what this guide says and you do not know why. When a breaker or GFCI trips twice. When something smelled, sparked or got warm. When the outlet is loose, warm or has no round hole. When you want metal on the lamp. And before the first power-up, if you would simply like a second pair of eyes: it is ten minutes' work for them, with the lid open.
 
+## H  Armour kits, optional
+
+Six looks for the same lamp. The frame, the head, the wiring and both boxes stay as they are: you change clip-on armour, and you slip a crown over the head's ring. **All six are designed and sliced; none has been printed yet.** Print one crown and one foot first.
+
+<p align="center"><img src="img/line-up.png" width="100%"></p>
+
+Up to six lamps can be made from one six-pack of sockets, or one lamp can change its look.
+
+| Kit | Spools and grams, supports included | Crown | Tips forward past |
+| --- | --- | --- | --- |
+| **RONIN**, cyberpunk samurai | ice blue 66 g, red 152 g, black 42 g | 31 g | 8 degrees; 5 without the kit |
+| **DRAKE**, fantasy dragon knight | white 100 g, ice blue 177 g | 31 g | 11 degrees; 6 without the kit |
+| **HALCYON**, orbital science fiction | white 237 g, orange 25 g | 25 g | 10 degrees; 6 without the kit |
+| **NAUTILUS**, deep-sea steampunk | yellow 107 g, brown 178 g, black 27 g | 31 g | 11 degrees; 6 without the kit |
+| **SOLFLOR**, sunflower guardian | brown 54 g, orange 173 g, yellow 73 g | 32 g | 12 degrees; 5 without the kit |
+| **ANUBIS**, mythic Egypt, far future | yellow 162 g, black 123 g, ice blue 14 g | 39 g | 9 degrees; 5 without the kit |
+
+**Tips forward past** is how far the table may lean before the lamp falls, in the pose of its picture. It is a calculation: parts 60 % full, 45 g for bulb and socket, no pull from the cord [measure]. Every kit has longer, wider feet. **Print the feet solid** (100 % infill): weight at the floor is the cheapest balance there is.
+
+## Printing and fitting a kit
+
+0.4 mm nozzle, 0.2 mm layers, 3 walls, 12 % infill, **tree supports on**, 3 mm brim. To print the feet solid, set 100 % infill for the foot and toe pieces only. DRAKE's wings and the crowns stay light: do not raise their infill. The plates are laid out for a 220 x 220 mm bed. Grams and times are OrcaSlicer's, with plain settings, not your profile.
+
+The plates are made from **your own copy** of the figure: each piece is an original armour part with our shape fused on, so its clip is the one you already know. The commands are in hardware/armour. Only the crowns are wholly ours, and they are in the repository, ready to print.
+
+**Plug out first.** Then change one part at a time, so the figure never falls apart in your hands: pull the old piece off, press the new one on, the same way round. Feet and shins first, chest last. The chest needs the head and the joint box off the figure, with the wiring still closed: lay both on the table beside it, and do not hang them by the sleeve. Last, slide the crown over the ring from the front until its lip touches. It should hold when you shake the head gently, light downwards. If it is loose, one drop of glue; if it is tight, scrape its six small ribs.
+
+**What still moves.** Each shape was cut back wherever it touched a neighbour in 29 poses: knees and elbows to 95 degrees, sitting, arms forward to 85 and sideways to 55, head down to 61 and 28 to each side. Arms no longer hang flat against the hips: keep them 20 degrees out.
+
+**Paint, if you like.** The spools give the main colours. Small raised parts take paint well: rivets, claws, the sun disc, the vents. Keep paint off the clips, the joints, the ring and the head.
+
+> **Warning.** **Heat decides the plastic.** Head, ring, neck socket and both boxes are PETG, always. Yellow, orange, brown and ice blue are PLA here, which softens near 55 to 60 C, so they are only for the body and the crown. The crown touches the ring, not the bulb, and leaves 4 mm of air round the head. Do the one-hour check of G3 again **with the crown on**. Above 45 C where crown and ring meet (our own limit), take it off and print it in PETG: red, black or white. Never cover the light or the back of the head.
+
+## RONIN
+
+Two crescent blades over the light, falling plates on shoulders and hips, split-toe boots. 21 changed pieces.
+
+<p align="center"><img src="img/stage-ronin.png" width="42%"></p>
+
+| <img src="img/kit-ronin.png" width="260"> | <img src="img/kit-ronin-back.png" width="260"> | <img src="img/parts-ronin.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour in ice blue; inner chest block in red; abdomen armour, waist armour in black; frame in black. Lamp head and both boxes in red **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-accent-1 | ice blue | 66 g | 3h 33m |
+| plate-main-1 | red | 152 g | 7h 35m |
+| plate-frame-1 | black | 42 g | 1h 58m |
+
+## DRAKE
+
+A frost dragon: swept horns, scales, folded wings beside the joint box, three claws in front and one behind. 19 changed pieces.
+
+<p align="center"><img src="img/stage-drake.png" width="42%"></p>
+
+| <img src="img/kit-drake.png" width="260"> | <img src="img/kit-drake-back.png" width="260"> | <img src="img/parts-drake.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour, upper-arm armour, waist armour in black; inner chest block in ice blue; abdomen armour in white; frame in black. Lamp head and both boxes in white **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-accent-1 | white | 100 g | 5h 11m |
+| plate-main-1 | ice blue | 177 g | 9h 12m |
+
+## HALCYON
+
+An orbital walker: a sun visor over the light, twin thrusters, moon boots with stacked soles. 19 changed pieces.
+
+<p align="center"><img src="img/stage-halcyon.png" width="42%"></p>
+
+| <img src="img/kit-halcyon.png" width="260"> | <img src="img/kit-halcyon-back.png" width="260"> | <img src="img/parts-halcyon.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour, upper-arm armour in orange; inner chest block, waist armour in white; abdomen armour in black; frame in black. Lamp head and both boxes in white **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-main-1 | white | 148 g | 7h 14m |
+| plate-main-2 | white | 89 g | 4h 32m |
+| plate-accent-1 | orange | 25 g | 1h 14m |
+
+## NAUTILUS
+
+A deep-sea diver: a bolted porthole round the light, side windows, air tanks, strapped legs, lead-boot shapes. 22 changed pieces.
+
+<p align="center"><img src="img/stage-nautilus.png" width="42%"></p>
+
+| <img src="img/kit-nautilus.png" width="260"> | <img src="img/kit-nautilus-back.png" width="260"> | <img src="img/parts-nautilus.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour, inner chest block in brown; abdomen armour in black; frame in black. Lamp head and both boxes in black **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-accent-1 | yellow | 107 g | 5h 44m |
+| plate-main-1 | brown | 178 g | 8h 58m |
+| plate-frame-1 | black | 27 g | 1h 22m |
+
+## SOLFLOR
+
+An autumn sunflower: 28 petals round the light, leaf armour, vines, and feet that grow into roots. 21 changed pieces.
+
+<p align="center"><img src="img/stage-solflor.png" width="42%"></p>
+
+| <img src="img/kit-solflor.png" width="260"> | <img src="img/kit-solflor-back.png" width="260"> | <img src="img/parts-solflor.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour, abdomen armour, waist armour in brown; inner chest block in orange; frame in black. Lamp head and both boxes in black **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-third-1 | brown | 54 g | 2h 45m |
+| plate-main-1 | orange | 173 g | 9h 26m |
+| plate-accent-1 | yellow | 73 g | 4h 6m |
+
+## ANUBIS
+
+A guardian from Egypt: tall ears, a striped headdress, a broad collar, a kilt, stepped soles. 21 changed pieces.
+
+<p align="center"><img src="img/stage-anubis.png" width="42%"></p>
+
+| <img src="img/kit-anubis.png" width="260"> | <img src="img/kit-anubis-back.png" width="260"> | <img src="img/parts-anubis.png" width="260"> |
+| :---: | :---: | :---: |
+| **front** | **back** | **what changes** |
+
+**As they are, from the figure's own files:** neck armour, abdomen armour in ice blue; inner chest block, waist armour in black; frame in black. Lamp head and both boxes in black **PETG**.
+
+| Plate | Spool | Plastic | Time |
+| --- | --- | --- | --- |
+| plate-accent-1 | yellow | 162 g | 8h 45m |
+| plate-main-1 | black | 123 g | 6h 10m |
+| plate-third-1 | ice blue | 14 g | 43m |
+
 ## Sources
 
 | No. | What | Where |
@@ -619,8 +761,8 @@ Light on, pointing down as it will be used. After 10, 30 and 60 minutes: rocker 
 | 10 | Rocker KCD11-101, 3 A 250 V, 6 A 125 V. Its other sizes are not given, and other shops disagree about them. Three seconds at 345 C: E-Switch's advice for hand soldering switches, not this maker's | bigtronica.com; docs/sources.md |
 | 11 | NEC 400.13, flexible cord without splices: read in articles about the code, not in the code. No source found for a home-made switch box | docs/sources.md |
 
-The figure: **Dummy 13 Version 1.0**, (c) 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0. The lamp: **Dummy 13 GU10 Lamp Remix** by SpaceKaseJase, CC BY-NC-SA 4.0, after **Dummy 13 Lamp mode** by Teseties. Parts are drawn here from those files, recoloured and posed by us. This guide and its pictures: CC BY-NC-SA 4.0. No endorsement by any of them is implied. The figure and lamp pictures come from ../pictures.sh and the owner's plate files; only the two boxes come from our own files in hardware/cad.
+The figure: **Dummy 13 Version 1.0**, (c) 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0. The lamp: **Dummy 13 GU10 Lamp Remix** by SpaceKaseJase, CC BY-NC-SA 4.0, after **Dummy 13 Lamp mode** by Teseties. Parts are drawn here from those files, recoloured and posed by us. This guide and its pictures: CC BY-NC-SA 4.0. No endorsement by any of them is implied. The figure and lamp pictures come from ../pictures.sh and the owner's plate files; the boxes, the crowns and the kits' added shapes are our own, in hardware.
 
 ## About this manual
 
-The pictures are drawn from `hardware/cad/joint-box.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py` and `tools/content_c.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.
+The pictures are drawn from `hardware/cad/joint-box.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py` and `tools/content_c.py` and `tools/content_d.py` and `tools/content_e.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.
