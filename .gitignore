@@ -5,6 +5,9 @@ __pycache__/
 node_modules/
 # Other people's models are never committed: see LICENSES.md
 *.3mf
+# but these hold only our own parts
+!hardware/print/*/*.3mf
+*.tmp.3mf
 hardware/third-party/
 # LaTeX
 docs/manual/latex/*.aux
@@ -22,4 +25,5 @@ docs/manual/latex/main.pdf
 
 # Armour kits ready to print hold the original armour: see LICENSES.md
 hardware/armour/out/
-print/
+/print/
+hardware/print/olivaw_print/__pycache__/

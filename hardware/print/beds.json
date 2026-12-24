@@ -1,0 +1,563 @@
+[
+ {
+  "file": "black-pla/01-try-the-fist.3mf",
+  "step": "1 try the fist",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shaft"
+  ],
+  "ok": true,
+  "grams": 2.3,
+  "hours": 0.1,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/02-try-the-fist.3mf",
+  "step": "1 try the fist",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print"
+  ],
+  "ok": true,
+  "grams": 8.4,
+  "hours": 0.5,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/03-cathedral.3mf",
+  "step": "2 CATHEDRAL",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 9.5,
+  "hours": 0.29,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "red-petg/04-cathedral.3mf",
+  "step": "2 CATHEDRAL",
+  "spool": "red PETG",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "head"
+  ],
+  "ok": true,
+  "grams": 32.1,
+  "hours": 1.88,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/05-cathedral.3mf",
+  "step": "2 CATHEDRAL",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shield",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 30.8,
+  "hours": 1.35,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/06-cathedral-1.3mf",
+  "step": "2 CATHEDRAL",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "cathedral-crown",
+   "rim",
+   "rose"
+  ],
+  "ok": true,
+  "grams": 34.9,
+  "hours": 2.11,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/07-cathedral-2.3mf",
+  "step": "2 CATHEDRAL",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot",
+   "collar",
+   "spike",
+   "joint",
+   "pane0",
+   "pane1"
+  ],
+  "ok": true,
+  "grams": 10.3,
+  "hours": 0.62,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/08-kitsune.3mf",
+  "step": "3 KITSUNE",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 8.9,
+  "hours": 0.27,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/09-kitsune.3mf",
+  "step": "3 KITSUNE",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "kitsune-crown",
+   "foot",
+   "ring"
+  ],
+  "ok": true,
+  "grams": 51.5,
+  "hours": 3.87,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/10-kitsune.3mf",
+  "step": "3 KITSUNE",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 16.8,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/11-kitsune.3mf",
+  "step": "3 KITSUNE",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "flame",
+   "joint"
+  ],
+  "ok": true,
+  "grams": 4.8,
+  "hours": 0.43,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/12-ronin.3mf",
+  "step": "4 RONIN",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print",
+   "shaft"
+  ],
+  "ok": true,
+  "grams": 18.9,
+  "hours": 1.03,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "ice-blue-matte-pla/13-ronin.3mf",
+  "step": "4 RONIN",
+  "spool": "ice blue Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "ronin-crown",
+   "blade"
+  ],
+  "ok": true,
+  "grams": 49.7,
+  "hours": 3.62,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/14-ronin.3mf",
+  "step": "4 RONIN",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "guard",
+   "cap"
+  ],
+  "ok": true,
+  "grams": 2.0,
+  "hours": 0.15,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/15-drake.3mf",
+  "step": "5 DRAKE",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 16.8,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "ice-blue-matte-pla/16-drake.3mf",
+  "step": "5 DRAKE",
+  "spool": "ice blue Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot",
+   "blade"
+  ],
+  "ok": true,
+  "grams": 11.0,
+  "hours": 1.08,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/17-drake.3mf",
+  "step": "5 DRAKE",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "drake-crown",
+   "joint",
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 82.7,
+  "hours": 4.48,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/18-halcyon.3mf",
+  "step": "6 HALCYON",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 16.8,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/19-halcyon.3mf",
+  "step": "6 HALCYON",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot",
+   "flag"
+  ],
+  "ok": true,
+  "grams": 13.9,
+  "hours": 1.14,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/20-halcyon.3mf",
+  "step": "6 HALCYON",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "halcyon-crown",
+   "joint",
+   "tip",
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 53.4,
+  "hours": 3.16,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/21-nautilus.3mf",
+  "step": "7 NAUTILUS",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 16.8,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "brown-pla/22-nautilus.3mf",
+  "step": "7 NAUTILUS",
+  "spool": "brown PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 8.8,
+  "hours": 0.27,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/23-nautilus.3mf",
+  "step": "7 NAUTILUS",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "nautilus-crown",
+   "foot",
+   "joint",
+   "trident"
+  ],
+  "ok": true,
+  "grams": 50.7,
+  "hours": 3.2,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/24-solflor.3mf",
+  "step": "8 SOLFLOR",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print"
+  ],
+  "ok": true,
+  "grams": 16.8,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "brown-pla/25-solflor.3mf",
+  "step": "8 SOLFLOR",
+  "spool": "brown PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 8.7,
+  "hours": 0.27,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/26-solflor.3mf",
+  "step": "8 SOLFLOR",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot",
+   "crook"
+  ],
+  "ok": true,
+  "grams": 8.2,
+  "hours": 0.81,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/27-solflor.3mf",
+  "step": "8 SOLFLOR",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "solflor-crown",
+   "bud",
+   "joint"
+  ],
+  "ok": true,
+  "grams": 65.0,
+  "hours": 4.6,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/28-anubis.3mf",
+  "step": "9 ANUBIS",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand-left-to-print",
+   "hand-right-to-print",
+   "shaft-high",
+   "shaft-low"
+  ],
+  "ok": true,
+  "grams": 25.8,
+  "hours": 1.23,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "ice-blue-matte-pla/29-anubis.3mf",
+  "step": "9 ANUBIS",
+  "spool": "ice blue Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "joint",
+   "sun"
+  ],
+  "ok": true,
+  "grams": 4.4,
+  "hours": 0.4,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/30-anubis.3mf",
+  "step": "9 ANUBIS",
+  "spool": "yellow Matte PLA",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "anubis-crown",
+   "foot",
+   "ankh"
+  ],
+  "ok": true,
+  "grams": 58.4,
+  "hours": 4.0,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/31-cord-boxes-1.3mf",
+  "step": "10 cord boxes",
+  "spool": "black PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "joint-box-body",
+   "joint-box-peg-test",
+   "joint-box-lid"
+  ],
+  "ok": true,
+  "grams": 68.3,
+  "hours": 4.21,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/32-cord-boxes-2.3mf",
+  "step": "10 cord boxes",
+  "spool": "black PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "switch-box-body (optional)",
+   "switch-box-lid (optional)",
+   "switch-box-fit-gauge"
+  ],
+  "ok": true,
+  "grams": 59.7,
+  "hours": 3.45,
+  "warnings": [],
+  "pause": []
+ }
+]

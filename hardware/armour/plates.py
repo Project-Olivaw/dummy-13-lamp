@@ -146,7 +146,7 @@ COLOUR = {"black": "#222222", "red": "#C8191E", "white": "#F5F5F5", "orange": "#
 def preset(sp, frame):
     """Process and filament preset for a folder like yellow-PLA."""
     petg = sp.endswith("PETG"); matte = sp.split("-")[0] in ("yellow", "ice")
-    return "Olivaw Frame 0.28mm" if frame else "Olivaw Armour 0.20mm " + ("PETG" if petg else "PLA"), "PETG" if petg else "Olivaw Matte PLA" if matte else "Olivaw PLA+"
+    return "Olivaw Frame 0.28mm" if frame else "Olivaw Armour 0.20mm " + ("PETG" if petg else "PLA"), "Olivaw Rapid PETG" if sp == "white-PETG" else "PETG" if petg else "Olivaw Matte PLA" if matte else "Olivaw PLA+"
 
 
 TRY = ("A04", "A18")                                        # the inner chest and one thigh: the pieces that needed sanding on the first lamp

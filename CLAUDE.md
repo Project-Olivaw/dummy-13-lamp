@@ -14,7 +14,7 @@ temperature is recorded yet, and the armour kits are designed, not printed.** Ke
 - `hardware/cad/joint_box.py` and `switch_box.py` are our boxes. A tie bar's tunnel runs ACROSS the cord, or the tie cannot grip it. `docs/manual/pictures.sh` draws all pictures from the owner's plate files (`LAMP_PLATES`); `pictures-armour.sh` draws the kits, one at a time;
   `docs/manual/build.sh docs` makes the PDF. Do not use `build.sh` without `docs` here.
 - **Armour kits** (`hardware/armour/`): our shapes, drawn in `kits/*.py`, fused to the owner's armour parts by `build.py`, cut back wherever they touch
-  a neighbour in the poses of `forge.ROM`. `out/` and `print/` hold other people's geometry: never commit them. Only `crowns/*.stl` and `hardware/hands/` are wholly ours. The crown slips over
+  a neighbour in the poses of `forge.ROM`. `out/` and `print/` hold other people's geometry: never commit them. Only `crowns/*.stl`, `hardware/hands/` and our boxes are wholly ours; `hardware/print/` has them as ready .3mf files (makerkit print kit), the only .3mf files that may be committed. Never call a whole lamp ours: "our remix", with the credit line of `LICENSES.md`. White PETG is ELEGOO **Rapid** PETG, with its own preset. The crown slips over
   the PETG ring; PLA colours stay off the head, ring, neck socket and boxes. Kit colours are the owner's spools (`hardware/bom.md`).
 - **Two colours without a multicolour printer:** `Kit.trim` splits part of our shape off as a glued-in piece. `print/<KIT>/<colour-plastic>/` holds plates and single parts per spool
   (owner's wish, 24 December 2026: one colour at a time, straight into OrcaSlicer). The plates hold one hand, so every picture uses our own `hand()`; accessories share one 7.7 mm shaft.

@@ -31,6 +31,9 @@ PLA = {"nozzle_temperature": "220", "nozzle_temperature_initial_layer": "220", "
        "filament_max_volumetric_speed": "12", "filament_flow_ratio": "0.98", "enable_pressure_advance": "1", "pressure_advance": "0.04", "fan_min_speed": "100", "fan_max_speed": "100", "overhang_fan_speed": "100",
        "close_fan_the_first_x_layers": "1", "slow_down_layer_time": "8"}
 FILAMENT = {"Olivaw PLA+": ("Elegoo PLA+ @System", PLA), "Olivaw Matte PLA": ("Elegoo PLA Matte @System", dict(PLA, nozzle_temperature="215", nozzle_temperature_initial_layer="215"))}
+RAPID = {"nozzle_temperature": "250", "nozzle_temperature_initial_layer": "250", "hot_plate_temp": "75", "hot_plate_temp_initial_layer": "75", "textured_plate_temp": "75", "textured_plate_temp_initial_layer": "75",
+         "filament_max_volumetric_speed": "12", "filament_flow_ratio": "0.98", "enable_pressure_advance": "1", "pressure_advance": "0.052", "fan_min_speed": "30", "fan_max_speed": "80", "slow_down_layer_time": "12"}
+FILAMENT["Olivaw Rapid PETG"] = ("Elegoo Rapid PETG @System", RAPID)      # the white spool; the same numbers as olivaw-makerkit/kit/print/presets.toml
 PLA_ONLY = {"filament_type": "PLA", "filament_density": "1.24", "nozzle_temperature_range_low": "190", "nozzle_temperature_range_high": "240", "filament_ids": ""}
 
 
@@ -43,7 +46,7 @@ def settings(base, process, plastic, colour="#FFFFFF"):
     d = json.loads(zipfile.ZipFile(base).read("Metadata/project_settings.config"))
     new = dict(PROCESS[process]); fil = d["filament_settings_id"][0]
     if plastic != "PETG":
-        fil = plastic; new.update(FILAMENT[plastic][1]); new.update(PLA_ONLY)
+        fil = plastic; new.update(FILAMENT[plastic][1]); new.update({"filament_ids": ""} if "PETG" in plastic else PLA_ONLY)
     for k, v in new.items():
         assert k in d, k; d[k] = like(d[k], v)
     d["print_settings_id"], d["filament_settings_id"], d["filament_colour"] = process, [fil], [colour]

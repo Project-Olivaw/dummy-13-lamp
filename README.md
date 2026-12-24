@@ -36,6 +36,9 @@ our calculation each can lean further than the plain figure before it falls. **D
 | <img src="docs/manual/img/stage-nautilus.png" width="260"> | <img src="docs/manual/img/stage-anubis.png" width="260"> | |
 | **NAUTILUS**, deep-sea diver<br>brown, yellow, black | **ANUBIS**, guardian of the lamp<br>black, yellow, ice blue | |
 
+**Ready to print and wholly ours:** crowns, hands, accessories and cord boxes as OrcaSlicer files, settings inside: [hardware/print](hardware/print/PRINT.md). What may be called ours, and
+the credit line for a post: [LICENSES.md](LICENSES.md).
+
 **Hands and nine accessories**, all on one shaft size, so any of them fits any hand: [hardware/hands](hardware/hands/README.md).
 
 ![The accessories, as modelled](docs/manual/img/accessories.png)

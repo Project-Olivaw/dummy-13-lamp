@@ -19,13 +19,13 @@ Prices and links were seen on 23 December 2026, in Colombian pesos (COP). They a
 
 ## Filament
 
-Owned or on its way, all ELEGOO 1.75 mm, as of 23 December 2026. **Only PETG goes near the bulb:** lamp head, ring, neck socket and both boxes.
+Owned or on its way, all ELEGOO 1.75 mm, as of 24 December 2026. **Only PETG goes near the bulb:** lamp head, ring, neck socket and both boxes.
 PLA softens near 55 to 60 C and is for the body, its armour and the kits' crowns.
 
 | Material | Colours | Amount | Used for |
 | --- | --- | --- | --- |
 | PETG | black, red | 2 kg, 1 kg | lamp head, ring, neck socket, both boxes; the frame |
-| Rapid PETG | white | 4 kg, due 29 December | the same, in white |
+| Rapid PETG | white | 4 kg, delivered 24 December | the same, in white |
 | PLA+ | black, white, orange | 2 kg each | frame and armour |
 | Matte PLA | sunshine yellow, ice blue | 1 kg each, ice blue due 31 December | armour and crowns |
 | PLA | brown | 1 kg, due 30 December | armour |

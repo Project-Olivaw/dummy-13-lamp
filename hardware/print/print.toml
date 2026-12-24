@@ -1,0 +1,568 @@
+# Only what Olivaw drew: crowns, hands, accessories, cord boxes. Free to share, see LICENSES.md. No part of Dummy 13 or of the lamp remix is in here,
+# so this folder alone is not a whole lamp. Keys: olivaw-makerkit/docs/print.md. `./print.sh` makes the files again.
+
+max_hours = 7
+status = "**Sliced, not printed yet.** Everything here is our own design; the figure, its armour and the lamp head are other people's and are not here ([LICENSES.md](../../LICENSES.md))."
+
+[steps]
+"1 try the fist" = "One fist and one short shaft. If the shaft slides through, print the rest."
+"2 CATHEDRAL" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"3 KITSUNE" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"4 RONIN" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"5 DRAKE" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"6 HALCYON" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"7 NAUTILUS" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"8 SOLFLOR" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"9 ANUBIS" = "The crown slips over the lamp head's PETG ring; it never goes on the bulb."
+"10 cord boxes" = "PETG only. The two test pieces first."
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "white PLA+"
+use = "show"
+step = "1 try the fist"
+supports = true
+note = "the first one is CATHEDRAL's left hand. Try the shaft in it before you print anything else here."
+
+[[part]]
+stl = "hands/accessories/aegis/shaft.stl"
+spool = "black PLA+"
+use = "show"
+step = "1 try the fist"
+turn = [90.0, 0.0, 180.0]
+note = "slides through the fist with a little force: two thin ribs in the hole are shaved to size."
+
+[[part]]
+stl = "armour/crowns/cathedral-crown.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "white PLA+"
+use = "show"
+step = "2 CATHEDRAL"
+supports = true
+
+[[part]]
+stl = "hands/accessories/hammer/shaft-low.stl"
+spool = "black PLA+"
+use = "show"
+step = "2 CATHEDRAL"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/hammer/shaft-high.stl"
+spool = "black PLA+"
+use = "show"
+step = "2 CATHEDRAL"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/hammer/joint.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/hammer/head.stl"
+spool = "red PETG"
+use = "show"
+step = "2 CATHEDRAL"
+turn = [180.0, 0.0, 180.0]
+supports = true
+
+[[part]]
+stl = "hands/accessories/hammer/pane0.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/hammer/pane1.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/hammer/spike.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/hammer/collar.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/hammer/foot.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/aegis/shield.stl"
+spool = "white PLA+"
+use = "show"
+step = "2 CATHEDRAL"
+supports = true
+
+[[part]]
+stl = "hands/accessories/aegis/rim.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "hands/accessories/aegis/rose.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "2 CATHEDRAL"
+
+[[part]]
+stl = "armour/crowns/kitsune-crown.stl"
+spool = "orange PLA+"
+use = "show"
+step = "3 KITSUNE"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "white PLA+"
+use = "show"
+step = "3 KITSUNE"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "white PLA+"
+use = "show"
+step = "3 KITSUNE"
+supports = true
+
+[[part]]
+stl = "hands/accessories/foxlight/shaft-low.stl"
+spool = "black PLA+"
+use = "show"
+step = "3 KITSUNE"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/foxlight/shaft-high.stl"
+spool = "black PLA+"
+use = "show"
+step = "3 KITSUNE"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/foxlight/joint.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "3 KITSUNE"
+
+[[part]]
+stl = "hands/accessories/foxlight/ring.stl"
+spool = "orange PLA+"
+use = "show"
+step = "3 KITSUNE"
+supports = true
+
+[[part]]
+stl = "hands/accessories/foxlight/flame.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "3 KITSUNE"
+supports = true
+
+[[part]]
+stl = "hands/accessories/foxlight/foot.stl"
+spool = "orange PLA+"
+use = "show"
+step = "3 KITSUNE"
+
+[[part]]
+stl = "armour/crowns/ronin-crown.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "4 RONIN"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "4 RONIN"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "4 RONIN"
+supports = true
+
+[[part]]
+stl = "hands/accessories/katana/shaft.stl"
+spool = "black PLA+"
+use = "show"
+step = "4 RONIN"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/katana/guard.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 RONIN"
+
+[[part]]
+stl = "hands/accessories/katana/blade.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "4 RONIN"
+supports = true
+
+[[part]]
+stl = "hands/accessories/katana/cap.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 RONIN"
+
+[[part]]
+stl = "armour/crowns/drake-crown.stl"
+spool = "white PLA+"
+use = "show"
+step = "5 DRAKE"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "5 DRAKE"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "5 DRAKE"
+supports = true
+
+[[part]]
+stl = "hands/accessories/frostglaive/shaft-low.stl"
+spool = "white PLA+"
+use = "show"
+step = "5 DRAKE"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/frostglaive/shaft-high.stl"
+spool = "white PLA+"
+use = "show"
+step = "5 DRAKE"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/frostglaive/joint.stl"
+spool = "white PLA+"
+use = "show"
+step = "5 DRAKE"
+
+[[part]]
+stl = "hands/accessories/frostglaive/blade.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "5 DRAKE"
+supports = true
+
+[[part]]
+stl = "hands/accessories/frostglaive/foot.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "5 DRAKE"
+
+[[part]]
+stl = "armour/crowns/halcyon-crown.stl"
+spool = "white PLA+"
+use = "show"
+step = "6 HALCYON"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "6 HALCYON"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "6 HALCYON"
+supports = true
+
+[[part]]
+stl = "hands/accessories/flag/shaft-low.stl"
+spool = "white PLA+"
+use = "show"
+step = "6 HALCYON"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/flag/shaft-high.stl"
+spool = "white PLA+"
+use = "show"
+step = "6 HALCYON"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/flag/joint.stl"
+spool = "white PLA+"
+use = "show"
+step = "6 HALCYON"
+
+[[part]]
+stl = "hands/accessories/flag/flag.stl"
+spool = "orange PLA+"
+use = "show"
+step = "6 HALCYON"
+supports = true
+
+[[part]]
+stl = "hands/accessories/flag/tip.stl"
+spool = "white PLA+"
+use = "show"
+step = "6 HALCYON"
+supports = true
+
+[[part]]
+stl = "hands/accessories/flag/foot.stl"
+spool = "orange PLA+"
+use = "show"
+step = "6 HALCYON"
+
+[[part]]
+stl = "armour/crowns/nautilus-crown.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "7 NAUTILUS"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "7 NAUTILUS"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "7 NAUTILUS"
+supports = true
+
+[[part]]
+stl = "hands/accessories/trident/shaft-low.stl"
+spool = "brown PLA"
+use = "show"
+step = "7 NAUTILUS"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/trident/shaft-high.stl"
+spool = "brown PLA"
+use = "show"
+step = "7 NAUTILUS"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/trident/joint.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "7 NAUTILUS"
+
+[[part]]
+stl = "hands/accessories/trident/trident.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "7 NAUTILUS"
+supports = true
+
+[[part]]
+stl = "hands/accessories/trident/foot.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "7 NAUTILUS"
+
+[[part]]
+stl = "armour/crowns/solflor-crown.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "8 SOLFLOR"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "8 SOLFLOR"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "8 SOLFLOR"
+supports = true
+
+[[part]]
+stl = "hands/accessories/sprout/shaft-low.stl"
+spool = "brown PLA"
+use = "show"
+step = "8 SOLFLOR"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/sprout/shaft-high.stl"
+spool = "brown PLA"
+use = "show"
+step = "8 SOLFLOR"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/sprout/joint.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "8 SOLFLOR"
+
+[[part]]
+stl = "hands/accessories/sprout/crook.stl"
+spool = "orange PLA+"
+use = "show"
+step = "8 SOLFLOR"
+supports = true
+
+[[part]]
+stl = "hands/accessories/sprout/bud.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "8 SOLFLOR"
+supports = true
+
+[[part]]
+stl = "hands/accessories/sprout/foot.stl"
+spool = "orange PLA+"
+use = "show"
+step = "8 SOLFLOR"
+
+[[part]]
+stl = "armour/crowns/anubis-crown.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "9 ANUBIS"
+supports = true
+
+[[part]]
+stl = "hands/hand-left-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "9 ANUBIS"
+supports = true
+
+[[part]]
+stl = "hands/hand-right-to-print.stl"
+spool = "black PLA+"
+use = "show"
+step = "9 ANUBIS"
+supports = true
+
+[[part]]
+stl = "hands/accessories/ankh/shaft-low.stl"
+spool = "black PLA+"
+use = "show"
+step = "9 ANUBIS"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/ankh/shaft-high.stl"
+spool = "black PLA+"
+use = "show"
+step = "9 ANUBIS"
+turn = [90.0, 0.0, 180.0]
+
+[[part]]
+stl = "hands/accessories/ankh/joint.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "9 ANUBIS"
+
+[[part]]
+stl = "hands/accessories/ankh/ankh.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "9 ANUBIS"
+supports = true
+
+[[part]]
+stl = "hands/accessories/ankh/sun.stl"
+spool = "ice blue Matte PLA"
+use = "show"
+step = "9 ANUBIS"
+
+[[part]]
+stl = "hands/accessories/ankh/foot.stl"
+spool = "yellow Matte PLA"
+use = "show"
+step = "9 ANUBIS"
+
+[[part]]
+stl = "cad/joint-box-peg-test.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+supports = true
+note = "push it into the figure's back first."
+
+[[part]]
+stl = "cad/switch-box-fit-gauge.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+note = "try the rocker in the three slots first: the dots say which SIZE to set in switch_box.py."
+
+[[part]]
+stl = "cad/joint-box-body.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+supports = true
+
+[[part]]
+stl = "cad/joint-box-lid.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+supports = true
+
+[[part]]
+stl = "cad/switch-box-body.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+supports = true
+optional = true
+note = "only for the route with the separate rocker. Neither box is certified. Meter first, wall second."
+
+[[part]]
+stl = "cad/switch-box-lid.stl"
+spool = "black PETG"
+use = "strong"
+step = "10 cord boxes"
+supports = true
+optional = true
