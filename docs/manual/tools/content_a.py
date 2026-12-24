@@ -12,7 +12,7 @@ CATALOG = {k: (label, "part-" + k) for k, label in {
 
 BLOCKS = [
     ("h", "Read this first"),
-    ("warn", "**One lamp has been built from these parts, and it lights.** Its meter readings and its temperature are not written down yet, and one lamp proves little. Wall voltage can kill and can "
+    ("warn", "**One lamp has been built, with the bought lamp cord (the second route), and it lights. The main route, laptop cord and rocker box, has not been built yet.** The lamp's meter readings and its temperature are not written down yet, and one lamp proves little. Wall voltage can kill and can "
              "start a fire. This guide lowers the risk; it does not remove it. If a check fails, or a step is not clear, stop and ask an electrician."),
     ("p", "The electrical part is short: one laptop power cord with its end cut off, one red rocker switch in a small box in the cord, one ceramic socket. That makes **four soldered joints**, each under two shrink tubes: two at the switch, two at the lamp. You prove every connection with a multimeter "
           "**before** the plug goes near the wall. A short circuit shows up on the meter as a beep, with no bang."),
@@ -25,7 +25,7 @@ BLOCKS = [
         ["6. No metal is added: no screws, no metal base, no metal ties", "Metal that a fault can touch would need the earth wire connected"],
         ["7. Meter first, wall second", "Every test in chapters E and F passes before chapter G"],
     ]),
-    ("img", "map", 0.47),
+    ("img", "map", 0.43),
     ("p", "**Coloured** parts are the ones you add in that step, **pale** parts are already there, and a blue arrow shows the way a part goes on. "
           "Left and right are the figure's own. Black frame and red armour are our choice of colours."),
 

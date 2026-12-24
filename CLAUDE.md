@@ -1,6 +1,6 @@
 # Dummy 13 Lamp
 
-A desk lamp guide for a reader who has never wired mains. **One lamp is built and lights (owner, 23 December 2026); no meter reading or
+A desk lamp guide for a reader who has never wired mains. **One lamp is built and lights (owner, 23 December 2026) on the second route, the MercadoLibre cord; the PC003 and rocker route is not built; no meter reading or
 temperature is recorded yet, and the armour kits are designed, not printed.** Keep that true: replace `[measure]` marks with measurements, one at a time.
 
 - **Electrical text is the product.** Every rating or rule has a source in `docs/sources.md`. Never invent one. Never write "safe" as a

@@ -5,7 +5,7 @@
 
 # Dummy 13 Lamp
 
-**Status: one lamp is built and lights. Its meter readings and its temperature are not recorded yet. The six armour kits are designed, not printed.**
+**Status: one lamp is built and lights, on the second route: the bought lamp cord with its own switch. The main route, laptop cord and rocker box, has not been built. The lamp's meter readings and its temperature are not recorded yet. The six armour kits are designed, not printed.**
 
 A desk lamp: a poseable Dummy 13 figure, printed at 250 %, with a GU10 LED spotlight for a head. This repository is the
 build guide for somebody who prints well and has never wired anything to the wall, plus parts of our own: a small box

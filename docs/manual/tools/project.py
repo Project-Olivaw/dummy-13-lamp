@@ -4,7 +4,7 @@ SUBTITLE = "A poseable printed figure that holds a GU10 LED spotlight, wired by 
 SUMMARY = ("A desk lamp made of a Dummy 13 figure at 250 %, a GU10 spotlight head, a printed box for the two joints at the lamp, and a printed box in the cord for a red rocker switch. "
            "Written for a maker who prints well and has never wired anything to the wall. "
            "57 printed pieces from the plates used here, 4 of ours, and one laptop power cord with its end cut off. "
-           "One lamp has been built and lights. Its meter readings, its temperature after an hour and its long-term behaviour are not recorded yet. Every picture is a drawing, not a photograph. "
+           "One lamp has been built and lights, with the bought lamp cord; the laptop cord and rocker box have not been built. Its meter readings, its temperature after an hour and its long-term behaviour are not recorded yet. Every picture is a drawing, not a photograph. "
            "Six optional armour kits change its look: they are designed, and none has been printed yet.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
@@ -23,7 +23,7 @@ LINKS = [
 ]
 FACTS = [("Printed", "figure at 250 %, lamp head, our joint box and our switch box (2 pieces each)"),
          ("Light", "one 7 W GU10 LED at 120 V, 60 Hz: about 0.06 A"),
-         ("Status", "One lamp built and lit, not measured. Armour kits not printed yet")]
+         ("Status", "One lamp lit, second route, not measured. Kits not printed")]
 
 CONTENT_MODULES = ["content_a", "content_b", "content_c", "content_d", "content_e"]
 SHOT_MODULES = []                             # the pictures come from ../pictures.sh, not from the kit's renderer
