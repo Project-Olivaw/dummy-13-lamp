@@ -182,6 +182,27 @@
    "img": "d5"
   },
   {
+   "id": "D6",
+   "title": "Which cut-out fits the rocker?",
+   "tag": "",
+   "need": [
+    "1 x switch-fit gauge",
+    "1 x red rocker, KCD11-101"
+   ],
+   "img": "s1"
+  },
+  {
+   "id": "D7",
+   "title": "Switch box, dry",
+   "tag": "",
+   "need": [
+    "1 x switch box",
+    "1 x switch box lid",
+    "1 x red rocker, KCD11-101"
+   ],
+   "img": "s2"
+  },
+  {
    "id": "E1",
    "title": "Check the meter",
    "tag": "nothing plugged in",
@@ -214,6 +235,52 @@
     "1 x laptop cord, end cut off"
    ],
    "img": "t-meter"
+  },
+  {
+   "id": "E5",
+   "title": "Open the jacket, cut LIVE",
+   "tag": "plug in its bag",
+   "need": [
+    "1 x laptop cord, end cut off"
+   ],
+   "img": "part-cord"
+  },
+  {
+   "id": "E6",
+   "title": "Rocker: test it, practise on a spare",
+   "tag": "nothing plugged in",
+   "need": [
+    "2 x red rocker, KCD11-101",
+    "4 x adhesive-lined shrink tube"
+   ],
+   "img": "s5"
+  },
+  {
+   "id": "E7",
+   "title": "Prove the switch with the meter",
+   "tag": "plug in your hand",
+   "need": [],
+   "img": "t-meter"
+  },
+  {
+   "id": "E8",
+   "title": "Lay the wiring in the switch box",
+   "tag": "plug in its bag, all cold",
+   "need": [
+    "1 x switch box",
+    "2 x nylon cable tie"
+   ],
+   "img": "s3"
+  },
+  {
+   "id": "E9",
+   "title": "Close it, pull it, test it again",
+   "tag": "nothing plugged in",
+   "need": [
+    "1 x switch box lid",
+    "2 x nylon cable tie"
+   ],
+   "img": "s4"
   },
   {
    "id": "F1",
@@ -300,7 +367,7 @@
   {
    "id": "G1",
    "title": "Set the table",
-   "tag": "strip switched off",
+   "tag": "rocker OFF, strip off",
    "need": [],
    "img": "t-power"
   },
@@ -363,6 +430,7 @@
   "part-farm",
   "part-farm-f",
   "part-foot",
+  "part-gauge",
   "part-hand",
   "part-headneck",
   "part-hipbar",
@@ -374,10 +442,13 @@
   "part-neck",
   "part-neck-f",
   "part-ring",
+  "part-rocker",
+  "part-sbox",
   "part-shcap",
   "part-shin",
   "part-shin-f",
   "part-sleeve",
+  "part-slid",
   "part-socket",
   "part-swivel",
   "part-thigh",
@@ -392,11 +463,19 @@
   "part-waist-f",
   "plug",
   "routes",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
   "splice",
   "stagger",
   "t-cord",
   "t-lamp",
   "t-meter",
-  "t-power"
+  "t-power",
+  "tab",
+  "window"
  ]
 }

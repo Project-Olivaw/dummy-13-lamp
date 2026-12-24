@@ -10,7 +10,7 @@ to record. The spoken lines are a plan: if the build goes differently, change th
 
 **"Will it go boom?"** The viewer sees a little figure light up a desk, and hears the fear most
 people have about wiring. Then they see that a lamp is one loop, that a short circuit can be found
-with a meter while the plug lies on the table, and that the whole job is two joints. At the end they
+with a meter while the plug lies on the table, and that the whole job is four joints. At the end they
 can build it, or know exactly at which point to call an electrician.
 
 - **Voice:** short lines in English, one idea each. Lines are in `SHOTLIST.md`.
@@ -23,13 +23,13 @@ can build it, or know exactly at which point to call an electrician.
 | When | Segment | The viewer must understand |
 | --- | --- | --- |
 | 0:00 | Hook, title, warning | it is charming, and it is wall voltage |
-| 0:25 | One loop (drawn) | live out, neutral back; strip off for dark, plug out for hands; a short is a beep |
-| 0:49 | What you need | a cut laptop cord; the switch is on the strip; whose designs these are |
+| 0:25 | One loop (drawn) | live out, neutral back; the rocker cuts the live wire; rocker off for dark, plug out for hands; a short is a beep |
+| 0:49 | What you need | a cut laptop cord and a red rocker, or a bought cord with fewer joints; whose designs these are |
 | then | Torso, Legs, Arms | a figure of ball joints, no screws |
-| then | Lamp parts | one hole opened; the box that holds both joints |
-| then | Test the cord | round pin down, live is left; end cut off, plug in a bag; three wires named by the meter |
+| then | Lamp parts | one hole opened; the two printed boxes; the gauge that finds the rocker's size |
+| then | Cord and switch | round pin down, live is left; three wires named by the meter; only live is cut; the meter proves it, on and off |
 | then | Wiring | tubes first, wrap, solder, test, two tubes, earth capped, ties on both sides, six tests |
-| then | First power | power strip, nobody touches it, then one hour with a thermometer |
+| then | First power | rocker off, strip off, nobody touches it, then one hour with a thermometer |
 | end | What went wrong, poses, end card | honest failure; LED only |
 
 ## Filming notes

@@ -1,7 +1,7 @@
 /**
  * The explainer, drawn in code. 24 s in three parts:
  *   0 to 8    the loop: out by the live wire, through switch and lamp, back by the neutral
- *   8 to 16   the switch is on the power strip, and why the plug still comes out
+ *   8 to 16   the rocker cuts the live wire, and why the plug still comes out
  *   16 to 24  a short circuit, and the meter that finds it with the plug out
  */
 import React from "react";
@@ -35,7 +35,7 @@ const Circuit: React.FC<{ t: number; on: boolean; short: boolean; plugged: boole
       <rect x={X.sw - 110} y={Y.live - 110} width={220} height={160} rx={24} fill={C.paper} stroke={C.ink} strokeWidth={8} />
       <path d={`M ${X.sw - 60} ${Y.live} L ${X.sw + 60} ${on ? Y.live : Y.live - 70}`} {...LINE} strokeWidth={16} stroke={C.orange} />
       <circle cx={X.sw - 60} cy={Y.live} r={14} fill={C.ink} /><circle cx={X.sw + 60} cy={Y.live} r={14} fill={C.ink} />
-      <Label x={X.sw} y={Y.live - 135} text={on ? "strip on" : "strip off"} color={C.orangeInk} />
+      <Label x={X.sw} y={Y.live - 135} text={on ? "rocker on" : "rocker off"} color={C.orangeInk} />
       {/* joint box */}
       <rect x={X.box - 100} y={440} width={200} height={440} rx={24} fill={C.tint} stroke={C.orange} strokeWidth={8} />
       <path d={`M ${X.box - 100} ${Y.live} L ${X.box + 100} ${Y.live}`} {...LINE} stroke={C.ink} />
@@ -63,7 +63,7 @@ const Circuit: React.FC<{ t: number; on: boolean; short: boolean; plugged: boole
 
 const PARTS: [from: number, to: number, top: string, sub: string][] = [
   [0.2, 8, "One loop, 0.06 amps", "Out by the live wire, through the switch and the lamp, back by the neutral."],
-  [8.1, 16, "Strip off for dark, plug out for hands", "This cord has no switch, and a strip may cut only one of the two wires."],
+  [8.1, 16, "Rocker off for dark, plug out for hands", "The rocker cuts one wire only. Up to the switch, the cord stays live."],
   [16.1, 24.5, "A short is a beep, not a bang", "Plug out of the wall. If the meter beeps from blade to blade, do not plug it in."],
 ];
 
