@@ -11,7 +11,7 @@ WORK="$(mktemp -d)"                 # a fresh folder each run; the system clears
 export LAMP_PARTS="${LAMP_PARTS:-$WORK/parts}" LAMP_RAW="$WORK/raw"
 mkdir -p "$LAMP_RAW" img
 [[ -f "$LAMP_PARTS/HD.stl" ]] || uv run -q --with trimesh,numpy,scipy,networkx python -I tools/lamp_parts.py "$LAMP_PLATES" "$LAMP_PARTS"
-for s in tools/lamp_shots_a.py tools/lamp_shots_b.py; do
+for s in tools/lamp_shots_a.py tools/lamp_shots_b.py tools/lamp_shots_c.py; do
   "$BLENDER" -b --python-exit-code 1 -P "$s" -- "$@" >"$WORK/log" 2>&1 || { grep -E "Error|File \"" "$WORK/log" >&2; exit 1; }
 done
 [[ $# -gt 0 ]] || uv run -q --with matplotlib,numpy python tools/lamp_diagrams.py img

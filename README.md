@@ -8,8 +8,8 @@
 **Status: designed. Nothing has been wired, powered or tested yet.**
 
 A desk lamp: a poseable Dummy 13 figure, printed at 250 %, with a GU10 LED spotlight for a head. This repository is the
-build guide for somebody who prints well and has never wired anything to the wall, plus one part of our own: a small box
-on the figure's back that holds the two mains joints.
+build guide for somebody who prints well and has never wired anything to the wall, plus two parts of our own: a small box
+on the figure's back for the two joints at the lamp, and a small box in the cord for the switch.
 
 ![The lamp, as modelled](docs/manual/img/hero.png)
 
@@ -22,13 +22,14 @@ on the figure's back that holds the two mains joints.
 
 ## The wiring in four lines
 
-1. Buy a **laptop power cord with a three-pin plug**, cut its other end off, and name the wires with a multimeter.
-2. Make **two soldered joints**: wrapped, soldered, each under **two adhesive-lined shrink tubes marked 600 V**. Cap the earth wire.
-3. Lay them in the closed box, one in each channel, with cord and leads tied down on each side.
-4. Prove with the meter that there is no short **before** the plug goes near the wall.
+1. Cut the other end off a **laptop power cord with a three-pin plug**, and name its wires with a multimeter.
+2. Open the jacket for a short way, cut **only the live wire**, and solder it to a **small red rocker**. It lies in a printed box in the cord.
+3. Make **two soldered joints** to the lamp socket, laid in the box on the figure's back. Cap the earth wire.
+4. Prove with the meter, rocker ON and OFF, that there is no short and that the switch cuts the live wire, **before** the plug goes near the wall.
 
-The cord has no switch: the light is switched at a power strip, and the **plug comes out** before anybody touches the lamp.
-A ready-made lamp cord with a switch, or lever connectors in place of solder, also work: the guide has both.
+That is four soldered joints, each under **two adhesive-lined shrink tubes marked 600 V**, with the cord tied down on both sides.
+The **plug comes out** before anybody touches bulb or pose. A bought lamp cord with a factory switch needs only two joints, and works
+if one of its blades is wider than the other. Our two boxes are not certified products.
 
 The lamp draws 7 W / 120 V = 0.06 A, so no part is near its current limit. What matters is no short, nothing live to
 touch, and a cool head.
@@ -40,24 +41,27 @@ and ask an electrician.
 
 | Owned | To buy |
 | --- | --- |
-| figure, armour and lamp prints | laptop power cord, three-pin plug to C5 |
-| GU10 ceramic sockets with leads | 15 cm of 6 mm insulating sleeve |
-| GU10 LED bulbs, 7 W | 6 nylon cable ties |
-| PETG, soldering iron, solder (must be rosin-core) | hot-air gun, if not owned |
-| 5:1 adhesive-lined shrink tube kit (must be marked 600 V) | power strip with a switch, three-hole outlets, if not owned |
-| | multimeter that beeps, if not owned |
-| | to print: our joint box, and a **second hand** (the plate has only one) |
+| figure, armour and lamp prints | 15 cm of 6 mm insulating sleeve |
+| laptop power cord PC003, and a lamp cord with a switch | 8 nylon cable ties |
+| 5 rockers KCD11-101 | hot-air gun, if not owned |
+| GU10 ceramic sockets with leads | multimeter that beeps, if not owned |
+| GU10 LED bulbs, 7 W | |
+| PETG, soldering iron, solder (must be rosin-core) | |
+| 5:1 adhesive-lined shrink tube kit (must be marked 600 V) | |
+| | to print: joint box, switch box, and a **second hand** (the plate has only one) |
 
 ## Still unknown
 
 - **How hot the head gets.** The bulb sits in a nearly closed PETG cup. The guide has a one-hour check with stop limits.
-- Whether the joint box fits: it has never been printed. Print the peg test first.
+- Whether the two boxes fit: they have never been printed. Print the peg test and the switch-fit gauge first.
+- The rocker's real rim, cut-out and tabs: the listing gives only its front and depth.
 - Whether the shrink tube kit is rated 600 V, and what is inside the cord that arrives: copper, wire size, round or flat.
 
 ## Rebuild
 
 ```sh
 uv run --python 3.12 --with cadquery python hardware/cad/joint_box.py      # the joint box
+uv run --python 3.12 --with cadquery python hardware/cad/switch_box.py     # the switch box and its gauge
 cd docs/manual
 LAMP_PLATES="/folder/with/your/plate/files" ./pictures.sh                  # pictures: Blender and uv
 LATEX_IMAGE=cv-latex-es ./build.sh docs                                    # PDF and web page: Docker

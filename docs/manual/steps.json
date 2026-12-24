@@ -199,6 +199,29 @@
   "text": "Press the box's peg into the square hole. Try it empty. It should hold when you lift the figure by the box. If it does not, one long cable tie round box and chest holds it. Take it off again."
  },
  {
+  "id": "D6",
+  "title": "Which cut-out fits the rocker?",
+  "tag": "",
+  "need": [
+   "1 x switch-fit gauge",
+   "1 x red rocker, KCD11-101"
+  ],
+  "img": "s1",
+  "text": "Drop the rocker into each slot, from above. The right one: it goes in without force, does not rattle, and the red part still clicks both ways. Count its dots. Two dots is what the box is drawn for. Another number, or a rim that does not enter the groove: change SIZE or RIM_T in switch_box.py before you print the box."
+ },
+ {
+  "id": "D7",
+  "title": "Switch box, dry",
+  "tag": "",
+  "need": [
+   "1 x switch box",
+   "1 x switch box lid",
+   "1 x red rocker, KCD11-101"
+  ],
+  "img": "s2",
+  "text": "Rocker in, lid on. The lid sits flat, and its tongue holds the rocker's rim: push it, pull it, wiggle it. It must not come in, come out or rock loose. The 3D model leaves 0.2 mm of play. Then take it apart: the box comes back when the hot work is over."
+ },
+ {
   "id": "E1",
   "title": "Check the meter",
   "tag": "nothing plugged in",
@@ -224,7 +247,7 @@
    "1 x laptop cord, end cut off"
   ],
   "img": "cut",
-  "text": "Tie a bag over the plug. Cut the cloverleaf end off, close to it. Cut its stump flush and throw it away. **From now on this is a cord with bare ends: plugged in, it can kill.**"
+  "text": "Tie a bag over the plug. Cut the cloverleaf end off with **15 cm of cord on it**: that piece is for practice, then throw it away. **From now on this is a cord with bare ends: plugged in, it can kill.**"
  },
  {
   "id": "E4",
@@ -235,6 +258,57 @@
   ],
   "img": "t-meter",
   "text": "Take the bag off for the test. Do the six tests in the picture below, in this order. Write **LIVE**, **NEUTRAL** and **EARTH** on flags of tape as each wire beeps. Then put the bag back on."
+ },
+ {
+  "id": "E5",
+  "title": "Open the jacket, cut LIVE",
+  "tag": "plug in its bag",
+  "need": [
+   "1 x laptop cord, end cut off"
+  ],
+  "img": "part-cord",
+  "text": "Measure **45 cm** from the cut end and mark 85 mm of jacket from there towards the plug. Score a light ring at both marks and bend: the jacket snaps. Then one light line along the **flat** side, bend it open and peel it off. Inspect. Only then cut the wire with the colour you flagged LIVE, **in the middle**."
+ },
+ {
+  "id": "E6",
+  "title": "Rocker: test it, practise on a spare",
+  "tag": "nothing plugged in",
+  "need": [
+   "2 x red rocker, KCD11-101",
+   "4 x adhesive-lined shrink tube"
+  ],
+  "img": "s5",
+  "text": "Meter on both tabs: beep in one position, silent in the other. Mark the beep side ON. Now solder a **spare** rocker to the practice piece, tubes and all. Click it, pull it, meter it, try it in the gauge. Good? Do the real one."
+ },
+ {
+  "id": "E7",
+  "title": "Prove the switch with the meter",
+  "tag": "plug in your hand",
+  "need": [],
+  "img": "t-meter",
+  "text": "Bag off, for the test only. Do every line of the table below, each one with the rocker ON and with it OFF. One wrong answer: stop, cut the joint out, start again at E6."
+ },
+ {
+  "id": "E8",
+  "title": "Lay the wiring in the switch box",
+  "tag": "plug in its bag, all cold",
+  "need": [
+   "1 x switch box",
+   "2 x nylon cable tie"
+  ],
+  "img": "s3",
+  "text": "Turn the cord so that LIVE lies on the rocker's side. Rocker into its slot, cord into the two end slots, **one tab on each side of the rib**. Neutral and earth go behind the cross rib, in a loose loop. Then one nylon tie at each end, round the **jacket** and the bar under it."
+ },
+ {
+  "id": "E9",
+  "title": "Close it, pull it, test it again",
+  "tag": "nothing plugged in",
+  "need": [
+   "1 x switch box lid",
+   "2 x nylon cable tie"
+  ],
+  "img": "s4",
+  "text": "No wire on the edge of the box. Lid on: tongue into the rocker's slot. One nylon tie in each groove. Pull the cord on both sides, about as hard as lifting a full one-litre bottle. Push and pull the rocker. Then the whole table of E7 again. Bag back on."
  },
  {
   "id": "F1",
@@ -274,7 +348,7 @@
   "tag": "unplugged",
   "need": [],
   "img": "t-meter",
-  "text": "**Look:** solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. **Pull:** firmly, by hand. Nothing moves. **Meter:** left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered."
+  "text": "**Look:** solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. **Pull:** firmly, by hand. Nothing moves. **Meter, rocker ON:** left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered."
  },
  {
   "id": "F5",
@@ -292,7 +366,7 @@
   "tag": "unplugged, bulb out",
   "need": [],
   "img": "part-socket",
-  "text": "Six tests, in the picture below. Touch the contacts **inside** the socket's holes. Do the last one on both contacts. Any other result: cut out the joint and start again at F2."
+  "text": "The tests in the picture below, **with the rocker ON and OFF**. Touch the contacts **inside** the socket's holes. Do the last one on both contacts. Any other result: cut out the joint and start again at F2."
  },
  {
   "id": "F7",
@@ -314,7 +388,7 @@
    "2 x nylon cable tie"
   ],
   "img": "e4",
-  "text": "Tuck the wires in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle, then the sleeve, more gently: nothing may slide. Do the six tests of F6 again."
+  "text": "Tuck the wires in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle, then the sleeve, more gently: nothing may slide. Do all the tests of F6 again."
  },
  {
   "id": "F9",
@@ -325,15 +399,15 @@
    "1 x GU10 LED, 7 W"
   ],
   "img": "e5",
-  "text": "Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade: it must **not** beep."
+  "text": "Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade, rocker ON and OFF: it must **not** beep."
  },
  {
   "id": "G1",
   "title": "Set the table",
-  "tag": "strip switched off",
+  "tag": "rocker OFF, strip off",
   "need": [],
   "img": "t-power",
-  "text": "Lamp on a bare, hard table, with no paper, curtain or bedding near. Power strip switched **off**, plugged into a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Take the bag off the plug and plug the lamp into the strip. Dry hands, dry floor."
+  "text": "Lamp on a bare, hard table, with no paper, curtain or bedding near. **Rocker OFF first.** If you have a power strip with a switch, use it this once: switched off, in a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Take the bag off and plug the lamp in. Dry hands, dry floor."
  },
  {
   "id": "G2",
@@ -341,7 +415,7 @@
   "tag": "nobody touches the lamp",
   "need": [],
   "img": "hero",
-  "text": "Stand back and switch on **at the strip**. The lamp lights: look, listen and smell for ten seconds. Then switch off at the strip, unplug, and feel the box and the cord. They must be as cool as the room."
+  "text": "Strip on, rocker still OFF: for ten seconds **nothing** may happen. Strip off, **plug out**, rocker ON, plug in. Stand back and switch on at the strip: the lamp lights. Look, listen and smell for ten seconds. Strip off, plug out, and feel both boxes and the cord. They must be as cool as the room."
  },
  {
   "id": "G3",
@@ -349,6 +423,6 @@
   "tag": "",
   "need": [],
   "img": "part-housing",
-  "text": "Light on, pointing down as it will be used. After 10, 30 and 60 minutes: strip off, unplug, and measure the red shell near the ring and near the top. An infrared or kitchen probe thermometer works. Without one: if you cannot keep a finger on it for five seconds, it is too hot."
+  "text": "Light on, pointing down as it will be used. After 10, 30 and 60 minutes: rocker off, unplug, feel the switch box, and measure the red shell near the ring and near the top. An infrared or kitchen probe thermometer works. Without one: if you cannot keep a finger on it for five seconds, it is too hot."
  }
 ]

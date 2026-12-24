@@ -38,10 +38,20 @@ Looked up on 23 December 2026. "Extract" means the page itself refused us (error
 - Bulb, 7 W 120 V: [Lowe's listing](https://www.lowes.com/pd/-/5013366269), extract. The maker's page gave error 429. No statement about enclosed fixtures was found.
 - Socket, 250 V 300 W, 0.75 mm2, 150 mm: [reseller listing](https://www.desertcart.sg/products/769303939-dicuno-gu10-ceramic-socket-lamp-holder-6-inch-long-wire.md), extract.
 - WAGO 221-412, 450 V 32 A, 0.14 to 4 mm2 fine-stranded, strip 11 mm, 85 C: [WAGO](https://wago.com/gb/installation-terminal-blocks-and-connectors/compact-splicing-connector/p/221-412). Outside size not verified: [measure].
-- Rocker KCD11-101: [Bigtronica](https://bigtronica.com/interruptores/suiches/balancin/suiche-balancin-mini-2pos-2pin-3a-rojo-5053212000202.html)
+- Lamp cord MCOU3795680135: [MercadoLibre](https://www.mercadolibre.com.co/cable-con-interruptor-para-bombillo-o-lampara-110-220-negro/up/MCOU3795680135). 1.5 m, two-blade plug, closed inline switch, "110-220v", brand "A1". No current, wire size or copper stated, and the photos do not show whether one blade is wider.
+- Rocker KCD11-101, 3 A 250 V, 6 A 125 V, front 15 x 10.5 mm, depth 10 mm: [Bigtronica](https://bigtronica.com/interruptores/suiches/balancin/suiche-balancin-mini-2pos-2pin-3a-rojo-5053212000202.html)
 - Inline switch 189445: [Homecenter](https://www.homecenter.com.co/homecenter-co/product/189445/)
 - Sleeve class 600 V, 200 C: [Synflex](https://www.synflex.com/en/system-seiten/product-1/glasfaserschlauch-hgs-sv6h-ul-1015), [Varglas](https://professionalplastics.com/VarglasSiliconeRubberSleevingGradeH200C)
 - The two MercadoLibre cords: listing title, price and rating only, passed on from a separate search.
+
+## The switch box
+
+- Sizes of the rocker beyond front and depth: no maker's drawing found. Other shops disagree about the cut-out for a KCD11 (14 x 8.5 mm, 14.25 x 8.25 mm, 12 x 8 mm; extracts). That is why there is a gauge with 13.3 x 8.3, 13.7 x 8.7 and 14.2 x 9.0 mm.
+- Hand soldering of switches: 30 W iron at most, 345 C, 2 to 3 seconds: [E-Switch](https://www.e-switch.com/wp-content/uploads/2025/05/Soldering_Guidelines-1.pdf). Another maker writes that quick-connect tabs are not meant for hand soldering at all (Wuerth Elektronik, rocker switch precautions; extract). This rocker's maker says nothing we could find. Hence: practise on a spare, and pull the tab after soldering.
+- Switch in the live wire: the reason is our own explanation, that the socket is then dead when the switch is off. It holds only if the outlet itself is wired the right way round.
+- NEC 400.13 asks for flexible cord in continuous lengths without splice or tap; we read this in articles about the code, not in the code. Factory inline cord switches are sold and certified as products. **We found no text that settles a home-made switch box in a cord.** Ours is not certified, and an inspector may well refuse it.
+- Jacket window of 85 mm, 22 mm tubes, 45 cm from the lamp end, 10 mm of tube past the metal, two layers: our own choices.
+- Clearances, from the 3D files with the assumed rocker, not measured on prints: 0.2 mm of play in each direction; a straight 0.6 mm wire finds no way in with the lid on; 6.4 mm of room for the tubes on each tab, beside a 1.2 mm rib.
 
 ## Heat
 

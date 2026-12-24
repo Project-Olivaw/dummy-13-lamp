@@ -18,10 +18,13 @@ RED, BLACK, PALE = (0.73, 0.02, 0.025), (0.022, 0.022, 0.026), (0.62, 0.62, 0.62
 CERAMIC, BULB, GLASS = (0.86, 0.85, 0.82), (0.75, 0.76, 0.78), (1.0, 0.93, 0.75)
 CORD, LIVE, NEUTRAL, SLEEVE = (0.03, 0.03, 0.035), (0.03, 0.03, 0.035), (0.8, 0.8, 0.78), (0.95, 0.17, 0.02)
 CLEAR, ORANGE, TIE, METAL = (0.75, 0.85, 0.9), (0.95, 0.17, 0.02), (0.85, 0.75, 0.1), (0.75, 0.6, 0.25)
-OWN = {"BOX": "joint-box-body", "LID": "joint-box-lid", "PEG": "joint-box-peg-test"}
+OWN = {"BOX": "joint-box-body", "LID": "joint-box-lid", "PEG": "joint-box-peg-test",
+       "SB": "switch-box-body", "SL": "switch-box-lid", "SG": "switch-box-fit-gauge"}
 
 
 def default_color(n):
+    if n in ("SB", "SL", "SG"):
+        return (0.07, 0.07, 0.08)
     if n in OWN or n in ("HD", "BP"):
         return RED
     return RED if n[0] == "A" else BLACK

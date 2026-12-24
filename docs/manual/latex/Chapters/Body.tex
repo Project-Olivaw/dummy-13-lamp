@@ -3,18 +3,18 @@
 
 \begin{aviso}\textbf{Nothing in this guide has been wired, powered or tested yet.} It is a design with its sources. Wall voltage can kill and can start a fire. This guide lowers the risk; it does not remove it. If a check fails, or a step is not clear, stop and ask an electrician.\end{aviso}
 
-The electrical part is short: one laptop power cord with its end cut off, one ceramic socket, \textbf{two soldered joints}, each under two shrink tubes. You prove every connection with a multimeter \textbf{before} the plug goes near the wall. A short circuit shows up on the meter as a beep, with no bang.
+The electrical part is short: one laptop power cord with its end cut off, one red rocker switch in a small box in the cord, one ceramic socket. That makes \textbf{four soldered joints}, each under two shrink tubes: two at the switch, two at the lamp. You prove every connection with a multimeter \textbf{before} the plug goes near the wall. A short circuit shows up on the meter as a beep, with no bang.
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{Rule} & \thd{Why} \\ \midrule
-1. The plug is in your own hand, or in sight on the table, during all work & This cord has no switch: plugged in means live, up to the socket \\
+1. The plug is in your own hand, or in sight on the table, during all work & Plugged in means live: up to the switch when it is off, up to the socket when it is on \\
 2. LED only, 7 W or less. Never a halogen & A halogen GU10 of 35 or 50 W would soften the printed head \\
-3. Every joint is wrapped, soldered, under two shrink tubes, and inside the closed box & No tape, no twist without solder, no copper in sight \\
-4. The power strip switches the light. To touch the lamp, \textbf{pull the plug} & A strip's switch may cut only one wire, and outlets do get wired backwards \\
-5. Cord and leads are tied down on both sides of the joints & A pull on the cord must not reach a joint \\
+3. Every joint is wrapped, soldered, under two shrink tubes, and inside a closed box & No tape, no twist without solder, no copper in sight \\
+4. The red rocker switches the light. To touch bulb, pose or boxes, \textbf{pull the plug} & The rocker cuts one wire only, and if an outlet is wired backwards that is the wrong one: then the lamp stays live with the light off \\
+5. Cord and leads are tied down on both sides of every joint & A pull on the cord must not reach a joint or a switch tab \\
 6. No metal is added: no screws, no metal base, no metal ties & Metal that a fault can touch would need the earth wire connected \\
-7. Meter first, wall second & Every test in chapter F passes before chapter G \\
+7. Meter first, wall second & Every test in chapters E and F passes before chapter G \\
 \bottomrule
 \end{tabularx}}
 
@@ -26,7 +26,7 @@ The electrical part is short: one laptop power cord with its end cut off, one ce
 
 \begin{center}\includegraphics[width=0.96\linewidth]{circuit}\end{center}
 
-Current leaves by the live wire, passes the power strip's switch and the lamp, and returns by the neutral. A 7 W lamp at 120 V draws 7 / 120 = \textbf{0.06 A} (call it 0.1 A, because LED supplies draw a little more than their watts suggest). The lowest-rated part, the cord, is listed for 2.5 A. So the wire will not overheat from the lamp's own current: the dangers are a \textbf{short circuit}, a \textbf{touchable live part} and a \textbf{hot head}.
+Current leaves by the live wire, passes the rocker and the lamp, and returns by the neutral. Neutral and earth run through the switch box without a cut. A 7 W lamp at 120 V draws 7 / 120 = \textbf{0.06 A} (call it 0.1 A, because LED supplies draw a little more than their watts suggest). The lowest-rated part, the cord, is listed for 2.5 A. So the wire will not overheat from the lamp's own current: the dangers are a \textbf{short circuit}, a \textbf{touchable live part} and a \textbf{hot head}.
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
@@ -35,6 +35,7 @@ Wall supply in Colombia & 120 V, 60 Hz, outlets type A and B & NTC 1340 levels a
 DEWENWILS bulb & 7 W, 120 V, 500 lm & shop listings [2]; read the box \\
 DiCUNO socket & 250 V, 300 W; silicone leads 0.75 mm2, 150 mm & shop listings [3] \\
 Laptop cord PC003 & 2.5 A, 250 V, 1.5 m, three-pin plug; wire size not stated & Homecenter page [4]; check in E2 \\
+Rocker KCD11-101 & 3 A at 250 V, 6 A at 125 V: about 50 times what the lamp needs & Bigtronica page [10] \\
 Shrink tube, adhesive-lined & \textbf{your kit: look for 600 V}. Similar tubes: 600 V, 125 C & maker data sheets [5]; check in F2 \\
 \bottomrule
 \end{tabularx}}
@@ -47,40 +48,51 @@ The numbers in square brackets are listed on the last page. \textbf{[measure]} m
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
-\thd{} & \thd{Main: cut laptop cord} & \thd{Other way: ready-made lamp cord} \\ \midrule
-Plug & two blades and a round earth pin: fits one way & two blades: only good if \textbf{one is wider} \\
-Switch & none on the cord: use the strip's & on the cord, closed at the factory \\
-Wires & three; earth is capped and not used & two \\
-Joints you make & 2, soldered & 2, soldered \\
-Choose it if & you have a three-hole outlet and a power strip & you want the switch in your hand \\
+\thd{You own both cords} & \thd{Main: laptop cord and red rocker} & \thd{Second: the MercadoLibre lamp cord} \\ \midrule
+Plug & two blades and a round earth pin: fits one way & two blades: only good if \textbf{one is wider}. The photos do not show it: look \\
+Switch & your rocker, in our printed box & on the cord, closed at the factory \\
+Joints you make & \textbf{4}, soldered & \textbf{2}, soldered \\
+Rating & cord 2.5 A, rocker 3 A & not stated: no current, wire size or copper in the listing \\
+Choose it if & you have a three-hole outlet and patience for the switch box & you want the least work, and it passes the table after F9 \\
 \bottomrule
 \end{tabularx}}
 
-\textbf{The honest drawback of the laptop cord} is that switch. You reach for the power strip each time, and while the strip is on, the cord and socket are live. So the rule is simple: strip off for dark, \textbf{plug out for hands}. A new bulb or a new pose means plug out. If you want a switch on the cord, buy the ready-made lamp cord: the page after F9 says how to test it.
+\textbf{Be honest with yourself here.} Fewer joints means fewer chances for a mistake. If the lamp cord has one wider blade and passes its test, it is the easier lamp, and the rocker is the nicer one. \textbf{If its two blades are the same width, do not use it for this lamp}: it fits both ways, so its switch can end up in the neutral.
 
-\textbf{Do not add a switch to the laptop cord.} The inline switch sold at Homecenter (Halux 189445) is made for flat two-wire cord, not for this one. The small panel rocker is strong enough (3 A at 250 V), but its two bare blades would be live, and the figure has no closed place for them. Keep it for a battery project.
+\textbf{Our switch box is not certified.} Factory cord switches are tested and certified as a whole; this one is a printed box with a good switch in it. The American code (NEC 400.13) wants flexible cord in one length without splices, and we found no text that clearly allows or forbids a home-made switch box in a cord [11]. If that worries you, use the lamp cord, or have an electrician look at the box while it is open.
+
+\textbf{No switch box at all?} Leave out chapter E from step E5 on, and switch the light with a power strip that has its own switch.
 
 \textbf{The earth wire is not used, for this lamp as drawn.} Earth protects you when metal you can touch becomes live. Here the shell is plastic, the socket is ceramic with no earth terminal, and nothing metal can be touched with the bulb in place. So the earth wire is cut short, capped, and left in the box. It is there for later: if somebody adds a metal base, an electrician can connect it.
 
 \begin{aviso}\textbf{Never cut the round pin off, and never use a three-to-two adapter.} The pin is what makes the plug fit only one way, so live stays live. If your outlet has no round hole, use one that has.\end{aviso}
 
-\section{What to buy}
+\section{What you own, and what to buy}
+
+\begin{goodbox}\textbf{You own:} the Homecenter laptop cord (PC003), the MercadoLibre lamp cord, 5 red rockers from Bigtronica, GU10 sockets, GU10 LED bulbs, red PETG, the printed plates, a soldering iron, solder, and a 5:1 adhesive-lined shrink tube kit.\end{goodbox}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\thd{Check on what you own} & \thd{It must be} & \thd{If not} \\ \midrule
+Shrink tube: the tube, its bag or its listing & \textbf{600 V} & do not use it here: buy tube that says so \\
+Solder & \textbf{rosin-core, for electronics} & never plumber's solder or acid flux: they corrode the wire \\
+Laptop cord: the print on the jacket & 18 AWG or 0.75 mm2, or thicker; \textbf{copper} & a wire that is silver all through or breaks when bent is not copper: use another cord \\
+Rocker: rim, body and tabs, with a caliper & rim 15\,×\,10.5 mm, body 10 mm deep [measure] & change the numbers at the top of hardware/cad/switch\_box.py \\
+\bottomrule
+\end{tabularx}}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
 \toprule
 \thd{Buy} & \thd{Look for} & \thd{Seen on 23 December 2026} \\ \midrule
-1 laptop power cord, three-pin plug to cloverleaf (C5) & Halux PC003; \textbf{copper}, wire size printed on it; listed flat, 8\,×\,3 mm & Homecenter 3108432, 11,900 COP \\
 15 cm of insulating sleeve & silicone-coated fibreglass, 6 mm inside, 600 V, 200 C & electrical or motor-winding shop \\
-6 nylon cable ties & 2.5 mm wide, 20 cm long. Not metal & any hardware shop \\
+A bag of nylon cable ties, 8 needed & 2.5 mm wide, 20 cm long. Not metal & any hardware shop \\
 Hot-air gun, if you have none & 120 C and more, better with a narrow nozzle. A borrowed one will do & any hardware shop \\
 Multimeter, if you have none & \textbf{beeps on continuity} & Homecenter 656798, 47,900 COP; its title does not say it beeps \\
-Power strip with a switch & three-hole outlets, breaker or fuse & you may own one \\
+Power strip with a switch, if you have one & three-hole outlets, breaker or fuse. Only for the first power-up & you may own one \\
 \bottomrule
 \end{tabularx}}
 
-\begin{goodbox}Already owned: GU10 sockets, GU10 LED bulbs, PETG, the printed plates, a soldering iron, solder, and a 5:1 adhesive-lined shrink tube kit. Two things to check: the solder must be \textbf{rosin-core, for electronics}, never plumber's solder or acid flux, which corrode the wire. The tube, its bag or its listing must say \textbf{600 V}. If it does not, do not use it here: buy tube that does.\end{goodbox}
-
-\textbf{No soldering iron, or no hot-air gun?} Two 2-way lever connectors (WAGO 221-412 or a certified equal) replace the solder and the tubes. See the page after F9.
+\textbf{No solder at the lamp end?} Two 2-way lever connectors (WAGO 221-412 or a certified equal) can replace the two joints there, not the two at the rocker. See the page after F9.
 
 \section{Parts of the figure}
 
@@ -103,11 +115,14 @@ All of these are on the plates 250-male-frame, 250-basic-male-armor and Red-part
 
 \begin{center}
 \partcell{1}{part-housing}{lamp head}\partcell{1}{part-ring}{ring}\partcell{1}{part-headneck}{head neck socket}\partcell{1}{part-box}{joint box}\par\vspace{4pt}
-\partcell{1}{part-lid}{joint box lid}\partcell{1}{part-socket}{GU10 socket}\partcell{1}{part-bulb}{GU10 LED, 7 W}\partcell{1}{part-cord}{laptop cord, end cut off}\par\vspace{4pt}
-\partcell{6}{part-tube}{adhesive-lined shrink tube}\partcell{1}{part-sleeve}{insulating sleeve}\partcell{4}{part-tie}{nylon cable tie}
+\partcell{1}{part-lid}{joint box lid}\partcell{1}{part-socket}{GU10 socket}\partcell{1}{part-bulb}{GU10 LED, 7 W}\partcell{1}{part-sbox}{switch box}\par\vspace{4pt}
+\partcell{1}{part-slid}{switch box lid}\partcell{1}{part-gauge}{switch-fit gauge}\partcell{2}{part-rocker}{red rocker, KCD11-101}\partcell{1}{part-cord}{laptop cord, end cut off}\par\vspace{4pt}
+\partcell{10}{part-tube}{adhesive-lined shrink tube}\partcell{1}{part-sleeve}{insulating sleeve}\partcell{8}{part-tie}{nylon cable tie}
 \end{center}
 
 The \textbf{joint box} is ours and is not printed yet: PETG, 3 walls, standing on its cord-slot end, support only under the peg. Print \textbf{joint-box-peg-test} first: a small block with the same peg. If it does not press into the figure's back, change the peg size in hardware/cad/joint\_box.py, not the figure. The box is drawn for the \textbf{flat} cord in the listing. If yours is round, up to 8 mm, print the two files that end in \textbf{round-cord}.
+
+The \textbf{switch box} is ours too, and not printed yet: PETG, 3 walls, body floor down, lid flat side down, no support. Print \textbf{switch-box-fit-gauge} first. The second rocker is for practice: you own five. For a round cord there is \textbf{switch-box-lid-round-cord}; the body is the same.
 
 \section{A  Torso}
 
@@ -161,7 +176,7 @@ The figure is Gabriel Rosiak's design. The words and pictures here are ours; the
 \buildstep{C4}{Arms on}{both sides}{\need{2}{\thumb{part-link}}{shoulder link}
 \need{2}{\thumb{part-shcap}}{shoulder cap}}{c4}{Press a shoulder link on the chest ball, then the arm on the link, then the cap from the outside.}{8.0cm}
 
-\section{D  Lamp head and joint box, no electricity}
+\section{D  Lamp head and both boxes, no electricity}
 
 \buildstep{D1}{Open one hole in the head}{}{\need{1}{\thumb{part-housing}}{lamp head}}{d1}{Open \textbf{one} of the two rear holes from about 4 to 7 mm, by hand, with a drill bit or a round file. Take off every sharp edge inside and out: this edge touches the sleeve for years.}{6.5cm}
 
@@ -176,7 +191,14 @@ The figure is Gabriel Rosiak's design. The words and pictures here are ours; the
 
 \buildstep{D5}{Box on the back}{}{}{d5}{Press the box's peg into the square hole. Try it empty. It should hold when you lift the figure by the box. If it does not, one long cable tie round box and chest holds it. Take it off again.}{6.5cm}
 
-\section{E  The cord, before you touch the lamp}
+\buildstep{D6}{Which cut-out fits the rocker?}{}{\need{1}{\thumb{part-gauge}}{switch-fit gauge}
+\need{1}{\thumb{part-rocker}}{red rocker, KCD11-101}}{s1}{Drop the rocker into each slot, from above. The right one: it goes in without force, does not rattle, and the red part still clicks both ways. Count its dots. Two dots is what the box is drawn for. Another number, or a rim that does not enter the groove: change SIZE or RIM\_T in switch\_box.py before you print the box.}{7.5cm}
+
+\buildstep{D7}{Switch box, dry}{}{\need{1}{\thumb{part-sbox}}{switch box}
+\need{1}{\thumb{part-slid}}{switch box lid}
+\need{1}{\thumb{part-rocker}}{red rocker, KCD11-101}}{s2}{Rocker in, lid on. The lid sits flat, and its tongue holds the rocker's rim: push it, pull it, wiggle it. It must not come in, come out or rock loose. The 3D model leaves 0.2 mm of play. Then take it apart: the box comes back when the hot work is over.}{9.5cm}
+
+\section{E  The cord and its switch, before you touch the lamp}
 
 \buildstep{E1}{Check the meter}{nothing plugged in}{}{t-meter}{Black lead in COM, red lead in the socket marked with the ohm sign. Dial on \textbf{continuity}. Tips apart: OL or 1, no sound. Tips together: a beep. No beep? Use the lowest ohm range instead: a few ohms means connected, OL means open. Do this before every round of tests.}{5.5cm}
 
@@ -184,9 +206,9 @@ The figure is Gabriel Rosiak's design. The words and pictures here are ours; the
 
 \begin{center}\includegraphics[width=0.88\linewidth]{plug}\end{center}
 
-\buildstep{E3}{Cut the end off}{nothing plugged in}{\need{1}{\thumb{part-cord}}{laptop cord, end cut off}}{cut}{Tie a bag over the plug. Cut the cloverleaf end off, close to it. Cut its stump flush and throw it away. \textbf{From now on this is a cord with bare ends: plugged in, it can kill.}}{4.5cm}
+\buildstep{E3}{Cut the end off}{nothing plugged in}{\need{1}{\thumb{part-cord}}{laptop cord, end cut off}}{cut}{Tie a bag over the plug. Cut the cloverleaf end off with \textbf{15 cm of cord on it}: that piece is for practice, then throw it away. \textbf{From now on this is a cord with bare ends: plugged in, it can kill.}}{4.5cm}
 
-Take the outer jacket off over 78 mm. Cut it lightly all round and bend it: it snaps without a cut in the wires below. If you nick a wire, cut back and start again. There are three wires inside. Usual colours are black, white and green, or brown, blue and green with yellow. \textbf{Do not trust colour alone.} Strip 5 mm from each for the test and spread them apart.
+Take the outer jacket off over 78 mm. Cut it lightly all round and bend it: it snaps without a cut in the wires below. If you nick a wire, cut back and start again. There are three wires inside. Usual colours are black, white and green, or brown, blue and green with yellow. \textbf{Do not trust colour alone.} But the three must look different from each other, or you cannot find the live wire in step E5: if two look the same, stop. Strip 5 mm from each for the test and spread them apart.
 
 \buildstep{E4}{Name the three wires}{plug in your hand}{\need{1}{\thumb{part-cord}}{laptop cord, end cut off}}{t-meter}{Take the bag off for the test. Do the six tests in the picture below, in this order. Write \textbf{LIVE}, \textbf{NEUTRAL} and \textbf{EARTH} on flags of tape as each wire beeps. Then put the bag back on.}{4.5cm}
 
@@ -194,9 +216,47 @@ Take the outer jacket off over 78 mm. Cut it lightly all round and bend it: it s
 
 \begin{aviso}\textbf{Three beeps, three silences.} One wire for each pin, and no pin joined to another. If a wire beeps with two pins, or a pin beeps with none, the cord is bad: do not use it. The picture shows the pins in a row, to keep the lines apart: the drawing in E2 shows the real places.\end{aviso}
 
-\section{F  Wiring and tests}
+\buildstep{E5}{Open the jacket, cut LIVE}{plug in its bag}{\need{1}{\thumb{part-cord}}{laptop cord, end cut off}}{part-cord}{Measure \textbf{45 cm} from the cut end and mark 85 mm of jacket from there towards the plug. Score a light ring at both marks and bend: the jacket snaps. Then one light line along the \textbf{flat} side, bend it open and peel it off. Inspect. Only then cut the wire with the colour you flagged LIVE, \textbf{in the middle}.}{6.0cm}
 
-\begin{aviso}The plug is \textbf{in its bag, on the table}, where you can see it. The bulb is \textbf{out} of the socket until chapter G. The joint box is on another table until F7.\end{aviso}
+\begin{center}\includegraphics[width=0.92\linewidth]{window}\end{center}
+
+\textbf{Do this first on the 15 cm practice piece}, until you can do it without a mark on the wires. The blade never goes through the jacket: it only weakens it. Then look at neutral and earth all round, in good light, and bend them gently: a nick opens and shows copper. \textbf{The meter cannot find a nick.} A cut that shows no copper is still a nick. If you see one, cut the cord there and start again on the part towards the plug, or use a new cord. No tape, no tube over a nick.
+
+\buildstep{E6}{Rocker: test it, practise on a spare}{nothing plugged in}{\need{2}{\thumb{part-rocker}}{red rocker, KCD11-101}
+\need{4}{\thumb{part-tube}}{adhesive-lined shrink tube}}{s5}{Meter on both tabs: beep in one position, silent in the other. Mark the beep side ON. Now solder a \textbf{spare} rocker to the practice piece, tubes and all. Click it, pull it, meter it, try it in the gauge. Good? Do the real one.}{6.5cm}
+
+\begin{center}\includegraphics[width=0.90\linewidth]{tab}\end{center}
+
+\textbf{The real one.} Two tubes, 22 mm long, on each live end first, pushed back to the jacket. Strip 8 mm, through the hole, fold it back flat: it holds by itself. A metal clip on the bare wire keeps the heat off the tubes. Iron on tab and wire together, \textbf{three seconds at most}, then let it cool before the second tab. The rocker's body is plastic and softens: too long, and the tab goes loose. It does not matter which live end goes to which tab. A joint that fails is cut out; if the live end is then too short, cut the whole window off and open a new one nearer the plug.
+
+\textbf{Look and pull:} no spike, no loose strand, tab firm in the body, the rocker still clicks. Then shrink: inner tube right \textbf{down to the body}, the outer one over it, ends \textbf{10 mm or more past the metal}. Short bursts, nozzle pointing away from the rocker, box on another table. No metal of the tab may be in sight.
+
+\buildstep{E7}{Prove the switch with the meter}{plug in your hand}{}{t-meter}{Bag off, for the test only. Do every line of the table below, each one with the rocker ON and with it OFF. One wrong answer: stop, cut the joint out, start again at E6.}{4.5cm}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\thd{Probes on} & \thd{Rocker ON} & \thd{Rocker OFF} \\ \midrule
+Live blade (left, pin down) and the LIVE wire at the cut end & beep & \textbf{silent} \\
+Neutral blade and the NEUTRAL wire & beep & beep \\
+Round pin and the EARTH wire & beep & beep \\
+Blade to blade & silent & silent \\
+Round pin to each blade & silent & silent \\
+\bottomrule
+\end{tabularx}}
+
+\begin{aviso}\textbf{A switch in the neutral looks like this:} live beeps in both positions, and neutral goes silent when OFF. The lamp would light and go out as if all were well, and stay live while dark. It means the wrong wire was cut. Do not use that cord.\end{aviso}
+
+\buildstep{E8}{Lay the wiring in the switch box}{plug in its bag, all cold}{\need{1}{\thumb{part-sbox}}{switch box}
+\need{2}{\thumb{part-tie}}{nylon cable tie}}{s3}{Turn the cord so that LIVE lies on the rocker's side. Rocker into its slot, cord into the two end slots, \textbf{one tab on each side of the rib}. Neutral and earth go behind the cross rib, in a loose loop. Then one nylon tie at each end, round the \textbf{jacket} and the bar under it.}{9.0cm}
+
+\begin{aviso}\textbf{The ties hold the jacket, not the wires.} At least 3 mm of jacket shows inside each bar. Tight enough that the cord does not slide, not so tight that it cuts in. If the tubes do not go in beside the rib, do not force them and do not cut the rib away: take a thinner tube size, or print the box with a smaller RIB\_T, not under 0.8 mm.\end{aviso}
+
+\buildstep{E9}{Close it, pull it, test it again}{nothing plugged in}{\need{1}{\thumb{part-slid}}{switch box lid}
+\need{2}{\thumb{part-tie}}{nylon cable tie}}{s4}{No wire on the edge of the box. Lid on: tongue into the rocker's slot. One nylon tie in each groove. Pull the cord on both sides, about as hard as lifting a full one-litre bottle. Push and pull the rocker. Then the whole table of E7 again. Bag back on.}{7.5cm}
+
+\section{F  Wiring and tests at the lamp}
+
+\begin{aviso}The plug is \textbf{in its bag, on the table}, where you can see it. The bulb is \textbf{out} of the socket until chapter G. The joint box is on another table until F7. The switch box is closed, and stays closed.\end{aviso}
 
 \buildstep{F1}{Leads through the head}{unplugged}{\need{1}{\thumb{part-socket}}{GU10 socket}
 \need{1}{\thumb{part-sleeve}}{insulating sleeve}}{e2}{Slide \textbf{both} socket leads into one piece of sleeve. Pass the sleeve through the 7 mm hole from inside, and seat the socket in its cradle. At least 5 mm of sleeve stays inside the head, so no lead touches the edge of the hole.}{6.5cm}
@@ -216,7 +276,7 @@ The inner tube is the smallest that slides over the wire's insulation and will s
 
 LIVE cord wire to the \textbf{longer} socket lead, NEUTRAL to the \textbf{shorter} one. A GU10 bulb works either way round, so the socket does not mind. EARTH is joined to nothing. Trim the wire tips flush before you solder, and be quick: too long, and the cord's insulation shrinks back.
 
-\buildstep{F4}{Check each bare joint}{unplugged}{}{t-meter}{\textbf{Look:} solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. \textbf{Pull:} firmly, by hand. Nothing moves. \textbf{Meter:} left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered.}{5.5cm}
+\buildstep{F4}{Check each bare joint}{unplugged}{}{t-meter}{\textbf{Look:} solder has flowed into every turn, the metal is smooth, and no strand or spike stands up. \textbf{Pull:} firmly, by hand. Nothing moves. \textbf{Meter, rocker ON:} left blade to one socket contact beeps, right blade to the other beeps, all else is silent. A bad joint is cut out now, not covered.}{5.5cm}
 
 \buildstep{F5}{Shrink two tubes, cap the earth}{unplugged}{\need{6}{\thumb{part-tube}}{adhesive-lined shrink tube}}{f5}{Let the joint cool. Centre the inner tube: at least \textbf{10 mm past the metal on each side}. Hot air from the middle to the ends, until a ring of glue shows. Let it cool, then the outer tube the same way. Earth: cut it flush, slide on a tube that passes the end by 10 mm, shrink, and pinch the tip shut with pliers while hot. Then a second one over it.}{6.5cm}
 
@@ -224,7 +284,7 @@ LIVE cord wire to the \textbf{longer} socket lead, NEUTRAL to the \textbf{shorte
 
 \textbf{The tubes do not hold the lamp together.} Their glue grips poorly on the socket's silicone leads, and solder makes a stiff spot that breaks if it is bent again and again. So the two cable ties in F7 carry every pull, and the joints lie still in the box.
 
-\buildstep{F6}{Prove the whole lamp with the meter}{unplugged, bulb out}{}{part-socket}{Six tests, in the picture below. Touch the contacts \textbf{inside} the socket's holes. Do the last one on both contacts. Any other result: cut out the joint and start again at F2.}{4.0cm}
+\buildstep{F6}{Prove the whole lamp with the meter}{unplugged, bulb out}{}{part-socket}{The tests in the picture below, \textbf{with the rocker ON and OFF}. Touch the contacts \textbf{inside} the socket's holes. Do the last one on both contacts. Any other result: cut out the joint and start again at F2.}{4.0cm}
 
 \begin{center}\includegraphics[width=0.92\linewidth]{t-lamp}\end{center}
 
@@ -232,7 +292,8 @@ LIVE cord wire to the \textbf{longer} socket lead, NEUTRAL to the \textbf{shorte
 \toprule
 \thd{If you find} & \thd{It means} & \thd{Do this} \\ \midrule
 Blade to blade beeps & short circuit: this is the BOOM, found for free & do not plug in; look for a pierced tube or a stray strand \\
-A blade beeps with neither contact & a loose or cold joint & cut it out, new joint \\
+Live blade beeps with neither contact & rocker OFF, or a loose or cold joint & rocker ON; then cut the joint out, new joint \\
+OFF silences the neutral, not the live & the switch is in the neutral & do not plug in; back to E4 \\
 The round pin beeps with anything & the earth wire touches something & do not plug in; new cap \\
 The beep comes and goes when you move the cord & a bad joint or a broken wire & new joint; if it stays, new cord \\
 \bottomrule
@@ -244,14 +305,14 @@ The beep comes and goes when you move the cord & a bad joint or a broken wire & 
 \begin{aviso}\textbf{Both ties are needed.} Tight enough that nothing slides, not so tight that they cut in. Cut the tails flush. The wires inside hang in loose loops: a pull from outside must stop at the tie. No joint may lie in a bend.\end{aviso}
 
 \buildstep{F8}{Close the box}{unplugged}{\need{1}{\thumb{part-lid}}{joint box lid}
-\need{2}{\thumb{part-tie}}{nylon cable tie}}{e4}{Tuck the wires in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle, then the sleeve, more gently: nothing may slide. Do the six tests of F6 again.}{6.5cm}
+\need{2}{\thumb{part-tie}}{nylon cable tie}}{e4}{Tuck the wires in so the lid touches nothing. Lid on, one nylon tie in each groove. Now pull the cord, about as hard as lifting a full one-litre bottle, then the sleeve, more gently: nothing may slide. Do all the tests of F6 again.}{6.5cm}
 
 \buildstep{F9}{Set the cord's way out}{unplugged}{\need{1}{\thumb{part-ring}}{ring}
-\need{1}{\thumb{part-bulb}}{GU10 LED, 7 W}}{e5}{Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade: it must \textbf{not} beep.}{9.0cm}
+\need{1}{\thumb{part-bulb}}{GU10 LED, 7 W}}{e5}{Press the head on the neck and the box in the back. The cord hangs behind the legs, past no joint that could pinch it. Turn the head to both ends: the sleeve must stay slack. Only now push the bulb in, turn it until it stops, and twist the ring on. One last test, blade to blade, rocker ON and OFF: it must \textbf{not} beep.}{9.0cm}
 
 \section{Two other ways}
 
-\textbf{A ready-made lamp cord with a switch, in place of the laptop cord.} One blade must be wider, or it goes back. The narrow blade is live. With the meter:
+\textbf{The MercadoLibre lamp cord, in place of the laptop cord and the switch box.} Two soldered joints in place of four. First look at the plug: \textbf{one blade must be wider}. If they are the same, do not use this cord for this lamp. The narrow blade is live. Nothing plugged in, meter on:
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
 \toprule
@@ -262,31 +323,34 @@ Blade to blade & silent & silent \\
 \bottomrule
 \end{tabularx}}
 
-If switching off silences only the wide blade, the switch is in the neutral: do not use that cord. There is no earth wire to cap. In F6, use this table with the socket contacts in place of the wires. All else is the same.
+If switching off silences only the wide blade, the switch is in the neutral: do not use that cord. It has a flat jacket and two wires, and the listing gives no wire size and no current: read the print on it. You skip E3 to E9. There is no earth wire to cap. In F6, use this table with the socket contacts in place of the wires. All else is the same.
 
-\textbf{Without solder: lever connectors.} Use two 2-way connectors, WAGO 221-412 or a certified equal, 450 V. Strip 11 mm, or the length printed on them. Lever up, wire to the stop, lever down, pull. No copper outside. One goes in each side channel [measure the fit]. No tubes on these two joints: the connector is the insulation. The earth wire still gets its cap; with no hot air, give it a third connector of its own. Leads, ties and all meter tests stay the same.
+\textbf{Without solder at the lamp end: lever connectors.} Use two 2-way connectors, WAGO 221-412 or a certified equal, 450 V. Strip 11 mm, or the length printed on them. Lever up, wire to the stop, lever down, pull. No copper outside. One goes in each side channel [measure the fit]. No tubes on these two joints: the connector is the insulation. The earth wire still gets its cap; with no hot air, give it a third connector of its own. Leads, ties and all meter tests stay the same.
 
 \section{G  First power}
 
-Do this only when every test in chapter F has passed. Do it in daylight, with another adult near, and know where the breaker for this outlet is.
+Do this only when every test in chapters E and F has passed. Do it in daylight, with another adult near, and know where the breaker for this outlet is.
 
-\buildstep{G1}{Set the table}{strip switched off}{}{t-power}{Lamp on a bare, hard table, with no paper, curtain or bedding near. Power strip switched \textbf{off}, plugged into a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Take the bag off the plug and plug the lamp into the strip. Dry hands, dry floor.}{6.5cm}
+\buildstep{G1}{Set the table}{rocker OFF, strip off}{}{t-power}{Lamp on a bare, hard table, with no paper, curtain or bedding near. \textbf{Rocker OFF first.} If you have a power strip with a switch, use it this once: switched off, in a GFCI outlet if there is one (bathrooms and kitchens often have them: test and reset buttons). Take the bag off and plug the lamp in. Dry hands, dry floor.}{6.5cm}
 
-\buildstep{G2}{The first ten seconds}{nobody touches the lamp}{}{hero}{Stand back and switch on \textbf{at the strip}. The lamp lights: look, listen and smell for ten seconds. Then switch off at the strip, unplug, and feel the box and the cord. They must be as cool as the room.}{7.0cm}
+\buildstep{G2}{The first ten seconds}{nobody touches the lamp}{}{hero}{Strip on, rocker still OFF: for ten seconds \textbf{nothing} may happen. Strip off, \textbf{plug out}, rocker ON, plug in. Stand back and switch on at the strip: the lamp lights. Look, listen and smell for ten seconds. Strip off, plug out, and feel both boxes and the cord. They must be as cool as the room.}{7.5cm}
+
+\textbf{No strip?} Rocker OFF, plug in, wait ten seconds, then press the rocker with one finger on the red part, the other hand in your pocket. After this first time the rocker is the light switch, every day.
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{What happens} & \thd{What to do} \\ \midrule
-Lights up, silent, no smell & go on to G3 \\
+Lights up with the rocker ON only, silent, no smell & go on to G3 \\
+Lights up with the rocker OFF & strip off, \textbf{unplug}. The rocker is bypassed: back to E7 \\
 Nothing & strip off, \textbf{unplug}, then see the fault table \\
-The breaker or the GFCI trips & unplug the lamp first. Do not switch the breaker on again with the lamp plugged in. Go back to F6 \\
-Buzzing, crackling, smoke or a hot smell & strip off or breaker off, \textbf{do not touch the lamp}, then unplug. Do not try again: have an electrician look at it \\
+The breaker or the GFCI trips & unplug the lamp first. Do not switch the breaker on again with the lamp plugged in. Go back to E7 and F6 \\
+Buzzing, crackling, smoke or a hot smell & strip off or breaker off, \textbf{do not touch the lamp or the rocker}, then unplug. Do not try again: have an electrician look at it \\
 Fire & cut the power at the breaker. \textbf{Never water on it.} Dry-powder or CO2 extinguisher if it is small; if not, leave and call 123 \\
 Someone gets a shock & cut the power before you touch them, then call 123 \\
 \bottomrule
 \end{tabularx}}
 
-\buildstep{G3}{The first hour, with you in the room}{}{}{part-housing}{Light on, pointing down as it will be used. After 10, 30 and 60 minutes: strip off, unplug, and measure the red shell near the ring and near the top. An infrared or kitchen probe thermometer works. Without one: if you cannot keep a finger on it for five seconds, it is too hot.}{5.0cm}
+\buildstep{G3}{The first hour, with you in the room}{}{}{part-housing}{Light on, pointing down as it will be used. After 10, 30 and 60 minutes: rocker off, unplug, feel the switch box, and measure the red shell near the ring and near the top. An infrared or kitchen probe thermometer works. Without one: if you cannot keep a finger on it for five seconds, it is too hot.}{5.0cm}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
@@ -304,9 +368,10 @@ above 60 C, or soft, or it smells & stop using it. Smaller LED, and vents in the
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{Do} & \thd{Do not} \\ \midrule
-\textbf{Pull the plug} before you change its pose or its bulb. Strip off is not enough & Pose it by pulling the cord or the sleeve \\
+\textbf{Pull the plug} before you change its pose or its bulb. Rocker OFF is not enough & Pose it by pulling the cord, the sleeve or the switch box \\
 Switch off when you leave the room, until it has run many hours & Cover the head, or point it at cloth from close by \\
-Look at cord, sleeve and lid ties once a month & Use it in a bathroom, outdoors, or near a sink \\
+Look at cord, sleeve, both boxes and their ties once a month & Leave the switch box where a foot, a chair or a drink can reach it \\
+Unplug it when you go away for days & Use it in a bathroom, outdoors, or near a sink \\
 Replace the bulb only with a GU10 \textbf{LED} of 7 W or less, 120 V & Fit a halogen, or a 12 V bulb \\
 Keep it from small children: it looks like a toy & Use it on a dimmer before you have read the bulb's box \\
 \bottomrule
@@ -316,14 +381,16 @@ Keep it from small children: it looks like a toy & Use it on a dimmer before you
 
 \textbf{Faults.} Unplug first, every time. Then take the bulb out and use the meter.
 
-{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
+{\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
 \toprule
 \thd{Fault} & \thd{Likely cause} & \thd{Check} \\ \midrule
-Does not light & bulb not turned to its stop, strip off & try the bulb in another lamp, then F6 \\
+Does not light & rocker OFF, bulb not turned to its stop & try the bulb in another lamp, then F6 \\
 Flickers & loose bulb, bad joint, or a dimmer & seat the bulb; F6 while you move the cord \\
-Glows faintly with the strip off & the strip cuts the neutral, or the outlet is wired backwards & outlet tester, or an electrician \\
+Glows faintly with the rocker OFF & the outlet is wired backwards, or the switch is in the neutral & E7; then an outlet tester, or an electrician \\
+Rocker loose, stiff, warm or crackling & tab loosened by the iron, or a bad joint & do not use it; new rocker, new joints: you own spares \\
+Rocker slides in or out of its box & wrong cut-out or rim size & unplug; measure, print the box again \\
 Trips the GFCI & current leaks: damp, or damaged insulation & do not use it; look at the sleeve and hole edges \\
-Box warm & bad joint & open it, cut the joint out, new joint \\
+Joint box or switch box warm & bad joint & open it, cut the joint out, new joint \\
 Head droops & loose ball joint, or a soft head & if the head is hot, stop: see G3 \\
 Sleeve or lead scraped & sharp hole edge, or a pose too tight & replace the socket and sleeve, smooth the hole \\
 \bottomrule
@@ -345,7 +412,9 @@ Sleeve or lead scraped & sharp hole edge, or a pose too tight & replace the sock
 7 & Ledvance 7 W GU10: 95 C at the tc point & ledvance.com \\
 8 & Splice first, then solder, then insulate like the wire: the NEC rule as printed in California Title 8, 2340.14(c). Three turns, trimmed ends, tube over the insulation: NASA-STD-8739.4A, 9.8 and 19.7 & docs/sources.md \\
 9 & Which blade is live on a NEMA 5-15 plug & docs/sources.md \\
+10 & Rocker KCD11-101, 3 A 250 V, 6 A 125 V. Its other sizes are not given, and other shops disagree about them. Three seconds at 345 C: E-Switch's advice for hand soldering switches, not this maker's & bigtronica.com; docs/sources.md \\
+11 & NEC 400.13, flexible cord without splices: read in articles about the code, not in the code. No source found for a home-made switch box & docs/sources.md \\
 \bottomrule
 \end{tabularx}}
 
-The figure: \textbf{Dummy 13 Version 1.0}, (c) 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0. The lamp: \textbf{Dummy 13 GU10 Lamp Remix} by SpaceKaseJase, CC BY-NC-SA 4.0, after \textbf{Dummy 13 Lamp mode} by Teseties. Parts are drawn here from those files, recoloured and posed by us. This guide and its pictures: CC BY-NC-SA 4.0. No endorsement by any of them is implied. The figure and lamp pictures come from ../pictures.sh and the owner's plate files; only the joint box comes from the STEP file named below.
+The figure: \textbf{Dummy 13 Version 1.0}, (c) 2024 Gabriel Rosiak (soozafone, Lucky 13 Toys), CC BY 4.0. The lamp: \textbf{Dummy 13 GU10 Lamp Remix} by SpaceKaseJase, CC BY-NC-SA 4.0, after \textbf{Dummy 13 Lamp mode} by Teseties. Parts are drawn here from those files, recoloured and posed by us. This guide and its pictures: CC BY-NC-SA 4.0. No endorsement by any of them is implied. The figure and lamp pictures come from ../pictures.sh and the owner's plate files; only the two boxes come from our own files in hardware/cad.
