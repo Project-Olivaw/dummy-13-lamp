@@ -528,7 +528,7 @@ Press the head on the neck and the box in the back. The cord hangs behind the le
 | Wide blade and the other wire: mark it NEUTRAL | beep | beep |
 | Blade to blade | silent | silent |
 
-If switching off silences only the wide blade, the switch is in the neutral: do not use that cord. It has a flat jacket and two wires, and the listing gives no wire size and no current: read the print on it. You skip E3 to E9. There is no earth wire to cap. In F6, use this table with the socket contacts in place of the wires. All else is the same.
+If switching off silences only the wide blade, the switch is in the neutral: do not use that cord. It has a flat jacket and two wires, and the listing gives no wire size and no current: read the print on it. You skip E3 to E9, but its jacket still has to come off: before the table, take it off over 78 mm at the bare end, as in E3, and strip 5 mm from each wire. There is no earth wire to cap. In F6, use this table with the socket contacts in place of the wires. All else is the same.
 
 **Without solder at the lamp end: lever connectors.** Use two 2-way connectors, WAGO 221-412 or a certified equal, 450 V. Strip 11 mm, or the length printed on them. Lever up, wire to the stop, lever down, pull. No copper outside. One goes in each side channel [measure the fit]. No tubes on these two joints: the connector is the insulation. The earth wire still gets its cap; with no hot air, give it a third connector of its own. Leads, ties and all meter tests stay the same.
 
