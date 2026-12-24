@@ -69,3 +69,8 @@ Looked up on 23 December 2026. "Extract" means the page itself refused us (error
 - Backpack space 13 x 14 x 44 mm, sleeve run about 65 mm, socket leads needed 139 mm (live) and 131 mm (neutral) of their 150, one hand on the plate, feet level within 1.3 mm in the drawn pose: measured in the 3D files, not on printed parts.
 - Weight estimate for the balance: plastic at 60 % fill plus an assumed 45 g for bulb and socket. [measure]
 - 123 as the emergency number, and what to do in a fire or a shock: general knowledge, not looked up for this guide.
+
+## Printing
+
+- Drying: PETG Pro at 60 C for 8 hours before use, [ELEGOO's product page](https://us.elegoo.com/products/petg-pro-filament-20-kg). PLA at 55 plus or minus 5 C for 6 hours, [ELEGOO's drying guide](https://wiki.elegoo.com/filaments/fdm-filament-drying-and-storage-guide). Creality's Dry Box 2.0 is sold with a range of 45 to 65 C. Read through search results on 24 December 2026, not on the pages themselves.
+- Fit of the first lamp: the owner's report (legs and chest sanded, arms and ball joints fitted) and the settings inside the owner's five plate files. Clearances, areas over air and grip: calculated from the 3D files with our own scripts, not measured on prints.

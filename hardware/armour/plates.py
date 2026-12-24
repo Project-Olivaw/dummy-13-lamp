@@ -1,8 +1,9 @@
 """Print folders for the kits: plates.py <single parts folder> <output folder of build.py> [kit ...]
 
 Turns every piece of a lamp to the side that needs the least support and sorts them for a one-colour printer:
-print/<KIT>/<colour-plastic>/single-parts/*.stl, and plate-<n>.stl laid out for a 220 x 220 mm bed. Each plate is sliced
-with OrcaSlicer, tree supports on, for grams and hours (plates.json). print/ holds other people's geometry: it is not in git.
+print/<KIT>/<colour-plastic>/single-parts/*.stl, and full beds of 220 x 220 mm. With ORCA_BASE set to a .3mf saved by your own OrcaSlicer, a bed is a ready
+project with the presets of orca.py inside (1-frame.3mf, 2-armour.3mf ...); without it, a plain plate-<n>.stl. Every bed is sliced for grams and hours
+(plates.json). print/ holds other people's geometry: it is not in git.
 """
 import json
 import os
@@ -15,11 +16,14 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+import orca
 import trimesh
+from forge import FRAME_R, INSERT, PAIR, REST, figure
+from scipy.spatial import cKDTree
 
 ORCA = "/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer"
 HERE = pathlib.Path(__file__).resolve().parent
-BED, HEIGHT, GAP, VER = 206.0, 235.0, 9.0, "2.5.4.0"
+BED, HEIGHT, GAP, VER = 206.0, 235.0, 12.0, "2.5.4.0"
 MACHINE = {"type": "machine", "name": "plain KE", "from": "user", "printer_technology": "FFF", "gcode_flavor": "klipper", "printable_area": ["0x0", "220x0", "220x220", "0x220"],
            "printable_height": "240", "machine_max_acceleration_x": ["8000"], "machine_max_acceleration_y": ["8000"], "machine_max_acceleration_extruding": ["8000"], "machine_max_acceleration_travel": ["8000"], "machine_max_speed_x": ["500"], "machine_max_speed_y": ["500"], "nozzle_diameter": ["0.4"], "printer_settings_id": "plain KE", "version": VER}
 PROCESS = {"type": "process", "name": "plain", "print_settings_id": "plain", "from": "user", "layer_height": "0.2", "initial_layer_print_height": "0.2", "enable_support": "1", "support_type": "tree(auto)",
@@ -36,8 +40,20 @@ def turns():
     return base + [t @ b for b in base for t in tilt]
 
 
-def lay(m):
-    """The turn with the least face area hanging over air, counted against the area on the bed."""
+def mating(code, m, parts, rest):
+    """Which faces of an armour part touch the frame: supports there would spoil the fit."""
+    left = {v: k for k, v in PAIR.items()}.get(code, code); f = {"A04": "F20"}.get(code) or (INSERT[left][0] if left in INSERT and code[0] == "A" else "")
+    if not f:
+        return None
+    f = [n if left == code else FRAME_R.get(n, n) for n in f.split() if n[0] == "F"]
+    if not f:
+        return None
+    p = np.vstack([trimesh.transform_points(trimesh.sample.sample_surface(trimesh.load(parts / (n + ".stl")), 20000, seed=1)[0], np.linalg.inv(rest[code]) @ rest[n]) for n in f])
+    return cKDTree(p).query(m.triangles_center)[0] < 1.2
+
+
+def lay(m, touch=None):
+    """The turn with the least face area hanging over air, counted against the area on the bed. Faces that touch the frame count four times."""
     best = None; own = []                                       # the part's own large flat faces, laid on the bed
     n, a = np.round(m.face_normals, 2), m.area_faces; u, k = np.unique(n, axis=0, return_inverse=True); w = np.bincount(k.ravel(), a)
     for i in np.argsort(-w)[:8]:
@@ -45,7 +61,7 @@ def lay(m):
             own.append(trimesh.geometry.align_vectors(m.face_normals[np.argmax(np.where(k.ravel() == i, a, 0))], (0, 0, -1)))
     for t in own + turns():
         n = m.face_normals @ t[:3, :3].T; z = (m.triangles_center @ t[:3, :3].T)[:, 2]; low = (m.vertices @ t[:3, :3].T)[:, 2].min()
-        bed = m.area_faces[(n[:, 2] < -.99) & (z < low + .15)].sum(); hang = m.area_faces[(n[:, 2] < -.72) & (z > low + .3)].sum(); tall = np.ptp((m.vertices @ t[:3, :3].T)[:, 2])
+        bed = m.area_faces[(n[:, 2] < -.99) & (z < low + .15)].sum(); air = (n[:, 2] < -.72) & (z > low + .3); hang = m.area_faces[air].sum() + (3 * m.area_faces[air & touch].sum() if touch is not None else 0); tall = np.ptp((m.vertices @ t[:3, :3].T)[:, 2])
         c = hang - .9 * min(bed, 900) + tall * 2 + (4000 if bed < 40 else 0)
         if best is None or c < best[0]:
             best = (c, t)
@@ -56,16 +72,16 @@ def lay(m):
     m.apply_translation(-m.bounds[0]); return m
 
 
-def pack(parts):
+def pack(parts, gap=GAP):
     """Rows, deepest first. Returns plates of (name, mesh)."""
     plates, x, y, row = [[]], 0, 0, 0
     for n, m in sorted(parts, key=lambda p: -p[1].extents[1]):
         w, d = m.extents[:2]
         if x + w > BED:
-            x, y, row = 0, y + row + GAP, 0
+            x, y, row = 0, y + row + gap, 0
         if y + d > BED:
             plates.append([]); x = y = row = 0
-        m = m.copy(); m.apply_translation((x, y, 0)); plates[-1].append((n, m)); x += w + GAP; row = max(row, d)
+        m = m.copy(); m.apply_translation((x, y, 0)); plates[-1].append((n, m)); x += w + gap; row = max(row, d)
     return plates
 
 
@@ -113,7 +129,8 @@ def everything(K, d, parts):
     for n in NAMES:
         if n in ("CR", "SB", "SL"):
             continue
-        f = d / (n + ".stl") if n in K["parts"] else CAD / "joint-box-body.stl" if n == "BOX" else CAD / "joint-box-lid.stl" if n == "LID" else HANDS / (NAMES[n] + ".stl") if n[0] == "G" else parts / (n + ".stl")
+        fit = d / ("fit-" + n + ".stl")                     # an original part with extra room inside
+        f = d / (n + ".stl") if n in K["parts"] else fit if fit.exists() else CAD / "joint-box-body.stl" if n == "BOX" else CAD / "joint-box-lid.stl" if n == "LID" else HANDS / (NAMES[n] + ".stl") if n[0] == "G" else parts / (n + ".stl")
         out.append((n, NAMES[n], spool(K, n), f))
     for n, e in K["extras"].items():
         out.append((n, NAMES[e["host"]] + "-trim" if "-" in n and n.split("-")[0] == e["host"] else n, spool(K, n, e["color"]), d / (n + ".stl")))
@@ -122,8 +139,29 @@ def everything(K, d, parts):
     return out
 
 
+COLOUR = {"black": "#222222", "red": "#C8191E", "white": "#F5F5F5", "orange": "#FF6A13", "yellow": "#F7C52D", "ice": "#9FD3EA", "brown": "#6B432A"}
+
+
+def preset(sp, frame):
+    """Process and filament preset for a folder like yellow-PLA."""
+    petg = sp.endswith("PETG"); matte = sp.split("-")[0] in ("yellow", "ice")
+    return "Olivaw Frame 0.28mm" if frame else "Olivaw Armour 0.20mm " + ("PETG" if petg else "PLA"), "PETG" if petg else "Olivaw Matte PLA" if matte else "Olivaw PLA+"
+
+
+TRY = ("A04", "A18")                                        # the inner chest and one thigh: the pieces that needed sanding on the first lamp
+
+
+def beds(items, gap=GAP):
+    """The frame alone, then a small bed to try the fit, then everything else: (file name, frame?, [(name, mesh)])."""
+    kind = lambda c: "frame" if c[0] == "F" else "try-the-fit" if c in TRY else "armour"; out = []
+    for k in ("frame", "try-the-fit", "armour"):
+        some = [(n, m) for c, n, m in items if kind(c) == k]
+        out += [(k, p) for p in pack(some, GAP if k == "frame" else gap)] if some else []
+    return [("%d-%s" % (i, k), k == "frame", p) for i, (k, p) in enumerate(out, 1)]
+
+
 def main(parts, out, want):
-    out, parts = pathlib.Path(out), pathlib.Path(parts); work = pathlib.Path(tempfile.mkdtemp(prefix="armour-slice-")); root = HERE.parents[1] / "print"
+    out, parts = pathlib.Path(out), pathlib.Path(parts); work = pathlib.Path(tempfile.mkdtemp(prefix="armour-slice-")); root = HERE.parents[1] / "print"; base = os.environ.get("ORCA_BASE"); rest = figure(REST)[0]
     for n, p in (("machine", MACHINE), ("process", PROCESS), ("bare", dict(PROCESS, enable_support="0")), ("filament", FILAMENT)):
         (work / (n + ".json")).write_text(json.dumps(p))
     for key in want:
@@ -131,33 +169,80 @@ def main(parts, out, want):
         dest = root / K["title"]
         if dest.exists():                                    # only ever holds what this script wrote
             shutil.rmtree(dest)
-        todo = []
         for code, name, sp, f in everything(K, d, parts):
             whole = trimesh.load(f); bits = whole.split(only_watertight=False) if name.endswith("-trim") else [whole]      # a trim can be several loose pieces
-            todo += [(code, name if len(bits) == 1 else "%s-%d" % (name, i), sp, b) for i, b in enumerate(bits, 1)]
-        for code, name, sp, m in todo:
-            m = lay(m); assert max(m.extents[:2]) < BED and m.extents[2] < HEIGHT, (key, name, m.extents)
-            g = dest / sp / "single-parts"; g.mkdir(parents=True, exist_ok=True); assert not (g / (name + ".stl")).exists(), name
-            m.export(g / (name + ".stl")); by.setdefault(sp, []).append((code, name, m))
-            if code == "CR":
-                os.makedirs(HERE / "crowns", exist_ok=True); m.export(HERE / "crowns" / f"{key}-crown.stl")          # wholly ours, so it is in the repository
-                c = work / f"{key}-CR.stl"; m.export(c); jobs.append(("crown alone", c, ["CR"], "bare.json"))
-        for sp, items in by.items():
+            for i, b in enumerate(bits, 1):
+                one = name if len(bits) == 1 else "%s-%d" % (name, i)
+                if code[0] == "F":                           # the frame lies as its author laid it: its joints are known to fit that way
+                    m = b.copy(); m.apply_translation(-m.bounds[0])
+                else:
+                    m = lay(b, mating(code, b, parts, rest))
+                assert max(m.extents[:2]) < BED and m.extents[2] < HEIGHT, (key, one, m.extents)
+                g = dest / sp / "single-parts"; g.mkdir(parents=True, exist_ok=True); assert not (g / (one + ".stl")).exists(), one
+                m.export(g / (one + ".stl")); by.setdefault(sp, []).append((code, one, m))
+                if code == "CR":
+                    os.makedirs(HERE / "crowns", exist_ok=True); m.export(HERE / "crowns" / f"{key}-crown.stl")          # wholly ours, so it is in the repository
+                    c = work / f"{key}-CR.stl"; m.export(c); jobs.append(("crown alone", c, ["CR"], None))
+        def sheet(sp, items, gap):
+            jobs = []
             label = {n: c for c, n, _ in items}
-            for i, p in enumerate(pack([(n, m) for _, n, m in items]), 1):
-                f = dest / sp / f"plate-{i}.stl"; trimesh.util.concatenate([m for _, m in p]).export(f); jobs.append((sp, f, [label[n] for n, _ in p], "process.json"))
-        copies = [pathlib.Path(shutil.copy(j[1], work / f"{key}-{j[0].replace(' ', '-')}-{j[1].stem}-job.stl")) for j in jobs]
+            for i, (title, frame, p) in enumerate(beds(items, gap), 1):
+                mid = (np.array([220, 220]) - np.max([m.bounds[1][:2] for _, m in p], axis=0)) / 2
+                for _, m in p:
+                    m.apply_translation((*mid, 0))
+                names = [label[n] for n, _ in p]
+                if base:
+                    sheets = [(sp, title)] + ([(sp.replace("PLA", "PETG"), "frame-instead-of-PLA-%d" % i)] if frame and sp == "white-PLA" else [])
+                    for to, t in sheets:
+                        f = dest / to / (t + ".3mf"); f.parent.mkdir(parents=True, exist_ok=True); process, plastic = preset(to, frame)
+                        orca.project(f, [(n, m, {"sparse_infill_density": "100%"} if label[n] in ("A00", "A01", "A05", "A06") else {}) for n, m in p], orca.settings(base, process, plastic, COLOUR[to.split("-")[0]]))
+                        if to == sp:
+                            jobs.append((sp, f, names, process))
+                else:
+                    f = dest / sp / f"plate-{i}.stl"; trimesh.util.concatenate([m for _, m in p]).export(f); jobs.append((sp, f, names, None))
+            return jobs
+
+        def cut(j):
+            sp, f, _, process = j
+            if process:
+                r = orca.slice_project(f, work / key); b = r.pop("back", {}); w = orca.PROCESS[process]
+                for k, v in w.items():                       # what OrcaSlicer really used must be what the preset says
+                    assert not b or set(b.get(k, "missing").split(",")) == {v}, (f.name, k, v, b.get(k))
+                return r
+            c = shutil.copy(f, work / f"{key}-{sp.replace(' ', '-')}-{f.stem}-job.stl"); return slice_one(pathlib.Path(c), work, "bare.json" if sp == "crown alone" else "process.json")
+        def spoolful(sp):
+            """One colour. Supports of neighbours sometimes meet: then once more, with more air between the pieces."""
+            for gap in (GAP, 18, 26):
+                for f in (dest / sp).glob("[0-9]*.3mf"):
+                    f.unlink()
+                js = sheet(sp, by[sp], gap); rs = [cut(j) for j in js]
+                if not any("conflict" in r.get("log", "") for r in rs):
+                    break
+            return list(zip(js, rs))
         with ThreadPoolExecutor(2) as ex:
-            for (sp, f, names, _), r in zip(jobs, ex.map(lambda q: slice_one(q[0], work, q[1][3]), zip(copies, jobs))):
-                r["warnings"] = [] if sp == "crown alone" else r.get("warnings", [])
-                res.append(dict(r, spool=sp, file=f.name, parts=names)); print(key, sp, f.name, {k: v for k, v in r.items()}, len(names), "parts", flush=True)
+            for part in [[(jobs[0], cut(jobs[0]))]] + list(ex.map(spoolful, by)):
+                for (sp, f, names, _), r in part:
+                    r["warnings"] = [] if sp == "crown alone" else r.get("warnings", [])
+                    res.append(dict(r, spool=sp, file=f.name, parts=names)); print(key, sp, f.name, r, len(names), "parts", flush=True)
         (d / "plates.json").write_text(json.dumps(res, indent=1))
         rows = {}
         for r in res:
             if r["spool"] != "crown alone":
                 rows.setdefault(r["spool"], []).append("  %s: %s g, %s, %d parts" % (r["file"], r.get("grams"), r.get("time"), len(r["parts"])))
-        (dest / "READ-ME.txt").write_text("%s, %s\n\nOne folder per spool. Open a plate-N.stl in OrcaSlicer, or drag in single parts and press Arrange.\nEverything is already turned for printing. 0.2 mm layers, 3 walls, 12 %% infill, tree supports, 3 mm brim.\nFeet and toes: 100 %% infill. PETG folders are PETG only: those parts sit near the bulb or hold the wiring.\nPrivate use: most pieces contain other people's designs (see LICENSES.md).\n\n%s\n"
-                                          % (K["title"], K["theme"], "\n\n".join(s + "\n" + "\n".join(v) for s, v in sorted(rows.items()))))
+        (dest / "READ-ME.txt").write_text(NOTE % (K["title"], K["theme"], "\n\n".join(s + "\n" + "\n".join(v) for s, v in sorted(rows.items()))))
+
+
+NOTE = """%s, %s
+
+One folder per spool. Open a numbered .3mf in OrcaSlicer, choose your own printer if it asks, slice, print: the settings are inside.
+single-parts holds the same pieces one by one, already turned. For those, pick the preset yourself:
+  frame pieces: Olivaw Frame 0.28mm, no supports.   all others: Olivaw Armour 0.20mm PLA or PETG, tree supports.   feet and toes: 100 %% infill.
+Never scale a piece: the joints only fit at 100 %%.
+PETG folders are PETG only: those parts sit near the bulb or hold the wiring. frame-instead-of-PLA-N.3mf, if there, is the same white frame for white PETG: print one of the two.
+Private use: most pieces contain other people's designs (see LICENSES.md).
+
+%s
+"""
 
 
 if __name__ == "__main__":

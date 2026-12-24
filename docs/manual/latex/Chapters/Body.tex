@@ -415,14 +415,14 @@ Eight looks for the same lamp. The skeleton, the head, the wiring and both boxes
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Kit} & \thd{The whole lamp, supports included} & \thd{Crown} & \thd{Tips past} \\ \midrule
-\textbf{CATHEDRAL}, gothic war-priest & yellow PLA 89 g, red PETG 395 g, white PLA 180 g, black PETG 88 g, black PLA 13 g & 21 g & 13 degrees; 7 plain; 17 with the staff down \\
-\textbf{KITSUNE}, nine-tailed cyber fox & orange PLA 126 g, black PLA 278 g, black PETG 88 g, white PLA 152 g, yellow PLA 5 g & 27 g & 8 degrees; 2 plain \\
-\textbf{RONIN}, cyberpunk samurai & ice blue PLA 72 g, red PETG 241 g, black PLA 193 g, black PETG 8 g, white PLA 2 g & 31 g & 8 degrees; 4 plain \\
-\textbf{DRAKE}, fantasy dragon knight & white PLA 123 g, ice blue PLA 195 g, black PLA 147 g, white PETG 88 g & 31 g & 9 degrees; 5 plain; 17 with the staff down \\
-\textbf{HALCYON}, orbital science fiction & white PLA 278 g, orange PLA 49 g, black PLA 136 g, white PETG 88 g & 25 g & 10 degrees; 6 plain \\
-\textbf{NAUTILUS}, deep-sea steampunk & yellow PLA 120 g, brown PLA 200 g, black PLA 163 g, black PETG 88 g & 31 g & 10 degrees; 6 plain; 16 with the staff down \\
-\textbf{SOLFLOR}, sunflower guardian & yellow PLA 78 g, orange PLA 192 g, brown PLA 90 g, black PETG 88 g, black PLA 124 g & 32 g & 10 degrees; 4 plain; 16 with the staff down \\
-\textbf{ANUBIS}, mythic Egypt, far future & yellow PLA 168 g, black PLA 280 g, ice blue PLA 32 g, black PETG 88 g & 39 g & 9 degrees; 5 plain \\
+\textbf{CATHEDRAL}, gothic war-priest & yellow PLA 86 g, red PETG 469 g, white PLA 181 g, black PETG 91 g, black PLA 13 g & 21 g & 13 degrees; 7 plain; 17 with the staff down \\
+\textbf{KITSUNE}, nine-tailed cyber fox & orange PLA 136 g, black PLA 296 g, black PETG 91 g, white PLA 153 g, yellow PLA 5 g & 27 g & 8 degrees; 2 plain \\
+\textbf{RONIN}, cyberpunk samurai & ice blue PLA 83 g, red PETG 265 g, black PLA 192 g, black PETG 8 g, white PLA 2 g & 31 g & 8 degrees; 4 plain \\
+\textbf{DRAKE}, fantasy dragon knight & white PLA 141 g, ice blue PLA 203 g, black PLA 149 g, white PETG 91 g & 31 g & 9 degrees; 5 plain; 17 with the staff down \\
+\textbf{HALCYON}, orbital science fiction & white PLA 326 g, orange PLA 47 g, black PLA 137 g, white PETG 91 g & 25 g & 10 degrees; 6 plain \\
+\textbf{NAUTILUS}, deep-sea steampunk & yellow PLA 138 g, brown PLA 242 g, black PLA 166 g, black PETG 91 g & 31 g & 10 degrees; 6 plain; 16 with the staff down \\
+\textbf{SOLFLOR}, sunflower guardian & yellow PLA 82 g, orange PLA 192 g, brown PLA 124 g, black PETG 91 g, black PLA 127 g & 32 g & 10 degrees; 4 plain; 16 with the staff down \\
+\textbf{ANUBIS}, mythic Egypt, far future & yellow PLA 167 g, black PLA 315 g, ice blue PLA 33 g, black PETG 91 g & 39 g & 9 degrees; 5 plain \\
 \bottomrule
 \end{tabularx}}
 
@@ -430,19 +430,30 @@ Eight looks for the same lamp. The skeleton, the head, the wiring and both boxes
 
 \section{Printing: one folder per colour}
 
-For a printer with one colour at a time. The scripts in hardware/armour sort each lamp into print/KIT/colour-plastic. In every colour folder, \textbf{plate-1.stl}, plate-2.stl and so on are full beds, laid out for 220\,×\,220 mm. \textbf{single-parts} has the same pieces one by one, with readable names and already turned: drag them into OrcaSlicer and press Arrange. Load one spool, print one folder, change the spool.
+For a printer with one colour at a time. The scripts in hardware/armour sort each lamp into print/KIT/colour-plastic. In every colour folder, the numbered \textbf{.3mf} files are full beds with the settings inside: open one in OrcaSlicer, slice, print. \textbf{single-parts} has the same pieces one by one, already turned. Load one spool, print one folder, change the spool.
 
-{\small\zebra\begin{tabularx}{\linewidth}{@{}lY@{}}
+\textbf{Print in this order:} the bed called frame, then the small bed called try-the-fit: the inner chest and one thigh. Clip them on the frame. Only when they go on by hand, print the long beds.
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
-\thd{Setting} & \thd{Value} \\ \midrule
-Layers, nozzle & 0.2 mm, 0.4 mm \\
-Walls, infill & 3 walls, 12 \%. Feet and toes 100 \%. Leave wings, tails and crowns light \\
-Supports, brim & tree supports on, 3 mm brim \\
-Folders named PETG & PETG only: near the bulb, or round the wiring. Red armour is PETG too, because the red spool is \\
+\thd{Setting} & \thd{Armour, hands, accessories} & \thd{Frame} \\ \midrule
+Preset & Olivaw Armour 0.20mm, PLA or PETG & Olivaw Frame 0.28mm \\
+Walls, infill & 3 walls, 12 \%. Feet and toes 100 \% & 3 walls, 25 \% \\
+Supports & tree, \textbf{auto}, 30 degrees & none \\
+Size corrections & contour 0, hole 0.025, first layer 0.15 mm & the same \\
+Scale & always 100 \% & always 100 \% \\
 \bottomrule
 \end{tabularx}}
 
-The folders are made from \textbf{your own copy} of the figure, on your computer. They are not in the repository, because most pieces contain an original part. The crowns, the hands and the accessories are wholly ours, and they are there, ready to print. Grams and times are OrcaSlicer's, with plain settings, not your profile.
+\textbf{Why the first lamp needed sanding.} Its arms and ball joints fitted; its legs and chest did not. Three causes, found in the files. The armour plate was sliced with supports set to \textbf{tree (manual)}, which makes none until you paint them, so 367 square millimetres inside each shin and 219 inside the inner chest hung over air, against 41 to 143 in the arm pieces. The chest is drawn with only 0.05 to 0.1 mm of play, front to back. And the leg shells hold the frame over two to three times the area of an arm piece. So the kits' parts lie another way, with support where it is needed, and chest, abdomen, thighs, shins and knees have extra room inside: about 0.25 mm of play in the chest. Arms and ball joints are as they were. It is a calculation until the first print [measure].
+
+\textbf{Never scale a part to make it fit:} it changes every ball and socket too. If a clip is still tight, sand only the shiny spots. If all clips are tight, the printer lays down too much plastic: run OrcaSlicer's flow calibration.
+
+\begin{aviso}\textbf{Dry the spool, above all PETG.} ELEGOO asks for 60 C for 8 hours for PETG Pro, and lists 55 C for 6 hours for its PLA; go by the label on your spool if it differs. Wet filament makes strings and blobs, and they fill the clips. It was not the main cause here.\end{aviso}
+
+Folders named PETG are PETG only: near the bulb, or round the wiring. Red armour is PETG too, because the red spool is. The frame joints are known to fit in PETG; in PLA they are stiffer and not tried yet. For a white frame there is a second file, frame-instead-of-PLA, for white PETG.
+
+The folders are made from \textbf{your own copy} of the figure, on your computer. They are not in the repository, because most pieces contain an original part. The crowns, the hands and the accessories are wholly ours, and they are there, ready to print. Grams and times are OrcaSlicer's, with these presets.
 
 \section{Fitting a kit}
 
@@ -475,11 +486,11 @@ A gothic war-priest: a rose window round the light, vaulted shoulders with gold 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-yellow-PLA & 2 & 89 g & 2h 8m, 2h 36m \\
-red-PETG & 2 & 395 g & 9h 36m, 8h 9m \\
-white-PLA & 2 & 180 g & 4h 16m, 3h 40m \\
-black-PETG & 1 & 88 g & 3h 13m \\
-black-PLA & 1 & 13 g & 22m \\
+yellow-PLA & 2 & 86 g & 2h 24m, 2h 48m \\
+red-PETG & 3 & 469 g & 1h 53m, 16h 10m, 10h 18m \\
+white-PLA & 3 & 181 g & 3h 11m, 55m, 3h 52m \\
+black-PETG & 1 & 91 g & 5h 36m \\
+black-PLA & 1 & 13 g & 26m \\
 \bottomrule
 \end{tabularx}}
 
@@ -496,11 +507,11 @@ A nine-tailed fox in ninja plate. Eight printed tails weigh against the head, an
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-orange-PLA & 3 & 126 g & 2h 33m, 2h 19m, 1h 36m \\
-black-PLA & 2 & 278 g & 9h 11m, 4h 24m \\
-black-PETG & 1 & 88 g & 3h 13m \\
-white-PLA & 2 & 152 g & 3h 4m, 3h 45m \\
-yellow-PLA & 1 & 5 g & 18m \\
+orange-PLA & 3 & 136 g & 3h 1m, 2h 41m, 1h 49m \\
+black-PLA & 3 & 296 g & 1h 19m, 11h 8m, 3h 37m \\
+black-PETG & 1 & 91 g & 5h 36m \\
+white-PLA & 3 & 153 g & 3h 11m, 55m, 2h 20m \\
+yellow-PLA & 1 & 5 g & 24m \\
 \bottomrule
 \end{tabularx}}
 
@@ -517,11 +528,11 @@ Two crescent blades over the light, falling plates on shoulders and hips, split-
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-ice-blue-PLA & 1 & 72 g & 3h 51m \\
-red-PETG & 2 & 241 g & 7h 47m, 3h 12m \\
-black-PLA & 2 & 193 g & 5h 48m, 2h 41m \\
-black-PETG & 1 & 8 g & 19m \\
-white-PLA & 1 & 2 g & 7m \\
+ice-blue-PLA & 1 & 83 g & 5h 0m \\
+red-PETG & 3 & 265 g & 37m, 10h 32m, 6h 34m \\
+black-PLA & 4 & 192 g & 3h 11m, 55m, 55m, 3h 40m \\
+black-PETG & 1 & 8 g & 28m \\
+white-PLA & 1 & 2 g & 8m \\
 \bottomrule
 \end{tabularx}}
 
@@ -538,10 +549,10 @@ A frost dragon: swept horns, scales, folded wings beside the joint box, claws, a
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-white-PLA & 1 & 123 g & 5h 57m \\
-ice-blue-PLA & 2 & 195 g & 9h 4m, 1h 5m \\
-black-PLA & 2 & 147 g & 5h 12m, 1h 14m \\
-white-PETG & 1 & 88 g & 3h 13m \\
+white-PLA & 2 & 141 g & 7h 19m, 10m \\
+ice-blue-PLA & 3 & 203 g & 1h 15m, 9h 38m, 59m \\
+black-PLA & 3 & 149 g & 3h 11m, 55m, 2h 7m \\
+white-PETG & 1 & 91 g & 5h 36m \\
 \bottomrule
 \end{tabularx}}
 
@@ -558,10 +569,10 @@ An orbital walker: a sun visor over the light, twin thrusters, moon boots, and a
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-white-PLA & 2 & 278 g & 6h 42m, 6h 37m \\
-orange-PLA & 1 & 49 g & 2h 26m \\
-black-PLA & 2 & 136 g & 4h 50m, 57m \\
-white-PETG & 1 & 88 g & 3h 13m \\
+white-PLA & 3 & 326 g & 1h 30m, 8h 16m, 6h 8m \\
+orange-PLA & 1 & 47 g & 2h 48m \\
+black-PLA & 3 & 137 g & 3h 11m, 55m, 1h 27m \\
+white-PETG & 1 & 91 g & 5h 36m \\
 \bottomrule
 \end{tabularx}}
 
@@ -578,10 +589,10 @@ A deep-sea diver: a bolted porthole round the light, side windows, air tanks, le
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-yellow-PLA & 1 & 120 g & 6h 27m \\
-brown-PLA & 2 & 200 g & 9h 42m, 9m \\
-black-PLA & 2 & 163 g & 4h 43m, 2h 25m \\
-black-PETG & 1 & 88 g & 3h 13m \\
+yellow-PLA & 1 & 138 g & 7h 43m \\
+brown-PLA & 2 & 242 g & 2h 1m, 10h 52m \\
+black-PLA & 3 & 166 g & 3h 11m, 55m, 3h 15m \\
+black-PETG & 1 & 91 g & 5h 36m \\
 \bottomrule
 \end{tabularx}}
 
@@ -598,11 +609,11 @@ An autumn sunflower: 28 petals round the light, leaf armour, feet that grow into
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-yellow-PLA & 1 & 78 g & 4h 21m \\
-orange-PLA & 1 & 192 g & 10h 26m \\
-brown-PLA & 1 & 90 g & 4h 11m \\
-black-PETG & 1 & 88 g & 3h 13m \\
-black-PLA & 2 & 124 g & 4h 20m, 57m \\
+yellow-PLA & 1 & 82 g & 5h 37m \\
+orange-PLA & 2 & 192 g & 1h 41m, 10h 54m \\
+brown-PLA & 1 & 124 g & 5h 35m \\
+black-PETG & 1 & 91 g & 5h 36m \\
+black-PLA & 3 & 127 g & 3h 11m, 55m, 55m \\
 \bottomrule
 \end{tabularx}}
 
@@ -619,10 +630,10 @@ A guardian from Egypt: tall ears, a striped headdress, a broad collar, a kilt, a
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYYY@{}}
 \toprule
 \thd{Folder} & \thd{Plates} & \thd{Plastic} & \thd{Time per plate} \\ \midrule
-yellow-PLA & 1 & 168 g & 9h 0m \\
-black-PLA & 2 & 280 g & 8h 52m, 4h 0m \\
-ice-blue-PLA & 1 & 32 g & 1h 32m \\
-black-PETG & 1 & 88 g & 3h 13m \\
+yellow-PLA & 1 & 167 g & 10h 13m \\
+black-PLA & 4 & 315 g & 3h 11m, 55m, 1h 34m, 8h 37m \\
+ice-blue-PLA & 1 & 33 g & 2h 4m \\
+black-PETG & 1 & 91 g & 5h 36m \\
 \bottomrule
 \end{tabularx}}
 

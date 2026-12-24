@@ -6,16 +6,16 @@ Eight optional looks for the same lamp. **Designed and sliced; none printed yet.
 
 | Kit | Theme | The whole lamp by spool: grams with supports (time per plate) | Crown alone, no supports | Tips past: with kit / plain figure |
 | --- | --- | --- | --- | --- |
-| **CATHEDRAL** | gothic war-priest | yellow PLA 89 g (2h 8m + 2h 36m), red PETG 395 g (9h 36m + 8h 9m), white PLA 180 g (4h 16m + 3h 40m), black PETG 88 g (3h 13m), black PLA 13 g (22m) | 21 g | 13 / 7 degrees |
-| **KITSUNE** | nine-tailed cyber fox | orange PLA 126 g (2h 33m + 2h 19m + 1h 36m), black PLA 278 g (9h 11m + 4h 24m), black PETG 88 g (3h 13m), white PLA 152 g (3h 4m + 3h 45m), yellow PLA 5 g (18m) | 27 g | 8 / 2 degrees |
-| **RONIN** | cyberpunk samurai | ice blue PLA 72 g (3h 51m), red PETG 241 g (7h 47m + 3h 12m), black PLA 193 g (5h 48m + 2h 41m), black PETG 8 g (19m), white PLA 2 g (7m) | 31 g | 8 / 4 degrees |
-| **DRAKE** | fantasy dragon knight | white PLA 123 g (5h 57m), ice blue PLA 195 g (9h 4m + 1h 5m), black PLA 147 g (5h 12m + 1h 14m), white PETG 88 g (3h 13m) | 31 g | 9 / 5 degrees |
-| **HALCYON** | orbital science fiction | white PLA 278 g (6h 42m + 6h 37m), orange PLA 49 g (2h 26m), black PLA 136 g (4h 50m + 57m), white PETG 88 g (3h 13m) | 25 g | 10 / 6 degrees |
-| **NAUTILUS** | deep-sea steampunk | yellow PLA 120 g (6h 27m), brown PLA 200 g (9h 42m + 9m), black PLA 163 g (4h 43m + 2h 25m), black PETG 88 g (3h 13m) | 31 g | 10 / 6 degrees |
-| **SOLFLOR** | sunflower guardian | yellow PLA 78 g (4h 21m), orange PLA 192 g (10h 26m), brown PLA 90 g (4h 11m), black PETG 88 g (3h 13m), black PLA 124 g (4h 20m + 57m) | 32 g | 10 / 4 degrees |
-| **ANUBIS** | mythic Egypt, far future | yellow PLA 168 g (9h 0m), black PLA 280 g (8h 52m + 4h 0m), ice blue PLA 32 g (1h 32m), black PETG 88 g (3h 13m) | 39 g | 9 / 5 degrees |
+| **CATHEDRAL** | gothic war-priest | yellow PLA 86 g (2h 24m + 2h 48m), red PETG 469 g (1h 53m + 16h 10m + 10h 18m), white PLA 181 g (3h 11m + 55m + 3h 52m), black PETG 91 g (5h 36m), black PLA 13 g (26m) | 21 g | 13 / 7 degrees |
+| **KITSUNE** | nine-tailed cyber fox | orange PLA 136 g (3h 1m + 2h 41m + 1h 49m), black PLA 296 g (1h 19m + 11h 8m + 3h 37m), black PETG 91 g (5h 36m), white PLA 153 g (3h 11m + 55m + 2h 20m), yellow PLA 5 g (24m) | 27 g | 8 / 2 degrees |
+| **RONIN** | cyberpunk samurai | ice blue PLA 83 g (5h 0m), red PETG 265 g (37m + 10h 32m + 6h 34m), black PLA 192 g (3h 11m + 55m + 55m + 3h 40m), black PETG 8 g (28m), white PLA 2 g (8m) | 31 g | 8 / 4 degrees |
+| **DRAKE** | fantasy dragon knight | white PLA 141 g (7h 19m + 10m), ice blue PLA 203 g (1h 15m + 9h 38m + 59m), black PLA 149 g (3h 11m + 55m + 2h 7m), white PETG 91 g (5h 36m) | 31 g | 9 / 5 degrees |
+| **HALCYON** | orbital science fiction | white PLA 326 g (1h 30m + 8h 16m + 6h 8m), orange PLA 47 g (2h 48m), black PLA 137 g (3h 11m + 55m + 1h 27m), white PETG 91 g (5h 36m) | 25 g | 10 / 6 degrees |
+| **NAUTILUS** | deep-sea steampunk | yellow PLA 138 g (7h 43m), brown PLA 242 g (2h 1m + 10h 52m), black PLA 166 g (3h 11m + 55m + 3h 15m), black PETG 91 g (5h 36m) | 31 g | 10 / 6 degrees |
+| **SOLFLOR** | sunflower guardian | yellow PLA 82 g (5h 37m), orange PLA 192 g (1h 41m + 10h 54m), brown PLA 124 g (5h 35m), black PETG 91 g (5h 36m), black PLA 127 g (3h 11m + 55m + 55m) | 32 g | 10 / 4 degrees |
+| **ANUBIS** | mythic Egypt, far future | yellow PLA 167 g (10h 13m), black PLA 315 g (3h 11m + 55m + 1h 34m + 8h 37m), ice blue PLA 33 g (2h 4m), black PETG 91 g (5h 36m) | 39 g | 9 / 5 degrees |
 
-Grams and times are OrcaSlicer's with plain settings for an Ender-3 V3 KE, for **every** piece: frame, armour, head, boxes, hands and accessories. The tipping angle is
+Grams and times are OrcaSlicer's with the presets below, for an Ender-3 V3 KE, for **every** piece: frame, armour, head, boxes, hands and accessories. The tipping angle is
 a calculation, not a measurement. CATHEDRAL and KITSUNE need only black, red, white, orange and yellow.
 
 ## One folder per colour
@@ -25,17 +25,38 @@ a calculation, not a measurement. CATHEDRAL and KITSUNE need only black, red, wh
 ```text
 print/CATHEDRAL/
   READ-ME.txt              grams and hours of every plate
+  white-PLA/
+    1-frame.3mf            a full bed with its settings inside: open it in OrcaSlicer, slice, print
+    2-frame.3mf  3-armour.3mf
+    single-parts/          the same pieces one by one, named and turned
   red-PETG/
-    plate-1.stl            a full bed, laid out: open it in OrcaSlicer and slice
-    plate-2.stl
-    single-parts/          the same pieces one by one, named and turned: drag in, press Arrange
+    1-try-the-fit.3mf      the inner chest and a thigh: print and clip these before the long beds
+    2-armour.3mf  3-armour.3mf
+    single-parts/
       chest.stl
       shoulder-left.stl
       ...
-  yellow-PLA/  white-PLA/  black-PETG/  black-PLA/
+  yellow-PLA/  black-PETG/  black-PLA/
+  white-PETG/              frame-instead-of-PLA-N.3mf: the same white frame, for white PETG. Print one of the two
 ```
 
 Folders named PETG are PETG only: those pieces sit near the bulb or round the wiring. Red armour is PETG because the owner's red spool is. Feet and toes: 100 % infill.
+
+## Presets, and why the first lamp needed sanding
+
+`orca.py` adds three process presets (Olivaw Armour 0.20mm PLA, the same for PETG, Olivaw Frame 0.28mm) and two filament presets to OrcaSlicer. Close the app, then:
+
+```sh
+python3 orca.py install "/a/project/saved/by/your/OrcaSlicer.3mf"
+```
+
+The owner's first lamp fitted at the arms and ball joints, and needed hard sanding at the legs and chest. From its files:
+
+- Supports were set to tree (manual), which makes none. 367 square millimetres of fitting surface in each shin and 219 in the inner chest hung over air; in the arm pieces it was 41 to 143.
+- The chest is drawn with 0.05 to 0.1 mm of play, front to back. The arms have 0.3.
+
+So the presets use automatic tree supports, `plates.py` turns each piece so its fitting surfaces need almost none, and `forge.EASE` gives chest, abdomen, thighs, shins and knees more room inside.
+Frame, arms and all size corrections stay as they were, because those fitted. **Never scale a piece.** All this is calculated: the first print will tell.
 
 ## What is here
 
@@ -53,10 +74,12 @@ You need your own copy of the figure and lamp plate files, about 3 GB of free me
 cd hardware/armour
 uv run --with trimesh,numpy,scipy,networkx python -I ../../docs/manual/tools/lamp_parts.py "/folder/with/your/plate/files" /tmp/lamp-parts
 python3 guard.py 6 120 uv run --python 3.12 --with trimesh,numpy,scipy,networkx,manifold3d python build.py /tmp/lamp-parts out cathedral
-python3 guard.py 6 150 uv run --python 3.12 --with trimesh,numpy,scipy,networkx python plates.py /tmp/lamp-parts out cathedral
+ORCA_BASE="/a/project/saved/by/your/OrcaSlicer.3mf" python3 guard.py 6 170 uv run --python 3.12 --with trimesh,numpy,scipy,networkx,manifold3d python plates.py /tmp/lamp-parts out cathedral
 ```
 
-**Print one crown, one hand and one foot first**, and check that they fit.
+Without `ORCA_BASE` the beds are plain STL files, sliced with plain settings.
+
+**Print the frame and the try-the-fit bed first**, then one crown and one hand.
 
 ## Rules of the design
 

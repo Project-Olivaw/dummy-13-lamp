@@ -25,6 +25,11 @@ PAIR = {"A00": "A01", "A03": "A08", "A05": "A06", "A07": "A09", "A10": "A11", "A
 # the frame part inside each armour part, and the way it travels when the armour goes on (seen from the armour)
 INSERT = {"A22": ("F20", -Z), "A16": ("F02 F04", -X), "A10": ("F09", Z), "A23": ("F03", -Z), "A18": ("F19", Z), "A12": ("F14", -Z), "A07": ("F06", Y),
           "A05": ("F00", Z), "A00": ("A05", Y), "A20": ("F08 F26", -Y), "A13": ("F08 F26", Y), "A14": ("F12", -Z), "A03": ("F26 F18", -X)}
+# Room for a home printer, inside the ORIGINAL armour (mm per side, against these parts, at these small shifts). The owner's first print, 24 December 2026,
+# needed hard sanding at the chest and the legs, while arms and ball joints fitted: so those two are left alone. As designed the chest has 0.05 to 0.1 mm
+# front to back. Placed by eye in lamp_fig.py, knee and abdomen sit a little off their frame, hence the shifts.
+O3 = (0, 0, 0)
+EASE = {"A22": (.2, "F20 A04", [O3]), "A04": (.2, "F20", [O3]), "A14": (.15, "F12", [(0, -.5, 0), (0, -.5, -2.4)]), "A18": (.35, "F19", [O3]), "A12": (.35, "F14", [O3]), "A07": (.15, "F06", [(-.3, .5, 0)])}
 # CR, the crown, is the one part that is wholly ours: a sleeve that slips over the original ring from the front
 BAND_IN, BAND_OUT = 31.95, 34.2
 ORDER = ["CR", "A22", "A05", "A00", "A16", "A20", "A13", "A03", "A18", "A12", "A07", "A10", "A23", "A14"]      # who keeps the space
@@ -223,10 +228,10 @@ def grown(s, g=0.5):
     return s.translate(tuple(-c)).scale(tuple(1 + 2 * g / e)).translate(tuple(c))
 
 
-def fattened(s, g=0.3):
+def fattened(s, g=0.3, tol=0.06):
     """The part with g mm of air on every side, inside its hollows too: pushed both ways along x, then y, then z. For the original parts only: on ours it cost gigabytes."""
     for v in np.eye(3) * g:
-        s = (s.translate(tuple(v)) + s.translate(tuple(-v))).simplify(0.06); s.num_tri()
+        s = (s.translate(tuple(v)) + s.translate(tuple(-v))).simplify(tol); s.num_tri()
     return s
 
 
@@ -244,6 +249,15 @@ class Base:
         self.poses = [figure(p)[0] for p in ROM]
         self.rest = figure(REST)[0]
         self.raw = {n: to_man(trimesh.load(os.path.join(parts, n + ".stl"))) for n in self.rest if n[0] != "G"}
+        for a, (g, frames, shifts) in EASE.items():
+            for p in (a, PAIR[a]) if a in PAIR else (a,):
+                s = apply(self.raw[p], self.rest[p]); v0 = s.volume()
+                for f in frames.split():
+                    f = f if p == a else FRAME_R[f]; tool = fattened(apply(self.raw[f], self.rest[f]).simplify(0.01), g, 0.01)
+                    for t in shifts:
+                        s = (s - tool.translate((t[0] * (1 if p == a else -1), t[1], t[2]))).simplify(0.01); s.num_tri()
+                bits = sorted(s.decompose(), key=lambda b: -b.volume()); assert v0 - bits[0].volume() < .05 * v0, (p, v0, bits[0].volume())
+                self.raw[p] = apply(bits[0], np.linalg.inv(self.rest[p]))
         self.raw["GL"] = hand(); self.raw["GR"] = mirror(hand())
         self.raw["BOX"] = union(to_man(trimesh.load(os.path.join(CAD, f))) for f in ("joint-box-body.stl", "joint-box-lid.stl"))
         for q in self.poses:
@@ -366,9 +380,11 @@ class Kit:
                 if not inlay:
                     log("  no trim left on " + q); continue
                 self.extra["%s-%s" % (q, color)] = (q, color, union(inlay))
-                cutter = union(inlay); left = self.solid[q] - cutter
-                for v in np.vstack([np.eye(3), -np.eye(3)]) * .12:             # 0.12 mm of room for glue on every side
-                    left = (left - cutter.translate(tuple(v))).simplify(0.01); left.num_tri()
+                left = self.solid[q]; zone = union(t)             # the simple shapes that define the trim, not its own curved copy: that cost gigabytes
+                for b in inlay:
+                    lo, hi = np.array(b.bounding_box()[:3]) - .3, np.array(b.bounding_box()[3:]) + .3; room = Man.cube(tuple(hi - lo)).translate(tuple(lo))
+                    for v in np.vstack([np.zeros((1, 3)), np.eye(3), -np.eye(3)]) * .12:             # 0.12 mm of room for glue on every side
+                        left = (left - (zone.translate(tuple(v)) ^ room)).simplify(0.01); left.num_tri()
                 self.solid[q] = base.at_rest[q] + left
                 bits = sorted(self.solid[q].decompose(), key=lambda b: -b.volume()); self.solid[q] = bits[0]
                 if sum(b.volume() for b in bits[1:]) > 5:

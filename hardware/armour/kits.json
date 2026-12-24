@@ -32,9 +32,9 @@
   "plates": [
    {
     "spool": "yellow PLA",
-    "file": "plate-1.stl",
+    "file": "1-armour.3mf",
     "grams": 39,
-    "time": "2h 8m",
+    "time": "2h 24m",
     "parts": [
      "CR",
      "held-aegis-rim",
@@ -44,9 +44,9 @@
    },
    {
     "spool": "yellow PLA",
-    "file": "plate-2.stl",
-    "grams": 50,
-    "time": "2h 36m",
+    "file": "2-armour.3mf",
+    "grams": 47,
+    "time": "2h 48m",
     "parts": [
      "A16-gold",
      "held-aegis-rose",
@@ -75,9 +75,20 @@
    },
    {
     "spool": "red PETG",
-    "file": "plate-1.stl",
-    "grams": 207,
-    "time": "9h 36m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 27,
+    "time": "1h 53m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "2-armour.3mf",
+    "grams": 273,
+    "time": "16h 10m",
     "parts": [
      "A22",
      "A16",
@@ -91,9 +102,9 @@
    },
    {
     "spool": "red PETG",
-    "file": "plate-2.stl",
-    "grams": 188,
-    "time": "8h 9m",
+    "file": "3-armour.3mf",
+    "grams": 169,
+    "time": "10h 18m",
     "parts": [
      "A00",
      "A03",
@@ -101,70 +112,77 @@
      "A12",
      "A15",
      "held-hammer-head",
-     "A18",
      "A19",
      "A23",
      "A24",
-     "A04",
      "A13-main"
     ],
     "warnings": []
    },
    {
     "spool": "white PLA",
-    "file": "plate-1.stl",
-    "grams": 104,
-    "time": "4h 16m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
-     "held-aegis-shield",
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
-     "A14",
-     "GL",
-     "GR",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
      "F21",
      "F24",
-     "F06",
      "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "F00",
-     "F01",
-     "F08",
-     "F12",
      "F25",
-     "F04"
+     "F04",
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "white PLA",
-    "file": "plate-2.stl",
-    "grams": 76,
-    "time": "3h 40m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "3-armour.3mf",
+    "grams": 71,
+    "time": "3h 52m",
+    "parts": [
+     "held-aegis-shield",
+     "A14",
+     "GL",
+     "GR",
      "A13",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
      "A10",
-     "A11",
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22"
+     "A11"
     ],
     "warnings": []
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -176,9 +194,9 @@
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
+    "file": "1-armour.3mf",
     "grams": 13,
-    "time": "22m",
+    "time": "26m",
     "parts": [
      "held-hammer-shaft-low",
      "held-hammer-shaft-high",
@@ -192,7 +210,7 @@
    "hammer"
   ],
   "trims": 10,
-  "mass": 791,
+  "mass": 790,
   "staff": 17.1,
   "bend": {
    "hammer": 11.1,
@@ -234,9 +252,9 @@
   "plates": [
    {
     "spool": "orange PLA",
-    "file": "plate-1.stl",
-    "grams": 47,
-    "time": "2h 33m",
+    "file": "1-armour.3mf",
+    "grams": 49,
+    "time": "3h 1m",
     "parts": [
      "CR",
      "tail-R3",
@@ -246,16 +264,16 @@
    },
    {
     "spool": "orange PLA",
-    "file": "plate-2.stl",
-    "grams": 51,
-    "time": "2h 19m",
+    "file": "2-armour.3mf",
+    "grams": 61,
+    "time": "2h 41m",
     "parts": [
      "tail-L1",
      "tail-R1",
      "tail-L4",
      "tail-R4",
-     "A01",
      "A00",
+     "A01",
      "tail-L2",
      "tail-R2",
      "A14",
@@ -265,9 +283,9 @@
    },
    {
     "spool": "orange PLA",
-    "file": "plate-3.stl",
-    "grams": 28,
-    "time": "1h 36m",
+    "file": "3-armour.3mf",
+    "grams": 26,
+    "time": "1h 49m",
     "parts": [
      "A24-accent",
      "held-foxlight-foot",
@@ -285,16 +303,27 @@
      "A16-accent",
      "A17-accent",
      "A13-accent",
-     "A12-accent",
-     "A15-accent"
+     "A15-accent",
+     "A12-accent"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 178,
-    "time": "9h 11m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 24,
+    "time": "1h 19m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "2-armour.3mf",
+    "grams": 201,
+    "time": "11h 8m",
     "parts": [
      "A22",
      "A20",
@@ -311,16 +340,14 @@
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 100,
-    "time": "4h 24m",
+    "file": "3-armour.3mf",
+    "grams": 71,
+    "time": "3h 37m",
     "parts": [
      "CR-main",
      "CR-main",
      "A12",
      "A15",
-     "A04",
-     "A18",
      "A19",
      "A13",
      "held-foxlight-shaft-low",
@@ -330,9 +357,9 @@
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -344,11 +371,53 @@
    },
    {
     "spool": "white PLA",
-    "file": "plate-1.stl",
-    "grams": 67,
-    "time": "3h 4m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
+     "F21",
+     "F24",
+     "F16",
+     "F25",
+     "F04",
+     "F02"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
+    "parts": [
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "3-armour.3mf",
+    "grams": 43,
+    "time": "2h 20m",
+    "parts": [
      "tip-L3",
      "tip-R3",
      "tip-L2",
@@ -357,45 +426,12 @@
      "GR",
      "tip-L1",
      "tip-R1",
-     "F21",
-     "F24",
-     "F06",
-     "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "F00"
-    ],
-    "warnings": []
-   },
-   {
-    "spool": "white PLA",
-    "file": "plate-2.stl",
-    "grams": 85,
-    "time": "3h 45m",
-    "parts": [
-     "F01",
-     "F08",
-     "F12",
-     "F25",
-     "F04",
      "CR-third",
      "CR-third",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
      "tip-L4",
      "tip-R4",
      "A10",
      "A11",
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22",
      "A00-third",
      "A01-third",
      "A00-third",
@@ -409,9 +445,9 @@
    },
    {
     "spool": "yellow PLA",
-    "file": "plate-1.stl",
+    "file": "1-armour.3mf",
     "grams": 5,
-    "time": "18m",
+    "time": "24m",
     "parts": [
      "held-foxlight-flame",
      "held-foxlight-joint"
@@ -423,7 +459,7 @@
    "foxlight"
   ],
   "trims": 33,
-  "mass": 578,
+  "mass": 577,
   "staff": 8.4,
   "bend": {
    "foxlight": 17.7
@@ -463,9 +499,9 @@
   "plates": [
    {
     "spool": "ice blue PLA",
-    "file": "plate-1.stl",
-    "grams": 72,
-    "time": "3h 51m",
+    "file": "1-armour.3mf",
+    "grams": 83,
+    "time": "5h 0m",
     "parts": [
      "CR",
      "A00",
@@ -480,9 +516,19 @@
    },
    {
     "spool": "red PETG",
-    "file": "plate-1.stl",
-    "grams": 175,
-    "time": "7h 47m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 10,
+    "time": "37m",
+    "parts": [
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "red PETG",
+    "file": "2-armour.3mf",
+    "grams": 166,
+    "time": "10h 32m",
     "parts": [
      "HD",
      "BOX",
@@ -490,85 +536,102 @@
      "LID",
      "A05",
      "A06",
-     "A16",
-     "A17",
-     "A23",
-     "A24"
+     "A16"
     ],
     "warnings": []
    },
    {
     "spool": "red PETG",
-    "file": "plate-2.stl",
-    "grams": 66,
-    "time": "3h 12m",
+    "file": "3-armour.3mf",
+    "grams": 89,
+    "time": "6h 34m",
     "parts": [
+     "A17",
      "A12",
      "A15",
      "A03",
      "A08",
-     "A04",
+     "A24",
+     "A23",
      "HN"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 132,
-    "time": "5h 48m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
-     "A20",
-     "A14",
-     "GL",
-     "GR",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
      "F21",
      "F24",
-     "F06",
      "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "A18",
-     "A19",
-     "F00",
-     "F01",
-     "F08",
-     "F12",
      "F25",
      "F04",
-     "A10"
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 61,
-    "time": "2h 41m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-try-the-fit.3mf",
+    "grams": 15,
+    "time": "55m",
+    "parts": [
+     "A18"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "4-armour.3mf",
+    "grams": 67,
+    "time": "3h 40m",
+    "parts": [
+     "A20",
+     "A14",
+     "GL",
+     "GR",
+     "A19",
+     "A10",
      "A11",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22",
      "held-katana-shaft"
     ],
     "warnings": []
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
+    "file": "1-armour.3mf",
     "grams": 8,
-    "time": "19m",
+    "time": "28m",
     "parts": [
      "HR"
     ],
@@ -576,9 +639,9 @@
    },
    {
     "spool": "white PLA",
-    "file": "plate-1.stl",
+    "file": "1-armour.3mf",
     "grams": 2,
-    "time": "7m",
+    "time": "8m",
     "parts": [
      "held-katana-guard",
      "held-katana-cap"
@@ -590,7 +653,7 @@
    "katana"
   ],
   "trims": 0,
-  "mass": 452,
+  "mass": 451,
   "staff": null,
   "bend": {
    "katana": 19.1
@@ -631,9 +694,9 @@
   "plates": [
    {
     "spool": "white PLA",
-    "file": "plate-1.stl",
-    "grams": 123,
-    "time": "5h 57m",
+    "file": "1-armour.3mf",
+    "grams": 136,
+    "time": "7h 19m",
     "parts": [
      "CR",
      "A16",
@@ -644,16 +707,36 @@
      "held-frostglaive-joint",
      "A07",
      "A09",
-     "held-frostglaive-shaft-low",
+     "held-frostglaive-shaft-low"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "2-armour.3mf",
+    "grams": 5,
+    "time": "10m",
+    "parts": [
      "held-frostglaive-shaft-high"
     ],
     "warnings": []
    },
    {
     "spool": "ice blue PLA",
-    "file": "plate-1.stl",
-    "grams": 178,
-    "time": "9h 4m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 23,
+    "time": "1h 15m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "ice blue PLA",
+    "file": "2-armour.3mf",
+    "grams": 171,
+    "time": "9h 38m",
     "parts": [
      "A22",
      "A05",
@@ -662,54 +745,76 @@
      "A08",
      "A23",
      "A24",
-     "A04",
      "A12",
-     "A18",
-     "A19",
      "A15",
-     "held-frostglaive-foot"
+     "A19",
+     "held-frostglaive-foot",
+     "A13"
     ],
     "warnings": []
    },
    {
     "spool": "ice blue PLA",
-    "file": "plate-2.stl",
-    "grams": 17,
-    "time": "1h 5m",
+    "file": "3-armour.3mf",
+    "grams": 9,
+    "time": "59m",
     "parts": [
-     "A13",
      "held-frostglaive-blade"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 117,
-    "time": "5h 12m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
-     "A20",
-     "GL",
-     "GR",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
      "F21",
      "F24",
-     "F06",
      "F16",
-     "F02",
+     "F25",
+     "F04",
+     "F02"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
+    "parts": [
      "F10",
-     "F18",
      "F15",
+     "F18",
      "F00",
      "F01",
      "F08",
-     "F12",
-     "F25",
-     "F04",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-armour.3mf",
+    "grams": 39,
+    "time": "2h 7m",
+    "parts": [
+     "A20",
+     "GL",
+     "GR",
      "A02",
      "A10",
      "A11"
@@ -717,25 +822,10 @@
     "warnings": []
    },
    {
-    "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 30,
-    "time": "1h 14m",
-    "parts": [
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22"
-    ],
-    "warnings": []
-   },
-   {
     "spool": "white PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -750,7 +840,7 @@
    "frostglaive"
   ],
   "trims": 0,
-  "mass": 463,
+  "mass": 462,
   "staff": 16.8,
   "bend": {
    "frostglaive": 3.7
@@ -791,35 +881,44 @@
   "plates": [
    {
     "spool": "white PLA",
-    "file": "plate-1.stl",
-    "grams": 135,
-    "time": "6h 42m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 27,
+    "time": "1h 30m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "white PLA",
+    "file": "2-armour.3mf",
+    "grams": 168,
+    "time": "8h 16m",
     "parts": [
      "CR",
      "A22",
      "A20",
      "A05",
      "A06",
-     "A17"
+     "A16"
     ],
     "warnings": []
    },
    {
     "spool": "white PLA",
-    "file": "plate-2.stl",
-    "grams": 143,
-    "time": "6h 37m",
+    "file": "3-armour.3mf",
+    "grams": 131,
+    "time": "6h 8m",
     "parts": [
-     "A16",
      "A12",
      "A15",
      "A00",
      "A01",
-     "A18",
      "A19",
+     "A17",
      "A23",
      "A24",
-     "A04",
      "held-flag-joint",
      "held-flag-tip",
      "held-flag-shaft-low",
@@ -829,9 +928,9 @@
    },
    {
     "spool": "orange PLA",
-    "file": "plate-1.stl",
-    "grams": 49,
-    "time": "2h 26m",
+    "file": "1-armour.3mf",
+    "grams": 47,
+    "time": "2h 48m",
     "parts": [
      "A03",
      "A08",
@@ -848,55 +947,64 @@
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 113,
-    "time": "4h 50m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
-     "F20",
-     "A14",
-     "GL",
-     "GR",
-     "F21",
-     "F24",
-     "F06",
-     "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "F00",
-     "F01",
-     "F08",
-     "F12",
-     "F25",
-     "F04",
-     "F09",
-     "F13",
+     "F14",
+     "F17",
      "F19",
      "F23",
-     "F14"
+     "F26",
+     "F03",
+     "F05",
+     "F20",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
+     "F21",
+     "F24",
+     "F16",
+     "F25",
+     "F04",
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 23,
-    "time": "57m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22"
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-armour.3mf",
+    "grams": 27,
+    "time": "1h 27m",
+    "parts": [
+     "A14",
+     "GL",
+     "GR"
     ],
     "warnings": []
    },
    {
     "spool": "white PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -911,7 +1019,7 @@
    "flag"
   ],
   "trims": 0,
-  "mass": 515,
+  "mass": 514,
   "staff": 9.4,
   "bend": {
    "flag": 7.7
@@ -948,9 +1056,9 @@
   "plates": [
    {
     "spool": "yellow PLA",
-    "file": "plate-1.stl",
-    "grams": 120,
-    "time": "6h 27m",
+    "file": "1-armour.3mf",
+    "grams": 138,
+    "time": "7h 43m",
     "parts": [
      "CR",
      "A00",
@@ -970,89 +1078,98 @@
    },
    {
     "spool": "brown PLA",
-    "file": "plate-1.stl",
-    "grams": 195,
-    "time": "9h 42m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 34,
+    "time": "2h 1m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "brown PLA",
+    "file": "2-armour.3mf",
+    "grams": 208,
+    "time": "10h 52m",
     "parts": [
      "A22",
      "A05",
      "A06",
      "A12",
      "A15",
-     "A18",
      "A19",
-     "A04",
      "A03",
      "A08",
      "A02",
-     "held-trident-shaft-low"
-    ],
-    "warnings": []
-   },
-   {
-    "spool": "brown PLA",
-    "file": "plate-2.stl",
-    "grams": 5,
-    "time": "9m",
-    "parts": [
+     "held-trident-shaft-low",
      "held-trident-shaft-high"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 106,
-    "time": "4h 43m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
-     "A20",
-     "A14",
-     "GL",
-     "GR",
-     "A11",
-     "A10",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
      "F21",
      "F24",
-     "F06",
      "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "F00",
-     "F01",
-     "F08",
-     "F12",
-     "F25"
+     "F25",
+     "F04",
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 57,
-    "time": "2h 25m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
-     "F04",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22"
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-armour.3mf",
+    "grams": 56,
+    "time": "3h 15m",
+    "parts": [
+     "A20",
+     "A14",
+     "GL",
+     "GR",
+     "A10",
+     "A11"
     ],
     "warnings": []
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -1067,12 +1184,12 @@
    "trident"
   ],
   "trims": 0,
-  "mass": 518,
+  "mass": 517,
   "staff": 16.4,
   "bend": {
    "trident": 6.7
   },
-  "tip": 9.9,
+  "tip": 9.8,
   "tip_plain": 6.0,
   "to": "front",
   "overlap_mm3": 3.6
@@ -1105,9 +1222,9 @@
   "plates": [
    {
     "spool": "yellow PLA",
-    "file": "plate-1.stl",
-    "grams": 78,
-    "time": "4h 21m",
+    "file": "1-armour.3mf",
+    "grams": 82,
+    "time": "5h 37m",
     "parts": [
      "A07",
      "A09",
@@ -1120,22 +1237,31 @@
    },
    {
     "spool": "orange PLA",
-    "file": "plate-1.stl",
-    "grams": 192,
-    "time": "10h 26m",
+    "file": "1-try-the-fit.3mf",
+    "grams": 29,
+    "time": "1h 41m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "orange PLA",
+    "file": "2-armour.3mf",
+    "grams": 163,
+    "time": "10h 54m",
     "parts": [
      "A22",
      "A03",
      "A08",
      "A16",
      "A17",
-     "A18",
      "A19",
      "A23",
      "A24",
      "A12",
      "A15",
-     "A04",
      "held-sprout-foot",
      "held-sprout-crook"
     ],
@@ -1143,9 +1269,9 @@
    },
    {
     "spool": "brown PLA",
-    "file": "plate-1.stl",
-    "grams": 90,
-    "time": "4h 11m",
+    "file": "1-armour.3mf",
+    "grams": 124,
+    "time": "5h 35m",
     "parts": [
      "A05",
      "A06",
@@ -1163,9 +1289,9 @@
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -1177,46 +1303,55 @@
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 101,
-    "time": "4h 20m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
-     "F20",
-     "GL",
-     "GR",
-     "F21",
-     "F24",
-     "F06",
-     "F16",
-     "F02",
-     "F10",
-     "F18",
-     "F15",
-     "F00",
-     "F01",
-     "F08",
-     "F12",
-     "F25",
-     "F04",
-     "F09",
-     "F13",
+     "F14",
+     "F17",
      "F19",
      "F23",
-     "F14"
+     "F26",
+     "F03",
+     "F05",
+     "F20",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
+     "F21",
+     "F24",
+     "F16",
+     "F25",
+     "F04",
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 23,
-    "time": "57m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22"
+     "F10",
+     "F15",
+     "F18",
+     "F00",
+     "F01",
+     "F08",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-armour.3mf",
+    "grams": 17,
+    "time": "55m",
+    "parts": [
+     "GL",
+     "GR"
     ],
     "warnings": []
    }
@@ -1225,7 +1360,7 @@
    "sprout"
   ],
   "trims": 0,
-  "mass": 463,
+  "mass": 462,
   "staff": 16.4,
   "bend": {
    "sprout": 13.0
@@ -1263,9 +1398,9 @@
   "plates": [
    {
     "spool": "yellow PLA",
-    "file": "plate-1.stl",
-    "grams": 168,
-    "time": "9h 0m",
+    "file": "1-armour.3mf",
+    "grams": 167,
+    "time": "10h 13m",
     "parts": [
      "CR",
      "A22",
@@ -1283,56 +1418,74 @@
    },
    {
     "spool": "black PLA",
-    "file": "plate-1.stl",
-    "grams": 181,
-    "time": "8h 52m",
+    "file": "1-frame.3mf",
+    "grams": 86,
+    "time": "3h 11m",
     "parts": [
+     "F14",
+     "F17",
+     "F19",
+     "F23",
+     "F26",
+     "F03",
+     "F05",
      "F20",
-     "A20",
-     "A03",
-     "A08",
-     "A05",
-     "A06",
-     "A19",
-     "A18",
-     "A12",
-     "A15",
-     "GL",
-     "GR",
-     "A04",
+     "F09",
+     "F13",
+     "F22",
+     "F06",
      "F21",
      "F24",
-     "F06"
+     "F16",
+     "F25",
+     "F04",
+     "F02"
     ],
     "warnings": []
    },
    {
     "spool": "black PLA",
-    "file": "plate-2.stl",
-    "grams": 99,
-    "time": "4h 0m",
+    "file": "2-frame.3mf",
+    "grams": 24,
+    "time": "55m",
     "parts": [
-     "F16",
-     "F02",
      "F10",
-     "F18",
      "F15",
+     "F18",
      "F00",
      "F01",
      "F08",
-     "F12",
-     "F25",
-     "F04",
-     "F09",
-     "F13",
-     "F19",
-     "F23",
-     "F14",
-     "F17",
-     "F03",
-     "F05",
-     "F26",
-     "F22",
+     "F12"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "3-try-the-fit.3mf",
+    "grams": 28,
+    "time": "1h 34m",
+    "parts": [
+     "A18",
+     "A04"
+    ],
+    "warnings": []
+   },
+   {
+    "spool": "black PLA",
+    "file": "4-armour.3mf",
+    "grams": 177,
+    "time": "8h 37m",
+    "parts": [
+     "A20",
+     "A03",
+     "A08",
+     "A05",
+     "A06",
+     "A12",
+     "A15",
+     "A19",
+     "GL",
+     "GR",
      "held-ankh-shaft-low",
      "held-ankh-shaft-high"
     ],
@@ -1340,9 +1493,9 @@
    },
    {
     "spool": "ice blue PLA",
-    "file": "plate-1.stl",
-    "grams": 32,
-    "time": "1h 32m",
+    "file": "1-armour.3mf",
+    "grams": 33,
+    "time": "2h 4m",
     "parts": [
      "A14",
      "A10",
@@ -1357,9 +1510,9 @@
    },
    {
     "spool": "black PETG",
-    "file": "plate-1.stl",
-    "grams": 88,
-    "time": "3h 13m",
+    "file": "1-armour.3mf",
+    "grams": 91,
+    "time": "5h 36m",
     "parts": [
      "HR",
      "HD",
@@ -1374,7 +1527,7 @@
    "ankh"
   ],
   "trims": 0,
-  "mass": 488,
+  "mass": 487,
   "staff": 9.3,
   "bend": {
    "ankh": 6.8

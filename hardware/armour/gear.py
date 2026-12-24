@@ -44,7 +44,7 @@ def hammer():
         core -= plate([(x * .72, z * .72) for x, z in arch], (0, -14.4 * (1 if n is FRONT else -1), c - 1), n, t=.6, sink=2.6, bevel=0)
     core = bored(core, -99, c + 9)
     pane = [("pane%d" % i, "gold", plate([(x * .72 * .97, z * .72 * .97) for x, z in arch], (0, -14.4 * g, c - 1), n, t=1.2, sink=2.3, bevel=.6)) for i, (g, n) in enumerate(((1, FRONT), (-1, BACK)))]
-    spike = hull([(x, y, c + 13.6) for x, y in ngon(9, 8, 22.5)] + [(x, y, c + 17) for x, y in ngon(9, 8, 22.5)] + [(x, y, c + 21) for x, y in ngon(5, 8, 22.5)]) + hull([(x, y, c + 20) for x, y in ngon(4.4, 8, 22.5)] + [(0, 0, c + 36)])
+    spike = hull([(x, y, c + 13.6) for x, y in ngon(9, 8, 22.5)] + [(x, y, c + 17) for x, y in ngon(9, 8, 22.5)] + [(x, y, c + 21) for x, y in ngon(5, 8, 22.5)]) + hull([(x, y, c + 20) for x, y in ngon(4.4, 8, 22.5)] + [(x, y, c + 33) for x, y in ngon(1.2, 8, 22.5)])
     collar = bored(hull([(x, y, c - 23) for x, y in ngon(6.6, 8, 22.5)] + [(x, y, c - 14.2) for x, y in ngon(11, 8, 22.5)] + [(x, y, c - 17) for x, y in ngon(11, 8, 22.5)]), -99, 99)
     return [*pole(lo, c + 9), ("head", "gear", core), *pane, ("spike", "gold", spike), ("collar", "gold", collar), ("foot", "gold", foot(lo, 13, 14))], lo
 

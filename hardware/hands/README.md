@@ -23,6 +23,6 @@ hold. All drawn by us, all in this folder. **Designed and sliced; none printed y
   joint, never in the fist.
 - **A staff that stands is a third foot.** Slide it down through the fist until it touches the table, in any pose.
 - **Print** one hand and one short shaft first. If the wrist fork cracks, print the hand in PETG. If the shaft is loose or stuck, scale the shaft in X and Y by 1 %.
-- Nothing here goes near the bulb, so PLA is fine.
+- Nothing here goes near the bulb, so PLA is fine. OrcaSlicer preset: Olivaw Armour 0.20mm PLA, always at 100 % scale apart from the shaft trick above.
 
 `uv run --python 3.12 --with trimesh,numpy,scipy,networkx,manifold3d python hands.py` writes the files again.

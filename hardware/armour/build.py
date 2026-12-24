@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
-from forge import PAIR, ROM, Base, apply, corners, figure, near, to_mesh, unit  # noqa: E402
+from forge import EASE, PAIR, ROM, Base, apply, corners, figure, near, to_mesh, unit  # noqa: E402
 from gear import GEAR  # noqa: E402
 
 KITS = ["cathedral", "kitsune", "ronin", "drake", "halcyon", "nautilus", "solflor", "anubis"]
@@ -113,6 +113,8 @@ def one(a):
         os.remove(os.path.join(d, f)) if f.endswith(".stl") else None
     for n, s in solid.items():
         m = to_mesh(apply(s, np.linalg.inv(base.rest[n]))); assert m.is_watertight, (key, n); m.export(os.path.join(d, n + ".stl"))
+    for n in sorted({q for a in EASE for q in (a, PAIR.get(a, a))} - set(solid)):          # originals this kit does not change, with their extra room
+        to_mesh(base.raw[n]).export(os.path.join(d, "fit-" + n + ".stl"))
     extras = {}
     for n, (host, col, s) in kit.extra.items():
         to_mesh(apply(s, np.linalg.inv(base.rest[host]))).export(os.path.join(d, n + ".stl")); extras[n] = dict(host=host, color=col)
