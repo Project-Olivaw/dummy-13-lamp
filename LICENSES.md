@@ -25,7 +25,7 @@ This is our reading of the licences, not legal advice.
 | --- | --- | --- | --- |
 | Crowns, hands, accessories, cord boxes: [`hardware/print/`](hardware/print/PRINT.md). The Olivaw robots, in their own repositories | **ours** | yes, "designed by Olivaw" | yes, except the cord boxes: they carry mains voltage and are not certified, so do not sell them |
 | Armour kits, as printed: our shapes fused to Dummy 13 armour | ours **and** Gabriel Rosiak's | yes: "remix of Dummy 13 by Gabriel Rosiak (soozafone), CC BY 4.0, changed" with both links | his licence allows it with that credit, **if** the part comes from Dummy 13 itself and not from a remix. Not checked part by part |
-| The whole lamp: head, ring and neck socket | SpaceKaseJase's and Teseties' | yes, with credit and the same licence, CC BY-NC-SA | **no**, not without their permission |
+| A whole finished lamp | a shared work, **"our remix"**: armour shapes, crown, hands, accessories and boxes ours; the figure Gabriel Rosiak's; head, ring and neck socket SpaceKaseJase's, after Teseties | yes, with the credit line below. Our added shapes for it keep the lamp's licence, CC BY-NC-SA | **no**, not without their permission |
 
 A remix never becomes wholly ours: the licence covers our additions, and the original stays its author's
 ([Creative Commons](https://wiki.creativecommons.org/wiki/4.0/Treatment_of_adaptations)). So the crowns, hands and boxes may be called ours; a finished
